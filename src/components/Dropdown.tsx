@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { AnimatePresence, m } from 'motion/react';
 import { cx, rovingKey } from '../internal/utils.js';
+import { MotionScope, useMotion } from '../motion/MotionProvider.js';
 import { Button, type ButtonSize, type ButtonVariant } from './Button.js';
 import { Icon, type IconName } from './Icon.js';
 
@@ -34,6 +36,7 @@ export interface DropdownProps {
  * Menu button (WAI-ARIA APG pattern). Enter/Space/ArrowDown open to the first item, ArrowUp to the last.
  * Arrow keys, Home/End and type-ahead move; Escape closes and restores focus; Tab closes.
  * The menu is positioned with CSS (no portal): keep it out of `overflow: hidden` ancestors.
+ * The menu fades and moves in with Motion (opacity and transform only) and fades out on close; focus returns to the trigger immediately.
  */
 export function Dropdown({ children, items, menuLabel, triggerLabel, triggerIcon, variant = 'secondary', size = 'md', align = 'start', disabled, className }: DropdownProps) {
   const menuId = useId();
@@ -43,6 +46,7 @@ export function Dropdown({ children, items, menuLabel, triggerLabel, triggerIcon
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const { presets, tokens } = useMotion();
   const typed = useRef({ text: '', timer: undefined as ReturnType<typeof setTimeout> | undefined });
 
   const menuItems = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
@@ -100,6 +104,7 @@ export function Dropdown({ children, items, menuLabel, triggerLabel, triggerIcon
 
   const iconOnly = !children;
   return (
+    <MotionScope>
     <div ref={wrapRef} className={cx('eds-dropdown', className)}>
       <Button
         ref={triggerRef}
@@ -118,10 +123,19 @@ export function Dropdown({ children, items, menuLabel, triggerLabel, triggerIcon
       >
         {children}
       </Button>
+      <AnimatePresence>
       {open && (
         // Items own focus (roving tabindex); the menu container only handles bubbling key events.
-        // eslint-disable-next-line jsx-a11y/interactive-supports-focus
-        <div ref={menuRef} id={menuId} role="menu" aria-label={menuLabel} aria-labelledby={menuLabel ? undefined : triggerId} className={cx('eds-menu', 'eds-dropdown-menu', `eds-dropdown-menu--${align}`)} onKeyDown={onMenuKeyDown}>
+        <m.div
+          key="menu"
+          ref={menuRef}
+          id={menuId} role="menu" aria-label={menuLabel} aria-labelledby={menuLabel ? undefined : triggerId} className={cx('eds-menu', 'eds-dropdown-menu', `eds-dropdown-menu--${align}`)}
+          onKeyDown={onMenuKeyDown}
+          style={{ transformOrigin: align === 'end' ? 'top right' : 'top left' }}
+          initial={{ opacity: 0, y: -tokens.component.menu.enterOffset, scale: presets.overlay.scale }}
+          animate={{ opacity: 1, y: 0, scale: 1, transition: { ...presets.enter, duration: tokens.component.menu.enterDuration } }}
+          exit={{ opacity: 0, pointerEvents: 'none', transition: { ...presets.exit, duration: tokens.component.menu.exitDuration } }}
+        >
           {items.map((item) => (
             <div key={item.id} role="none" className={item.separatorBefore ? 'eds-menu-separator' : undefined}>
               <button type="button" role="menuitem" tabIndex={-1} aria-disabled={item.disabled || undefined} className={cx('eds-menu-item', item.tone === 'danger' && 'eds-menu-item--danger')} onClick={() => select(item)}>
@@ -130,8 +144,10 @@ export function Dropdown({ children, items, menuLabel, triggerLabel, triggerIcon
               </button>
             </div>
           ))}
-        </div>
+        </m.div>
       )}
+      </AnimatePresence>
     </div>
+    </MotionScope>
   );
 }

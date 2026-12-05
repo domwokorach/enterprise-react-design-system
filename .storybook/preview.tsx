@@ -1,4 +1,5 @@
 import type { Decorator, Preview } from '@storybook/react';
+import { MotionProvider, ToastProvider, type MotionPreference } from '../src';
 import '../src/styles.css';
 import './preview.css';
 
@@ -8,15 +9,28 @@ const withTheme: Decorator = (Story, context) => {
   return <Story />;
 };
 
+/** Motion preference comes from the toolbar so every story can be checked with reduced motion. */
+const withMotion: Decorator = (Story, context) => (
+  <MotionProvider persist={false} defaultPreference={context.globals.motion as MotionPreference} key={context.globals.motion as string}>
+    <ToastProvider>
+      <Story />
+    </ToastProvider>
+  </MotionProvider>
+);
+
 const preview: Preview = {
-  decorators: [withTheme],
+  decorators: [withTheme, withMotion],
   globalTypes: {
     theme: {
       description: 'Colour theme',
       toolbar: { title: 'Theme', icon: 'circlehollow', items: [{ value: 'light', title: 'Light', icon: 'sun' }, { value: 'dark', title: 'Dark', icon: 'moon' }], dynamicTitle: true },
     },
+    motion: {
+      description: 'Motion preference',
+      toolbar: { title: 'Motion', icon: 'transfer', items: [{ value: 'system', title: 'Follow system' }, { value: 'full', title: 'Full motion' }, { value: 'reduced', title: 'Reduced motion' }], dynamicTitle: true },
+    },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'light', motion: 'system' },
   parameters: {
     layout: 'padded',
     backgrounds: { disable: true },
@@ -29,7 +43,7 @@ const preview: Preview = {
         desktop: { name: 'Desktop (1280)', styles: { width: '1280px', height: '800px' } },
       },
     },
-    options: { storySort: { order: ['Guidelines', 'Foundations', 'Components', 'Gallery'] } },
+    options: { storySort: { order: ['Guidelines', 'Foundations', 'Components', 'Motion Design', 'Gallery'] } },
   },
 };
 export default preview;

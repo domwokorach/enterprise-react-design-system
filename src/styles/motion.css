@@ -1,0 +1,65 @@
+/* Motion layer for existing components. Every duration, easing, distance and scale comes from motion tokens, so the
+   reduced-motion values in tokens.css (OS preference or data-motion="reduced") apply automatically. */
+
+@keyframes eds-enter-up { from { opacity: 0; transform: translateY(var(--eds-motion-distance-xs)); } }
+@keyframes eds-check-in { from { opacity: 0; scale: var(--eds-component-checkbox-mark-scale); } }
+@keyframes eds-radio-in { from { opacity: 0; scale: var(--eds-component-radio-mark-scale); } }
+
+/* Hover and press feedback */
+.eds-button {
+  transition:
+    background-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing),
+    border-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing),
+    transform var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing);
+}
+.eds-button:active:not(:disabled):not([aria-busy='true']) { transform: scale(var(--eds-component-button-press-scale)); }
+.eds-menu-item, .eds-page { transition: background-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing); }
+
+/* Fields */
+.eds-control { transition: border-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing), background-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing), box-shadow var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing); }
+.eds-field-error { animation: eds-enter-up var(--eds-motion-semantic-enter-duration) var(--eds-motion-semantic-enter-easing) both; }
+
+/* Checkbox and radio */
+.eds-choice-input { transition: background-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing), border-color var(--eds-motion-semantic-state-duration) var(--eds-motion-semantic-state-easing); }
+.eds-checkbox:checked::after, .eds-checkbox:indeterminate::after { animation: eds-check-in var(--eds-motion-duration-fast) var(--eds-motion-easing-decelerate) both; }
+.eds-radio:checked::after { animation: eds-radio-in var(--eds-motion-duration-fast) var(--eds-motion-easing-decelerate) both; }
+
+/* Cards (interactive only) and table rows */
+.eds-card--interactive { transition: transform var(--eds-component-card-hover-duration) var(--eds-motion-semantic-state-easing), box-shadow var(--eds-component-card-hover-duration) var(--eds-motion-semantic-state-easing); }
+.eds-card--interactive:hover, .eds-card--interactive:focus-within { transform: translateY(calc(var(--eds-component-card-hover-lift) * -1)); box-shadow: var(--eds-shadow-md); }
+.eds-table tbody tr > * { transition: background-color var(--eds-component-table-row-duration) var(--eds-motion-semantic-state-easing); }
+.eds-table tbody tr:hover > * { background: var(--eds-color-semantic-hover); }
+
+/* Tooltip: opacity only, delay is applied in JS from component.tooltip.delay. */
+.eds-tooltip { display: none; opacity: 0; transition: opacity var(--eds-component-tooltip-enter-duration) var(--eds-motion-semantic-state-easing), display var(--eds-component-tooltip-enter-duration) allow-discrete; }
+.eds-tooltip[data-open] { display: block; opacity: 1; }
+@starting-style { .eds-tooltip[data-open] { opacity: 0; } }
+
+/* Native dialog: enter and exit are CSS transitions on the top layer (see useNativeDialog). */
+.eds-modal {
+  opacity: 0;
+  transform: translateY(var(--eds-component-modal-enter-offset)) scale(var(--eds-component-modal-enter-scale));
+  transition:
+    opacity var(--eds-component-modal-exit-duration) var(--eds-motion-semantic-exit-easing),
+    transform var(--eds-component-modal-exit-duration) var(--eds-motion-semantic-exit-easing),
+    overlay var(--eds-component-modal-exit-duration) allow-discrete,
+    display var(--eds-component-modal-exit-duration) allow-discrete;
+}
+.eds-modal[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--eds-component-modal-enter-duration);
+  transition-timing-function: var(--eds-motion-semantic-enter-easing);
+}
+.eds-modal::backdrop {
+  opacity: 0;
+  transition: opacity var(--eds-component-modal-exit-duration) var(--eds-motion-semantic-exit-easing), overlay var(--eds-component-modal-exit-duration) allow-discrete, display var(--eds-component-modal-exit-duration) allow-discrete;
+}
+.eds-modal[open]::backdrop { opacity: 1; transition-duration: var(--eds-component-modal-enter-duration); }
+@starting-style {
+  .eds-modal[open] { opacity: 0; transform: translateY(var(--eds-component-modal-enter-offset)) scale(var(--eds-component-modal-enter-scale)); }
+  .eds-modal[open]::backdrop { opacity: 0; }
+}
+
+/* Theme change cross-fade (View Transitions API; see transitionTheme). */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--eds-motion-duration-slow); animation-timing-function: var(--eds-motion-easing-standard); }

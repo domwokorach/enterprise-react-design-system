@@ -21,7 +21,8 @@ async function inline(file) {
 await writeFile(new URL('styles.css', dist), (await inline('src/styles.css')).replace(/\n{3,}/g, '\n\n'));
 await copyFile(new URL('src/tokens.css', root), new URL('tokens.css', dist));
 await copyFile(new URL('tokens/design.tokens.json', root), new URL('tokens.json', dist));
+await copyFile(new URL('src/motion/motion.tokens.json', root), new URL('motion.json', dist));
 for (const f of await readdir(new URL('figma/', root))) {
   if (f.endsWith('.json')) await copyFile(new URL(`figma/${f}`, root), new URL(`figma/${f}`, dist));
 }
-console.log('Assembled dist/styles.css, tokens.css, tokens.json and figma/*.json');
+console.log('Assembled dist/styles.css, tokens.css, tokens.json, motion.json and figma/*.json');

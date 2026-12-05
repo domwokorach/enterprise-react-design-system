@@ -5,11 +5,13 @@ import { Typography } from './Typography.js';
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   as?: 'div' | 'section' | 'article' | 'li';
   elevation?: 'flat' | 'raised';
+  /** The whole card is a click or link target (for example through a stretched link): it lifts on hover and focus. */
+  interactive?: boolean;
 }
 
 /** Grouped content. Compose with CardHeader, CardBody and CardFooter. */
-export function Card({ as: Tag = 'div', elevation = 'flat', className, ...rest }: CardProps) {
-  return <Tag {...rest} className={cx('eds-card', elevation === 'raised' && 'eds-card--raised', className)} />;
+export function Card({ as: Tag = 'div', elevation = 'flat', interactive = false, className, ...rest }: CardProps) {
+  return <Tag {...rest} className={cx('eds-card', elevation === 'raised' && 'eds-card--raised', interactive && 'eds-card--interactive', className)} />;
 }
 
 export interface CardHeaderProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {

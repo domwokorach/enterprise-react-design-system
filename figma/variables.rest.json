@@ -18,6 +18,12 @@
       "id": "component",
       "name": "Component",
       "initialModeId": "component:Value"
+    },
+    {
+      "action": "CREATE",
+      "id": "motion",
+      "name": "Motion",
+      "initialModeId": "motion:Standard"
     }
   ],
   "variableModes": [
@@ -44,6 +50,24 @@
       "id": "component:Value",
       "name": "Value",
       "variableCollectionId": "component"
+    },
+    {
+      "action": "CREATE",
+      "id": "component:Compact",
+      "name": "Compact",
+      "variableCollectionId": "component"
+    },
+    {
+      "action": "UPDATE",
+      "id": "motion:Standard",
+      "name": "Standard",
+      "variableCollectionId": "motion"
+    },
+    {
+      "action": "CREATE",
+      "id": "motion:Reduced",
+      "name": "Reduced",
+      "variableCollectionId": "motion"
     }
   ],
   "variables": [
@@ -2282,14 +2306,29 @@
     },
     {
       "action": "CREATE",
-      "id": "var:motion.duration.fast",
-      "name": "motion/duration/fast",
-      "variableCollectionId": "primitives",
+      "id": "var:motion.duration.instant",
+      "name": "motion/duration/instant",
+      "variableCollectionId": "motion",
       "resolvedType": "FLOAT",
       "scopes": [
         "ALL_SCOPES"
       ],
-      "hiddenFromPublishing": true,
+      "hiddenFromPublishing": false,
+      "description": "Micro-feedback: colour and opacity changes.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-duration-instant)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.duration.fast",
+      "name": "motion/duration/fast",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-motion-duration-fast)"
       }
@@ -2298,12 +2337,12 @@
       "action": "CREATE",
       "id": "var:motion.duration.base",
       "name": "motion/duration/base",
-      "variableCollectionId": "primitives",
+      "variableCollectionId": "motion",
       "resolvedType": "FLOAT",
       "scopes": [
         "ALL_SCOPES"
       ],
-      "hiddenFromPublishing": true,
+      "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-motion-duration-base)"
       }
@@ -2312,26 +2351,56 @@
       "action": "CREATE",
       "id": "var:motion.duration.slow",
       "name": "motion/duration/slow",
-      "variableCollectionId": "primitives",
+      "variableCollectionId": "motion",
       "resolvedType": "FLOAT",
       "scopes": [
         "ALL_SCOPES"
       ],
-      "hiddenFromPublishing": true,
+      "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-motion-duration-slow)"
       }
     },
     {
       "action": "CREATE",
+      "id": "var:motion.duration.slower",
+      "name": "motion/duration/slower",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Large spatial changes and chart draws.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-duration-slower)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.duration.slowest",
+      "name": "motion/duration/slowest",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Expressive sequences only.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-duration-slowest)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:motion.easing.standard",
       "name": "motion/easing/standard",
-      "variableCollectionId": "primitives",
+      "variableCollectionId": "motion",
       "resolvedType": "STRING",
       "scopes": [
         "ALL_SCOPES"
       ],
-      "hiddenFromPublishing": true,
+      "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-motion-easing-standard)"
       }
@@ -2340,14 +2409,778 @@
       "action": "CREATE",
       "id": "var:motion.easing.emphasized",
       "name": "motion/easing/emphasized",
-      "variableCollectionId": "primitives",
+      "variableCollectionId": "motion",
       "resolvedType": "STRING",
       "scopes": [
         "ALL_SCOPES"
       ],
-      "hiddenFromPublishing": true,
+      "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-motion-easing-emphasized)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.easing.decelerate",
+      "name": "motion/easing/decelerate",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Entrances: arrive quickly, settle gently.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-easing-decelerate)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.easing.accelerate",
+      "name": "motion/easing/accelerate",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Exits: leave slowly, finish quickly.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-easing-accelerate)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.easing.linear",
+      "name": "motion/easing/linear",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Continuous loops only.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-easing-linear)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.soft.stiffness",
+      "name": "motion/spring/soft/stiffness",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-soft-stiffness)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.soft.damping",
+      "name": "motion/spring/soft/damping",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-soft-damping)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.soft.mass",
+      "name": "motion/spring/soft/mass",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-soft-mass)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.default.stiffness",
+      "name": "motion/spring/default/stiffness",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-default-stiffness)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.default.damping",
+      "name": "motion/spring/default/damping",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-default-damping)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.default.mass",
+      "name": "motion/spring/default/mass",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-default-mass)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.snappy.stiffness",
+      "name": "motion/spring/snappy/stiffness",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-snappy-stiffness)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.snappy.damping",
+      "name": "motion/spring/snappy/damping",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-snappy-damping)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.snappy.mass",
+      "name": "motion/spring/snappy/mass",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-snappy-mass)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.bouncy.stiffness",
+      "name": "motion/spring/bouncy/stiffness",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-bouncy-stiffness)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.bouncy.damping",
+      "name": "motion/spring/bouncy/damping",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-bouncy-damping)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.spring.bouncy.mass",
+      "name": "motion/spring/bouncy/mass",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-spring-bouncy-mass)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.delay.none",
+      "name": "motion/delay/none",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-delay-none)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.delay.short",
+      "name": "motion/delay/short",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-delay-short)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.delay.medium",
+      "name": "motion/delay/medium",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-delay-medium)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.delay.long",
+      "name": "motion/delay/long",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-delay-long)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.stagger.tight",
+      "name": "motion/stagger/tight",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-stagger-tight)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.stagger.base",
+      "name": "motion/stagger/base",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-stagger-base)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.stagger.loose",
+      "name": "motion/stagger/loose",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-stagger-loose)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.distance.xs",
+      "name": "motion/distance/xs",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-distance-xs)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.distance.sm",
+      "name": "motion/distance/sm",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-distance-sm)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.distance.md",
+      "name": "motion/distance/md",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-distance-md)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.distance.lg",
+      "name": "motion/distance/lg",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-distance-lg)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.scale.press",
+      "name": "motion/scale/press",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-scale-press)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.scale.hover",
+      "name": "motion/scale/hover",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-scale-hover)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.scale.enter",
+      "name": "motion/scale/enter",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-scale-enter)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.scale.exit",
+      "name": "motion/scale/exit",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-scale-exit)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.opacity.hidden",
+      "name": "motion/opacity/hidden",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-opacity-hidden)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.opacity.dim",
+      "name": "motion/opacity/dim",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-opacity-dim)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.opacity.visible",
+      "name": "motion/opacity/visible",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-opacity-visible)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.rotation.quarter",
+      "name": "motion/rotation/quarter",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-rotation-quarter)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.rotation.half",
+      "name": "motion/rotation/half",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-rotation-half)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.rotation.full",
+      "name": "motion/rotation/full",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-rotation-full)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.state-duration",
+      "name": "motion/semantic/state-duration",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Hover, press and selection feedback.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-state-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.state-easing",
+      "name": "motion/semantic/state-easing",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-state-easing)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.enter-duration",
+      "name": "motion/semantic/enter-duration",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Entrances of overlays and content.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.enter-easing",
+      "name": "motion/semantic/enter-easing",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-enter-easing)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.exit-duration",
+      "name": "motion/semantic/exit-duration",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Exits are faster than entrances.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.exit-easing",
+      "name": "motion/semantic/exit-easing",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-exit-easing)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.expressive-duration",
+      "name": "motion/semantic/expressive-duration",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Expressive motion: celebrations, onboarding, empty states.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-expressive-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.expressive-easing",
+      "name": "motion/semantic/expressive-easing",
+      "variableCollectionId": "motion",
+      "resolvedType": "STRING",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-expressive-easing)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.overlay-offset",
+      "name": "motion/semantic/overlay-offset",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-overlay-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.overlay-scale",
+      "name": "motion/semantic/overlay-scale",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-overlay-scale)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.press-scale",
+      "name": "motion/semantic/press-scale",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-press-scale)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.list-stagger",
+      "name": "motion/semantic/list-stagger",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-list-stagger)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.spring-stiffness",
+      "name": "motion/semantic/spring-stiffness",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-spring-stiffness)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.spring-damping",
+      "name": "motion/semantic/spring-damping",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-spring-damping)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.spring-mass",
+      "name": "motion/semantic/spring-mass",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-spring-mass)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.chart-duration",
+      "name": "motion/semantic/chart-duration",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-chart-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.tooltip-delay",
+      "name": "motion/semantic/tooltip-delay",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-tooltip-delay)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:motion.semantic.spatial-duration",
+      "name": "motion/semantic/spatial-duration",
+      "variableCollectionId": "motion",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Movement that carries state (switch thumb, tab indicator, sidebar width). Instant under reduced motion; the end state is still applied.",
+      "codeSyntax": {
+        "WEB": "var(--eds-motion-semantic-spatial-duration)"
       }
     },
     {
@@ -2390,6 +3223,20 @@
       "hiddenFromPublishing": true,
       "codeSyntax": {
         "WEB": "var(--eds-z-tooltip)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:z.toast",
+      "name": "z/toast",
+      "variableCollectionId": "primitives",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "ALL_SCOPES"
+      ],
+      "hiddenFromPublishing": true,
+      "codeSyntax": {
+        "WEB": "var(--eds-z-toast)"
       }
     },
     {
@@ -2543,6 +3390,21 @@
     },
     {
       "action": "CREATE",
+      "id": "var:component.button.press-scale",
+      "name": "component/button/press-scale",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-button-press-scale)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:component.field.height",
       "name": "component/field/height",
       "variableCollectionId": "component",
@@ -2633,6 +3495,21 @@
     },
     {
       "action": "CREATE",
+      "id": "var:component.checkbox.mark-scale",
+      "name": "component/checkbox/mark-scale",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-checkbox-mark-scale)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:component.switch.width",
       "name": "component/switch/width",
       "variableCollectionId": "component",
@@ -2674,6 +3551,21 @@
       "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-component-switch-thumb-size)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.switch.thumb-duration",
+      "name": "component/switch/thumb-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-switch-thumb-duration)"
       }
     },
     {
@@ -2783,6 +3675,51 @@
     },
     {
       "action": "CREATE",
+      "id": "var:component.menu.enter-duration",
+      "name": "component/menu/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-menu-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.menu.exit-duration",
+      "name": "component/menu/exit-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-menu-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.menu.enter-offset",
+      "name": "component/menu/enter-offset",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-menu-enter-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:component.modal.width",
       "name": "component/modal/width",
       "variableCollectionId": "component",
@@ -2809,6 +3746,66 @@
       "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-component-modal-radius)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.modal.enter-duration",
+      "name": "component/modal/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-modal-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.modal.exit-duration",
+      "name": "component/modal/exit-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-modal-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.modal.enter-offset",
+      "name": "component/modal/enter-offset",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-modal-enter-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.modal.enter-scale",
+      "name": "component/modal/enter-scale",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-modal-enter-scale)"
       }
     },
     {
@@ -2843,6 +3840,36 @@
     },
     {
       "action": "CREATE",
+      "id": "var:component.tooltip.delay",
+      "name": "component/tooltip/delay",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-tooltip-delay)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.tooltip.enter-duration",
+      "name": "component/tooltip/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-tooltip-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:component.card.padding",
       "name": "component/card/padding",
       "variableCollectionId": "component",
@@ -2873,6 +3900,36 @@
     },
     {
       "action": "CREATE",
+      "id": "var:component.card.hover-lift",
+      "name": "component/card/hover-lift",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-card-hover-lift)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.card.hover-duration",
+      "name": "component/card/hover-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-card-hover-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
       "id": "var:component.table.cell-padding-x",
       "name": "component/table/cell-padding-x",
       "variableCollectionId": "component",
@@ -2899,6 +3956,472 @@
       "hiddenFromPublishing": false,
       "codeSyntax": {
         "WEB": "var(--eds-component-table-cell-padding-y)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.table.row-duration",
+      "name": "component/table/row-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-table-row-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.popover.width",
+      "name": "component/popover/width",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-popover-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.popover.enter-duration",
+      "name": "component/popover/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-popover-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.popover.exit-duration",
+      "name": "component/popover/exit-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-popover-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.popover.enter-offset",
+      "name": "component/popover/enter-offset",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-popover-enter-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.accordion.duration",
+      "name": "component/accordion/duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-accordion-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.accordion.icon-rotation",
+      "name": "component/accordion/icon-rotation",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-accordion-icon-rotation)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.accordion.icon-duration",
+      "name": "component/accordion/icon-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-accordion-icon-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.tabs.indicator-duration",
+      "name": "component/tabs/indicator-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-tabs-indicator-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.drawer.width",
+      "name": "component/drawer/width",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-drawer-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.drawer.enter-duration",
+      "name": "component/drawer/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-drawer-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.drawer.exit-duration",
+      "name": "component/drawer/exit-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-drawer-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.drawer.enter-offset",
+      "name": "component/drawer/enter-offset",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-drawer-enter-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.toast.width",
+      "name": "component/toast/width",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-toast-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.toast.enter-duration",
+      "name": "component/toast/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-toast-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.toast.exit-duration",
+      "name": "component/toast/exit-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-toast-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.toast.enter-offset",
+      "name": "component/toast/enter-offset",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-toast-enter-offset)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.toast.auto-dismiss",
+      "name": "component/toast/auto-dismiss",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "description": "Default auto-dismiss delay. Pauses on hover and focus.",
+      "codeSyntax": {
+        "WEB": "var(--eds-component-toast-auto-dismiss)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.progress.height",
+      "name": "component/progress/height",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-progress-height)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.progress.duration",
+      "name": "component/progress/duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-progress-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.command-palette.width",
+      "name": "component/command-palette/width",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-command-palette-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.command-palette.enter-duration",
+      "name": "component/command-palette/enter-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-command-palette-enter-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.command-palette.exit-duration",
+      "name": "component/command-palette/exit-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-command-palette-exit-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.command-palette.item-stagger",
+      "name": "component/command-palette/item-stagger",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-command-palette-item-stagger)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.sidebar.width",
+      "name": "component/sidebar/width",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-sidebar-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.sidebar.collapsed-width",
+      "name": "component/sidebar/collapsed-width",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-sidebar-collapsed-width)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.sidebar.duration",
+      "name": "component/sidebar/duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-sidebar-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.chart.draw-duration",
+      "name": "component/chart/draw-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-chart-draw-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.chart.stagger",
+      "name": "component/chart/stagger",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-chart-stagger)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.skeleton.shimmer-duration",
+      "name": "component/skeleton/shimmer-duration",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-skeleton-shimmer-duration)"
+      }
+    },
+    {
+      "action": "CREATE",
+      "id": "var:component.radio.mark-scale",
+      "name": "component/radio/mark-scale",
+      "variableCollectionId": "component",
+      "resolvedType": "FLOAT",
+      "scopes": [
+        "GAP",
+        "WIDTH_HEIGHT"
+      ],
+      "hiddenFromPublishing": false,
+      "codeSyntax": {
+        "WEB": "var(--eds-component-radio-mark-scale)"
       }
     }
   ],
@@ -4613,29 +6136,729 @@
       "value": 1280
     },
     {
+      "variableId": "var:motion.duration.instant",
+      "modeId": "motion:Standard",
+      "value": 50
+    },
+    {
+      "variableId": "var:motion.duration.instant",
+      "modeId": "motion:Reduced",
+      "value": 50
+    },
+    {
       "variableId": "var:motion.duration.fast",
-      "modeId": "primitives:Value",
+      "modeId": "motion:Standard",
+      "value": 100
+    },
+    {
+      "variableId": "var:motion.duration.fast",
+      "modeId": "motion:Reduced",
       "value": 100
     },
     {
       "variableId": "var:motion.duration.base",
-      "modeId": "primitives:Value",
+      "modeId": "motion:Standard",
       "value": 200
     },
     {
+      "variableId": "var:motion.duration.base",
+      "modeId": "motion:Reduced",
+      "value": 100
+    },
+    {
       "variableId": "var:motion.duration.slow",
-      "modeId": "primitives:Value",
+      "modeId": "motion:Standard",
       "value": 300
     },
     {
+      "variableId": "var:motion.duration.slow",
+      "modeId": "motion:Reduced",
+      "value": 100
+    },
+    {
+      "variableId": "var:motion.duration.slower",
+      "modeId": "motion:Standard",
+      "value": 450
+    },
+    {
+      "variableId": "var:motion.duration.slower",
+      "modeId": "motion:Reduced",
+      "value": 100
+    },
+    {
+      "variableId": "var:motion.duration.slowest",
+      "modeId": "motion:Standard",
+      "value": 700
+    },
+    {
+      "variableId": "var:motion.duration.slowest",
+      "modeId": "motion:Reduced",
+      "value": 100
+    },
+    {
       "variableId": "var:motion.easing.standard",
-      "modeId": "primitives:Value",
+      "modeId": "motion:Standard",
+      "value": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    {
+      "variableId": "var:motion.easing.standard",
+      "modeId": "motion:Reduced",
       "value": "cubic-bezier(0.2, 0, 0, 1)"
     },
     {
       "variableId": "var:motion.easing.emphasized",
-      "modeId": "primitives:Value",
+      "modeId": "motion:Standard",
       "value": "cubic-bezier(0.3, 0, 0, 1.2)"
+    },
+    {
+      "variableId": "var:motion.easing.emphasized",
+      "modeId": "motion:Reduced",
+      "value": "cubic-bezier(0.3, 0, 0, 1.2)"
+    },
+    {
+      "variableId": "var:motion.easing.decelerate",
+      "modeId": "motion:Standard",
+      "value": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+    },
+    {
+      "variableId": "var:motion.easing.decelerate",
+      "modeId": "motion:Reduced",
+      "value": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+    },
+    {
+      "variableId": "var:motion.easing.accelerate",
+      "modeId": "motion:Standard",
+      "value": "cubic-bezier(0.3, 0, 0.8, 0.15)"
+    },
+    {
+      "variableId": "var:motion.easing.accelerate",
+      "modeId": "motion:Reduced",
+      "value": "cubic-bezier(0.3, 0, 0.8, 0.15)"
+    },
+    {
+      "variableId": "var:motion.easing.linear",
+      "modeId": "motion:Standard",
+      "value": "cubic-bezier(0, 0, 1, 1)"
+    },
+    {
+      "variableId": "var:motion.easing.linear",
+      "modeId": "motion:Reduced",
+      "value": "cubic-bezier(0, 0, 1, 1)"
+    },
+    {
+      "variableId": "var:motion.spring.soft.stiffness",
+      "modeId": "motion:Standard",
+      "value": 170
+    },
+    {
+      "variableId": "var:motion.spring.soft.stiffness",
+      "modeId": "motion:Reduced",
+      "value": 170
+    },
+    {
+      "variableId": "var:motion.spring.soft.damping",
+      "modeId": "motion:Standard",
+      "value": 26
+    },
+    {
+      "variableId": "var:motion.spring.soft.damping",
+      "modeId": "motion:Reduced",
+      "value": 26
+    },
+    {
+      "variableId": "var:motion.spring.soft.mass",
+      "modeId": "motion:Standard",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.soft.mass",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.default.stiffness",
+      "modeId": "motion:Standard",
+      "value": 300
+    },
+    {
+      "variableId": "var:motion.spring.default.stiffness",
+      "modeId": "motion:Reduced",
+      "value": 300
+    },
+    {
+      "variableId": "var:motion.spring.default.damping",
+      "modeId": "motion:Standard",
+      "value": 30
+    },
+    {
+      "variableId": "var:motion.spring.default.damping",
+      "modeId": "motion:Reduced",
+      "value": 30
+    },
+    {
+      "variableId": "var:motion.spring.default.mass",
+      "modeId": "motion:Standard",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.default.mass",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.snappy.stiffness",
+      "modeId": "motion:Standard",
+      "value": 500
+    },
+    {
+      "variableId": "var:motion.spring.snappy.stiffness",
+      "modeId": "motion:Reduced",
+      "value": 500
+    },
+    {
+      "variableId": "var:motion.spring.snappy.damping",
+      "modeId": "motion:Standard",
+      "value": 35
+    },
+    {
+      "variableId": "var:motion.spring.snappy.damping",
+      "modeId": "motion:Reduced",
+      "value": 35
+    },
+    {
+      "variableId": "var:motion.spring.snappy.mass",
+      "modeId": "motion:Standard",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.snappy.mass",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.bouncy.stiffness",
+      "modeId": "motion:Standard",
+      "value": 400
+    },
+    {
+      "variableId": "var:motion.spring.bouncy.stiffness",
+      "modeId": "motion:Reduced",
+      "value": 400
+    },
+    {
+      "variableId": "var:motion.spring.bouncy.damping",
+      "modeId": "motion:Standard",
+      "value": 18
+    },
+    {
+      "variableId": "var:motion.spring.bouncy.damping",
+      "modeId": "motion:Reduced",
+      "value": 18
+    },
+    {
+      "variableId": "var:motion.spring.bouncy.mass",
+      "modeId": "motion:Standard",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.spring.bouncy.mass",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.delay.none",
+      "modeId": "motion:Standard",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.delay.none",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.delay.short",
+      "modeId": "motion:Standard",
+      "value": 100
+    },
+    {
+      "variableId": "var:motion.delay.short",
+      "modeId": "motion:Reduced",
+      "value": 100
+    },
+    {
+      "variableId": "var:motion.delay.medium",
+      "modeId": "motion:Standard",
+      "value": 300
+    },
+    {
+      "variableId": "var:motion.delay.medium",
+      "modeId": "motion:Reduced",
+      "value": 300
+    },
+    {
+      "variableId": "var:motion.delay.long",
+      "modeId": "motion:Standard",
+      "value": 500
+    },
+    {
+      "variableId": "var:motion.delay.long",
+      "modeId": "motion:Reduced",
+      "value": 500
+    },
+    {
+      "variableId": "var:motion.stagger.tight",
+      "modeId": "motion:Standard",
+      "value": 20
+    },
+    {
+      "variableId": "var:motion.stagger.tight",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.stagger.base",
+      "modeId": "motion:Standard",
+      "value": 40
+    },
+    {
+      "variableId": "var:motion.stagger.base",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.stagger.loose",
+      "modeId": "motion:Standard",
+      "value": 80
+    },
+    {
+      "variableId": "var:motion.stagger.loose",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.distance.xs",
+      "modeId": "motion:Standard",
+      "value": 4
+    },
+    {
+      "variableId": "var:motion.distance.xs",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.distance.sm",
+      "modeId": "motion:Standard",
+      "value": 8
+    },
+    {
+      "variableId": "var:motion.distance.sm",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.distance.md",
+      "modeId": "motion:Standard",
+      "value": 16
+    },
+    {
+      "variableId": "var:motion.distance.md",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.distance.lg",
+      "modeId": "motion:Standard",
+      "value": 24
+    },
+    {
+      "variableId": "var:motion.distance.lg",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.scale.press",
+      "modeId": "motion:Standard",
+      "value": 0.97
+    },
+    {
+      "variableId": "var:motion.scale.press",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.scale.hover",
+      "modeId": "motion:Standard",
+      "value": 1.02
+    },
+    {
+      "variableId": "var:motion.scale.hover",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.scale.enter",
+      "modeId": "motion:Standard",
+      "value": 0.96
+    },
+    {
+      "variableId": "var:motion.scale.enter",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.scale.exit",
+      "modeId": "motion:Standard",
+      "value": 0.98
+    },
+    {
+      "variableId": "var:motion.scale.exit",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.opacity.hidden",
+      "modeId": "motion:Standard",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.opacity.hidden",
+      "modeId": "motion:Reduced",
+      "value": 0
+    },
+    {
+      "variableId": "var:motion.opacity.dim",
+      "modeId": "motion:Standard",
+      "value": 0.4
+    },
+    {
+      "variableId": "var:motion.opacity.dim",
+      "modeId": "motion:Reduced",
+      "value": 0.4
+    },
+    {
+      "variableId": "var:motion.opacity.visible",
+      "modeId": "motion:Standard",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.opacity.visible",
+      "modeId": "motion:Reduced",
+      "value": 1
+    },
+    {
+      "variableId": "var:motion.rotation.quarter",
+      "modeId": "motion:Standard",
+      "value": 90
+    },
+    {
+      "variableId": "var:motion.rotation.quarter",
+      "modeId": "motion:Reduced",
+      "value": 90
+    },
+    {
+      "variableId": "var:motion.rotation.half",
+      "modeId": "motion:Standard",
+      "value": 180
+    },
+    {
+      "variableId": "var:motion.rotation.half",
+      "modeId": "motion:Reduced",
+      "value": 180
+    },
+    {
+      "variableId": "var:motion.rotation.full",
+      "modeId": "motion:Standard",
+      "value": 360
+    },
+    {
+      "variableId": "var:motion.rotation.full",
+      "modeId": "motion:Reduced",
+      "value": 360
+    },
+    {
+      "variableId": "var:motion.semantic.state-duration",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.state-duration",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.state-easing",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.standard"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.state-easing",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.standard"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.enter-duration",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.base"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.enter-duration",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.base"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.enter-easing",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.decelerate"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.enter-easing",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.decelerate"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.exit-duration",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.exit-duration",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.exit-easing",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.accelerate"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.exit-easing",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.accelerate"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.expressive-duration",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.slow"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.expressive-duration",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.slow"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.expressive-easing",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.emphasized"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.expressive-easing",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.easing.emphasized"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.overlay-offset",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.sm"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.overlay-offset",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.sm"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.overlay-scale",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.scale.enter"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.overlay-scale",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.scale.enter"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.press-scale",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.scale.press"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.press-scale",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.scale.press"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.list-stagger",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.stagger.base"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.list-stagger",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.stagger.base"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spring-stiffness",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.spring.default.stiffness"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spring-stiffness",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.spring.default.stiffness"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spring-damping",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.spring.default.damping"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spring-damping",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.spring.default.damping"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spring-mass",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.spring.default.mass"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spring-mass",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.spring.default.mass"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.chart-duration",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.slower"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.chart-duration",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.slower"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.tooltip-delay",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.delay.medium"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.tooltip-delay",
+      "modeId": "motion:Reduced",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.delay.medium"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spatial-duration",
+      "modeId": "motion:Standard",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.base"
+      }
+    },
+    {
+      "variableId": "var:motion.semantic.spatial-duration",
+      "modeId": "motion:Reduced",
+      "value": 0.01
     },
     {
       "variableId": "var:z.sticky",
@@ -4653,6 +6876,11 @@
       "value": 1100
     },
     {
+      "variableId": "var:z.toast",
+      "modeId": "primitives:Value",
+      "value": 1300
+    },
+    {
       "variableId": "var:size.target-min",
       "modeId": "primitives:Value",
       "value": 24
@@ -4668,9 +6896,19 @@
       "value": 28
     },
     {
+      "variableId": "var:component.button.height-sm",
+      "modeId": "component:Compact",
+      "value": 24
+    },
+    {
       "variableId": "var:component.button.height-md",
       "modeId": "component:Value",
       "value": 34
+    },
+    {
+      "variableId": "var:component.button.height-md",
+      "modeId": "component:Compact",
+      "value": 28
     },
     {
       "variableId": "var:component.button.height-lg",
@@ -4678,11 +6916,24 @@
       "value": 44
     },
     {
+      "variableId": "var:component.button.height-lg",
+      "modeId": "component:Compact",
+      "value": 36
+    },
+    {
       "variableId": "var:component.button.padding-x-sm",
       "modeId": "component:Value",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:component.button.padding-x-sm",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.1"
       }
     },
     {
@@ -4694,6 +6945,14 @@
       }
     },
     {
+      "variableId": "var:component.button.padding-x-md",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
       "variableId": "var:component.button.padding-x-lg",
       "modeId": "component:Value",
       "value": {
@@ -4702,9 +6961,22 @@
       }
     },
     {
+      "variableId": "var:component.button.padding-x-lg",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
+      }
+    },
+    {
       "variableId": "var:component.button.gap",
       "modeId": "component:Value",
       "value": 6
+    },
+    {
+      "variableId": "var:component.button.gap",
+      "modeId": "component:Compact",
+      "value": 4
     },
     {
       "variableId": "var:component.button.radius",
@@ -4715,9 +6987,38 @@
       }
     },
     {
+      "variableId": "var:component.button.radius",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.sm"
+      }
+    },
+    {
+      "variableId": "var:component.button.press-scale",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.press-scale"
+      }
+    },
+    {
+      "variableId": "var:component.button.press-scale",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.press-scale"
+      }
+    },
+    {
       "variableId": "var:component.field.height",
       "modeId": "component:Value",
       "value": 36
+    },
+    {
+      "variableId": "var:component.field.height",
+      "modeId": "component:Compact",
+      "value": 30
     },
     {
       "variableId": "var:component.field.padding-x",
@@ -4725,8 +7026,21 @@
       "value": 10
     },
     {
+      "variableId": "var:component.field.padding-x",
+      "modeId": "component:Compact",
+      "value": 8
+    },
+    {
       "variableId": "var:component.field.radius",
       "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.sm"
+      }
+    },
+    {
+      "variableId": "var:component.field.radius",
+      "modeId": "component:Compact",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:radius.sm"
@@ -4738,8 +7052,18 @@
       "value": 5
     },
     {
+      "variableId": "var:component.field.gap",
+      "modeId": "component:Compact",
+      "value": 3
+    },
+    {
       "variableId": "var:component.checkbox.size",
       "modeId": "component:Value",
+      "value": 18
+    },
+    {
+      "variableId": "var:component.checkbox.size",
+      "modeId": "component:Compact",
       "value": 18
     },
     {
@@ -4751,8 +7075,31 @@
       }
     },
     {
+      "variableId": "var:component.checkbox.radius",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.sm"
+      }
+    },
+    {
+      "variableId": "var:component.checkbox.mark-scale",
+      "modeId": "component:Value",
+      "value": 0.5
+    },
+    {
+      "variableId": "var:component.checkbox.mark-scale",
+      "modeId": "component:Compact",
+      "value": 0.5
+    },
+    {
       "variableId": "var:component.switch.width",
       "modeId": "component:Value",
+      "value": 38
+    },
+    {
+      "variableId": "var:component.switch.width",
+      "modeId": "component:Compact",
       "value": 38
     },
     {
@@ -4761,13 +7108,44 @@
       "value": 24
     },
     {
+      "variableId": "var:component.switch.height",
+      "modeId": "component:Compact",
+      "value": 24
+    },
+    {
       "variableId": "var:component.switch.thumb-size",
       "modeId": "component:Value",
       "value": 18
     },
     {
+      "variableId": "var:component.switch.thumb-size",
+      "modeId": "component:Compact",
+      "value": 18
+    },
+    {
+      "variableId": "var:component.switch.thumb-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.switch.thumb-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
       "variableId": "var:component.avatar.size-sm",
       "modeId": "component:Value",
+      "value": 24
+    },
+    {
+      "variableId": "var:component.avatar.size-sm",
+      "modeId": "component:Compact",
       "value": 24
     },
     {
@@ -4776,8 +7154,18 @@
       "value": 30
     },
     {
+      "variableId": "var:component.avatar.size-md",
+      "modeId": "component:Compact",
+      "value": 30
+    },
+    {
       "variableId": "var:component.avatar.size-lg",
       "modeId": "component:Value",
+      "value": 40
+    },
+    {
+      "variableId": "var:component.avatar.size-lg",
+      "modeId": "component:Compact",
       "value": 40
     },
     {
@@ -4786,8 +7174,21 @@
       "value": 14
     },
     {
+      "variableId": "var:component.message.padding",
+      "modeId": "component:Compact",
+      "value": 10
+    },
+    {
       "variableId": "var:component.message.radius",
       "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.sm"
+      }
+    },
+    {
+      "variableId": "var:component.message.radius",
+      "modeId": "component:Compact",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:radius.sm"
@@ -4799,13 +7200,76 @@
       "value": 220
     },
     {
+      "variableId": "var:component.menu.width",
+      "modeId": "component:Compact",
+      "value": 220
+    },
+    {
       "variableId": "var:component.menu.item-height",
       "modeId": "component:Value",
       "value": 32
     },
     {
+      "variableId": "var:component.menu.item-height",
+      "modeId": "component:Compact",
+      "value": 28
+    },
+    {
+      "variableId": "var:component.menu.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.menu.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.menu.exit-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.menu.exit-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.menu.enter-offset",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.xs"
+      }
+    },
+    {
+      "variableId": "var:component.menu.enter-offset",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.xs"
+      }
+    },
+    {
       "variableId": "var:component.modal.width",
       "modeId": "component:Value",
+      "value": 620
+    },
+    {
+      "variableId": "var:component.modal.width",
+      "modeId": "component:Compact",
       "value": 620
     },
     {
@@ -4817,8 +7281,85 @@
       }
     },
     {
+      "variableId": "var:component.modal.radius",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.sm"
+      }
+    },
+    {
+      "variableId": "var:component.modal.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.modal.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.modal.exit-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.modal.exit-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.modal.enter-offset",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.overlay-offset"
+      }
+    },
+    {
+      "variableId": "var:component.modal.enter-offset",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.overlay-offset"
+      }
+    },
+    {
+      "variableId": "var:component.modal.enter-scale",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.overlay-scale"
+      }
+    },
+    {
+      "variableId": "var:component.modal.enter-scale",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.overlay-scale"
+      }
+    },
+    {
       "variableId": "var:component.tooltip.max-width",
       "modeId": "component:Value",
+      "value": 280
+    },
+    {
+      "variableId": "var:component.tooltip.max-width",
+      "modeId": "component:Compact",
       "value": 280
     },
     {
@@ -4830,11 +7371,59 @@
       }
     },
     {
+      "variableId": "var:component.tooltip.radius",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.md"
+      }
+    },
+    {
+      "variableId": "var:component.tooltip.delay",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.tooltip-delay"
+      }
+    },
+    {
+      "variableId": "var:component.tooltip.delay",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.tooltip-delay"
+      }
+    },
+    {
+      "variableId": "var:component.tooltip.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:component.tooltip.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
       "variableId": "var:component.card.padding",
       "modeId": "component:Value",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:component.card.padding",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
       }
     },
     {
@@ -4846,11 +7435,59 @@
       }
     },
     {
+      "variableId": "var:component.card.radius",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:radius.md"
+      }
+    },
+    {
+      "variableId": "var:component.card.hover-lift",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.xs"
+      }
+    },
+    {
+      "variableId": "var:component.card.hover-lift",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.xs"
+      }
+    },
+    {
+      "variableId": "var:component.card.hover-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:component.card.hover-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
       "variableId": "var:component.table.cell-padding-x",
       "modeId": "component:Value",
       "value": {
         "type": "VARIABLE_ALIAS",
         "id": "var:space.4"
+      }
+    },
+    {
+      "variableId": "var:component.table.cell-padding-x",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.3"
       }
     },
     {
@@ -4860,6 +7497,444 @@
         "type": "VARIABLE_ALIAS",
         "id": "var:space.3"
       }
+    },
+    {
+      "variableId": "var:component.table.cell-padding-y",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:space.2"
+      }
+    },
+    {
+      "variableId": "var:component.table.row-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:component.table.row-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.fast"
+      }
+    },
+    {
+      "variableId": "var:component.popover.width",
+      "modeId": "component:Value",
+      "value": 320
+    },
+    {
+      "variableId": "var:component.popover.width",
+      "modeId": "component:Compact",
+      "value": 320
+    },
+    {
+      "variableId": "var:component.popover.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.popover.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.popover.exit-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.popover.exit-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.popover.enter-offset",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.xs"
+      }
+    },
+    {
+      "variableId": "var:component.popover.enter-offset",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.xs"
+      }
+    },
+    {
+      "variableId": "var:component.accordion.duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.base"
+      }
+    },
+    {
+      "variableId": "var:component.accordion.duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.base"
+      }
+    },
+    {
+      "variableId": "var:component.accordion.icon-rotation",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.rotation.half"
+      }
+    },
+    {
+      "variableId": "var:component.accordion.icon-rotation",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.rotation.half"
+      }
+    },
+    {
+      "variableId": "var:component.accordion.icon-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.accordion.icon-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.tabs.indicator-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.tabs.indicator-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.drawer.width",
+      "modeId": "component:Value",
+      "value": 420
+    },
+    {
+      "variableId": "var:component.drawer.width",
+      "modeId": "component:Compact",
+      "value": 420
+    },
+    {
+      "variableId": "var:component.drawer.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.drawer.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.drawer.exit-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.drawer.exit-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.drawer.enter-offset",
+      "modeId": "component:Value",
+      "value": 100
+    },
+    {
+      "variableId": "var:component.drawer.enter-offset",
+      "modeId": "component:Compact",
+      "value": 100
+    },
+    {
+      "variableId": "var:component.toast.width",
+      "modeId": "component:Value",
+      "value": 380
+    },
+    {
+      "variableId": "var:component.toast.width",
+      "modeId": "component:Compact",
+      "value": 380
+    },
+    {
+      "variableId": "var:component.toast.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.toast.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.toast.exit-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.toast.exit-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.toast.enter-offset",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.md"
+      }
+    },
+    {
+      "variableId": "var:component.toast.enter-offset",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.distance.md"
+      }
+    },
+    {
+      "variableId": "var:component.toast.auto-dismiss",
+      "modeId": "component:Value",
+      "value": 6000
+    },
+    {
+      "variableId": "var:component.toast.auto-dismiss",
+      "modeId": "component:Compact",
+      "value": 6000
+    },
+    {
+      "variableId": "var:component.progress.height",
+      "modeId": "component:Value",
+      "value": 8
+    },
+    {
+      "variableId": "var:component.progress.height",
+      "modeId": "component:Compact",
+      "value": 8
+    },
+    {
+      "variableId": "var:component.progress.duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.slow"
+      }
+    },
+    {
+      "variableId": "var:component.progress.duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.duration.slow"
+      }
+    },
+    {
+      "variableId": "var:component.command-palette.width",
+      "modeId": "component:Value",
+      "value": 640
+    },
+    {
+      "variableId": "var:component.command-palette.width",
+      "modeId": "component:Compact",
+      "value": 640
+    },
+    {
+      "variableId": "var:component.command-palette.enter-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.command-palette.enter-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.enter-duration"
+      }
+    },
+    {
+      "variableId": "var:component.command-palette.exit-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.command-palette.exit-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.exit-duration"
+      }
+    },
+    {
+      "variableId": "var:component.command-palette.item-stagger",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.stagger.tight"
+      }
+    },
+    {
+      "variableId": "var:component.command-palette.item-stagger",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.stagger.tight"
+      }
+    },
+    {
+      "variableId": "var:component.sidebar.width",
+      "modeId": "component:Value",
+      "value": 264
+    },
+    {
+      "variableId": "var:component.sidebar.width",
+      "modeId": "component:Compact",
+      "value": 264
+    },
+    {
+      "variableId": "var:component.sidebar.collapsed-width",
+      "modeId": "component:Value",
+      "value": 64
+    },
+    {
+      "variableId": "var:component.sidebar.collapsed-width",
+      "modeId": "component:Compact",
+      "value": 64
+    },
+    {
+      "variableId": "var:component.sidebar.duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.sidebar.duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.spatial-duration"
+      }
+    },
+    {
+      "variableId": "var:component.chart.draw-duration",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.chart-duration"
+      }
+    },
+    {
+      "variableId": "var:component.chart.draw-duration",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.semantic.chart-duration"
+      }
+    },
+    {
+      "variableId": "var:component.chart.stagger",
+      "modeId": "component:Value",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.stagger.base"
+      }
+    },
+    {
+      "variableId": "var:component.chart.stagger",
+      "modeId": "component:Compact",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "id": "var:motion.stagger.base"
+      }
+    },
+    {
+      "variableId": "var:component.skeleton.shimmer-duration",
+      "modeId": "component:Value",
+      "value": 1400
+    },
+    {
+      "variableId": "var:component.skeleton.shimmer-duration",
+      "modeId": "component:Compact",
+      "value": 1400
+    },
+    {
+      "variableId": "var:component.radio.mark-scale",
+      "modeId": "component:Value",
+      "value": 0.4
+    },
+    {
+      "variableId": "var:component.radio.mark-scale",
+      "modeId": "component:Compact",
+      "value": 0.4
     }
   ]
 }

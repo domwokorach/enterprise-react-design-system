@@ -203,6 +203,6 @@ test('Component search filters by name, keyword and category', async ({ page }) 
   await expect(page.locator('#component-table')).toHaveCount(0);
 });
 
-test('all 26 components are listed', async ({ page }) => {
-  await expect(page.locator('.component-card')).toHaveCount(26);
+test('all 36 components are listed', async ({ page }) => {
+  await expect(page.locator('.component-card')).toHaveCount(36);
 });

@@ -31,11 +31,8 @@
   flex: none;
 }
 
+/* Reduced motion is token-driven: spatial tokens collapse to zero and durations are capped (see tokens.css). */
 @media (prefers-reduced-motion: reduce) {
-  :where([class^='eds-'], [class*=' eds-']),
-  :where([class^='eds-'], [class*=' eds-'])::before,
-  :where([class^='eds-'], [class*=' eds-'])::after {
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+  :root:not([data-motion='full']) { scroll-behavior: auto; }
 }
+:root[data-motion='reduced'] { scroll-behavior: auto; }

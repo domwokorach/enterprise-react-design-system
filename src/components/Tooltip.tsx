@@ -1,5 +1,6 @@
 import { cloneElement, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../internal/utils.js';
+import { motionTokens } from '../motion/tokens.js';
 
 export interface TooltipProps {
   /** Short supplementary text. Never put essential information or interactive content here. */
@@ -7,7 +8,7 @@ export interface TooltipProps {
   /** A single focusable element. It receives `aria-describedby`. */
   children: ReactElement<{ 'aria-describedby'?: string }>;
   placement?: 'top' | 'bottom' | 'left' | 'right';
-  /** Hover delay in milliseconds (focus shows immediately). */
+  /** Hover delay in milliseconds (focus shows immediately). Defaults to the `component.tooltip.delay` token. */
   delay?: number;
 }
 
@@ -15,7 +16,7 @@ export interface TooltipProps {
  * Meets WCAG 1.4.13: dismissible with Escape, hoverable (the tooltip is inside the hover area) and persistent
  * until hover or focus leaves. The element is always mounted (display: none until open) so `aria-describedby` resolves on focus.
  */
-export function Tooltip({ content, children, placement = 'top', delay = 300 }: TooltipProps) {
+export function Tooltip({ content, children, placement = 'top', delay = motionTokens.component.tooltip.delay * 1000 }: TooltipProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);

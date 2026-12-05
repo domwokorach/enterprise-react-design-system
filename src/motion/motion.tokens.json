@@ -1,0 +1,1434 @@
+{
+  "$description": "Generated motion tokens (W3C DTCG subset). `tokens` mirror the canonical source; `resolved` lists CSS values per mode.",
+  "tokens": {
+    "motion.duration.instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 50,
+        "unit": "ms"
+      },
+      "$description": "Micro-feedback: colour and opacity changes.",
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 50,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.duration.fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 100,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.duration.base": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 100,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.duration.slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 100,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.duration.slower": {
+      "$type": "duration",
+      "$value": {
+        "value": 450,
+        "unit": "ms"
+      },
+      "$description": "Large spatial changes and chart draws.",
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 100,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.duration.slowest": {
+      "$type": "duration",
+      "$value": {
+        "value": 700,
+        "unit": "ms"
+      },
+      "$description": "Expressive sequences only.",
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 100,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.easing.standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "motion.easing.emphasized": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.3,
+        0,
+        0,
+        1.2
+      ]
+    },
+    "motion.easing.decelerate": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.05,
+        0.7,
+        0.1,
+        1
+      ],
+      "$description": "Entrances: arrive quickly, settle gently."
+    },
+    "motion.easing.accelerate": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.3,
+        0,
+        0.8,
+        0.15
+      ],
+      "$description": "Exits: leave slowly, finish quickly."
+    },
+    "motion.easing.linear": {
+      "$type": "cubicBezier",
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "$description": "Continuous loops only."
+    },
+    "motion.spring.soft.stiffness": {
+      "$type": "number",
+      "$value": 170
+    },
+    "motion.spring.soft.damping": {
+      "$type": "number",
+      "$value": 26
+    },
+    "motion.spring.soft.mass": {
+      "$type": "number",
+      "$value": 1
+    },
+    "motion.spring.default.stiffness": {
+      "$type": "number",
+      "$value": 300
+    },
+    "motion.spring.default.damping": {
+      "$type": "number",
+      "$value": 30
+    },
+    "motion.spring.default.mass": {
+      "$type": "number",
+      "$value": 1
+    },
+    "motion.spring.snappy.stiffness": {
+      "$type": "number",
+      "$value": 500
+    },
+    "motion.spring.snappy.damping": {
+      "$type": "number",
+      "$value": 35
+    },
+    "motion.spring.snappy.mass": {
+      "$type": "number",
+      "$value": 1
+    },
+    "motion.spring.bouncy.stiffness": {
+      "$type": "number",
+      "$value": 400
+    },
+    "motion.spring.bouncy.damping": {
+      "$type": "number",
+      "$value": 18
+    },
+    "motion.spring.bouncy.mass": {
+      "$type": "number",
+      "$value": 1
+    },
+    "motion.delay.none": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      }
+    },
+    "motion.delay.short": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      }
+    },
+    "motion.delay.medium": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
+    },
+    "motion.delay.long": {
+      "$type": "duration",
+      "$value": {
+        "value": 500,
+        "unit": "ms"
+      }
+    },
+    "motion.stagger.tight": {
+      "$type": "duration",
+      "$value": {
+        "value": 20,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.stagger.base": {
+      "$type": "duration",
+      "$value": {
+        "value": 40,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.stagger.loose": {
+      "$type": "duration",
+      "$value": {
+        "value": 80,
+        "unit": "ms"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "motion.distance.xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "motion.distance.sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "motion.distance.md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "motion.distance.lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "motion.scale.press": {
+      "$type": "number",
+      "$value": 0.97,
+      "$extensions": {
+        "eds.modes": {
+          "reduced": 1
+        }
+      }
+    },
+    "motion.scale.hover": {
+      "$type": "number",
+      "$value": 1.02,
+      "$extensions": {
+        "eds.modes": {
+          "reduced": 1
+        }
+      }
+    },
+    "motion.scale.enter": {
+      "$type": "number",
+      "$value": 0.96,
+      "$extensions": {
+        "eds.modes": {
+          "reduced": 1
+        }
+      }
+    },
+    "motion.scale.exit": {
+      "$type": "number",
+      "$value": 0.98,
+      "$extensions": {
+        "eds.modes": {
+          "reduced": 1
+        }
+      }
+    },
+    "motion.opacity.hidden": {
+      "$type": "number",
+      "$value": 0
+    },
+    "motion.opacity.dim": {
+      "$type": "number",
+      "$value": 0.4
+    },
+    "motion.opacity.visible": {
+      "$type": "number",
+      "$value": 1
+    },
+    "motion.rotation.quarter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 90,
+        "unit": "deg"
+      }
+    },
+    "motion.rotation.half": {
+      "$type": "dimension",
+      "$value": {
+        "value": 180,
+        "unit": "deg"
+      }
+    },
+    "motion.rotation.full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "deg"
+      }
+    },
+    "motion.semantic.state-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Hover, press and selection feedback."
+    },
+    "motion.semantic.state-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.standard}"
+    },
+    "motion.semantic.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Entrances of overlays and content."
+    },
+    "motion.semantic.enter-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.decelerate}"
+    },
+    "motion.semantic.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Exits are faster than entrances."
+    },
+    "motion.semantic.exit-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.accelerate}"
+    },
+    "motion.semantic.expressive-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$description": "Expressive motion: celebrations, onboarding, empty states."
+    },
+    "motion.semantic.expressive-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.easing.emphasized}"
+    },
+    "motion.semantic.overlay-offset": {
+      "$type": "dimension",
+      "$value": "{motion.distance.sm}"
+    },
+    "motion.semantic.overlay-scale": {
+      "$type": "number",
+      "$value": "{motion.scale.enter}"
+    },
+    "motion.semantic.press-scale": {
+      "$type": "number",
+      "$value": "{motion.scale.press}"
+    },
+    "motion.semantic.list-stagger": {
+      "$type": "duration",
+      "$value": "{motion.stagger.base}"
+    },
+    "motion.semantic.spring-stiffness": {
+      "$type": "number",
+      "$value": "{motion.spring.default.stiffness}"
+    },
+    "motion.semantic.spring-damping": {
+      "$type": "number",
+      "$value": "{motion.spring.default.damping}"
+    },
+    "motion.semantic.spring-mass": {
+      "$type": "number",
+      "$value": "{motion.spring.default.mass}"
+    },
+    "motion.semantic.chart-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slower}"
+    },
+    "motion.semantic.tooltip-delay": {
+      "$type": "duration",
+      "$value": "{motion.delay.medium}"
+    },
+    "motion.semantic.spatial-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Movement that carries state (switch thumb, tab indicator, sidebar width). Instant under reduced motion; the end state is still applied.",
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0.01,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "component.button.press-scale": {
+      "$type": "number",
+      "$value": "{motion.semantic.press-scale}"
+    },
+    "component.checkbox.mark-scale": {
+      "$type": "number",
+      "$value": 0.5,
+      "$extensions": {
+        "eds.modes": {
+          "reduced": 1
+        }
+      }
+    },
+    "component.switch.thumb-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.spatial-duration}"
+    },
+    "component.menu.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.enter-duration}"
+    },
+    "component.menu.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.exit-duration}"
+    },
+    "component.menu.enter-offset": {
+      "$type": "dimension",
+      "$value": "{motion.distance.xs}"
+    },
+    "component.modal.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.enter-duration}"
+    },
+    "component.modal.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.exit-duration}"
+    },
+    "component.modal.enter-offset": {
+      "$type": "dimension",
+      "$value": "{motion.semantic.overlay-offset}"
+    },
+    "component.modal.enter-scale": {
+      "$type": "number",
+      "$value": "{motion.semantic.overlay-scale}"
+    },
+    "component.tooltip.delay": {
+      "$type": "duration",
+      "$value": "{motion.semantic.tooltip-delay}"
+    },
+    "component.tooltip.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "component.card.hover-lift": {
+      "$type": "dimension",
+      "$value": "{motion.distance.xs}"
+    },
+    "component.card.hover-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "component.table.row-duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}"
+    },
+    "component.popover.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.enter-duration}"
+    },
+    "component.popover.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.exit-duration}"
+    },
+    "component.popover.enter-offset": {
+      "$type": "dimension",
+      "$value": "{motion.distance.xs}"
+    },
+    "component.accordion.duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}"
+    },
+    "component.accordion.icon-rotation": {
+      "$type": "dimension",
+      "$value": "{motion.rotation.half}"
+    },
+    "component.accordion.icon-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.spatial-duration}"
+    },
+    "component.tabs.indicator-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.spatial-duration}"
+    },
+    "component.drawer.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.enter-duration}"
+    },
+    "component.drawer.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.exit-duration}"
+    },
+    "component.drawer.enter-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 100,
+        "unit": "%"
+      },
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0,
+            "unit": "%"
+          }
+        }
+      }
+    },
+    "component.toast.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.enter-duration}"
+    },
+    "component.toast.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.exit-duration}"
+    },
+    "component.toast.enter-offset": {
+      "$type": "dimension",
+      "$value": "{motion.distance.md}"
+    },
+    "component.toast.auto-dismiss": {
+      "$type": "duration",
+      "$value": {
+        "value": 6000,
+        "unit": "ms"
+      },
+      "$description": "Default auto-dismiss delay. Pauses on hover and focus."
+    },
+    "component.progress.duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.slow}",
+      "$extensions": {
+        "eds.modes": {
+          "reduced": {
+            "value": 0.01,
+            "unit": "ms"
+          }
+        }
+      }
+    },
+    "component.command-palette.enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.enter-duration}"
+    },
+    "component.command-palette.exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.exit-duration}"
+    },
+    "component.command-palette.item-stagger": {
+      "$type": "duration",
+      "$value": "{motion.stagger.tight}"
+    },
+    "component.sidebar.duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.spatial-duration}"
+    },
+    "component.chart.draw-duration": {
+      "$type": "duration",
+      "$value": "{motion.semantic.chart-duration}"
+    },
+    "component.chart.stagger": {
+      "$type": "duration",
+      "$value": "{motion.stagger.base}"
+    },
+    "component.skeleton.shimmer-duration": {
+      "$type": "duration",
+      "$value": {
+        "value": 1400,
+        "unit": "ms"
+      }
+    },
+    "component.radio.mark-scale": {
+      "$type": "number",
+      "$value": 0.4,
+      "$extensions": {
+        "eds.modes": {
+          "reduced": 1
+        }
+      }
+    }
+  },
+  "resolved": [
+    {
+      "path": "motion.duration.instant",
+      "cssVar": "--eds-motion-duration-instant",
+      "standard": "50ms",
+      "reduced": "50ms",
+      "type": "duration",
+      "description": "Micro-feedback: colour and opacity changes."
+    },
+    {
+      "path": "motion.duration.fast",
+      "cssVar": "--eds-motion-duration-fast",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.duration.base",
+      "cssVar": "--eds-motion-duration-base",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.duration.slow",
+      "cssVar": "--eds-motion-duration-slow",
+      "standard": "300ms",
+      "reduced": "100ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.duration.slower",
+      "cssVar": "--eds-motion-duration-slower",
+      "standard": "450ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "description": "Large spatial changes and chart draws."
+    },
+    {
+      "path": "motion.duration.slowest",
+      "cssVar": "--eds-motion-duration-slowest",
+      "standard": "700ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "description": "Expressive sequences only."
+    },
+    {
+      "path": "motion.easing.standard",
+      "cssVar": "--eds-motion-easing-standard",
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+      "type": "cubicBezier"
+    },
+    {
+      "path": "motion.easing.emphasized",
+      "cssVar": "--eds-motion-easing-emphasized",
+      "standard": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "reduced": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "type": "cubicBezier"
+    },
+    {
+      "path": "motion.easing.decelerate",
+      "cssVar": "--eds-motion-easing-decelerate",
+      "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "type": "cubicBezier",
+      "description": "Entrances: arrive quickly, settle gently."
+    },
+    {
+      "path": "motion.easing.accelerate",
+      "cssVar": "--eds-motion-easing-accelerate",
+      "standard": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "reduced": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "type": "cubicBezier",
+      "description": "Exits: leave slowly, finish quickly."
+    },
+    {
+      "path": "motion.easing.linear",
+      "cssVar": "--eds-motion-easing-linear",
+      "standard": "cubic-bezier(0, 0, 1, 1)",
+      "reduced": "cubic-bezier(0, 0, 1, 1)",
+      "type": "cubicBezier",
+      "description": "Continuous loops only."
+    },
+    {
+      "path": "motion.spring.soft.stiffness",
+      "cssVar": "--eds-motion-spring-soft-stiffness",
+      "standard": "170",
+      "reduced": "170",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.soft.damping",
+      "cssVar": "--eds-motion-spring-soft-damping",
+      "standard": "26",
+      "reduced": "26",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.soft.mass",
+      "cssVar": "--eds-motion-spring-soft-mass",
+      "standard": "1",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.default.stiffness",
+      "cssVar": "--eds-motion-spring-default-stiffness",
+      "standard": "300",
+      "reduced": "300",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.default.damping",
+      "cssVar": "--eds-motion-spring-default-damping",
+      "standard": "30",
+      "reduced": "30",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.default.mass",
+      "cssVar": "--eds-motion-spring-default-mass",
+      "standard": "1",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.snappy.stiffness",
+      "cssVar": "--eds-motion-spring-snappy-stiffness",
+      "standard": "500",
+      "reduced": "500",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.snappy.damping",
+      "cssVar": "--eds-motion-spring-snappy-damping",
+      "standard": "35",
+      "reduced": "35",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.snappy.mass",
+      "cssVar": "--eds-motion-spring-snappy-mass",
+      "standard": "1",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.bouncy.stiffness",
+      "cssVar": "--eds-motion-spring-bouncy-stiffness",
+      "standard": "400",
+      "reduced": "400",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.bouncy.damping",
+      "cssVar": "--eds-motion-spring-bouncy-damping",
+      "standard": "18",
+      "reduced": "18",
+      "type": "number"
+    },
+    {
+      "path": "motion.spring.bouncy.mass",
+      "cssVar": "--eds-motion-spring-bouncy-mass",
+      "standard": "1",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.delay.none",
+      "cssVar": "--eds-motion-delay-none",
+      "standard": "0ms",
+      "reduced": "0ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.delay.short",
+      "cssVar": "--eds-motion-delay-short",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.delay.medium",
+      "cssVar": "--eds-motion-delay-medium",
+      "standard": "300ms",
+      "reduced": "300ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.delay.long",
+      "cssVar": "--eds-motion-delay-long",
+      "standard": "500ms",
+      "reduced": "500ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.stagger.tight",
+      "cssVar": "--eds-motion-stagger-tight",
+      "standard": "20ms",
+      "reduced": "0ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.stagger.base",
+      "cssVar": "--eds-motion-stagger-base",
+      "standard": "40ms",
+      "reduced": "0ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.stagger.loose",
+      "cssVar": "--eds-motion-stagger-loose",
+      "standard": "80ms",
+      "reduced": "0ms",
+      "type": "duration"
+    },
+    {
+      "path": "motion.distance.xs",
+      "cssVar": "--eds-motion-distance-xs",
+      "standard": "4px",
+      "reduced": "0px",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.distance.sm",
+      "cssVar": "--eds-motion-distance-sm",
+      "standard": "8px",
+      "reduced": "0px",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.distance.md",
+      "cssVar": "--eds-motion-distance-md",
+      "standard": "16px",
+      "reduced": "0px",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.distance.lg",
+      "cssVar": "--eds-motion-distance-lg",
+      "standard": "24px",
+      "reduced": "0px",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.scale.press",
+      "cssVar": "--eds-motion-scale-press",
+      "standard": "0.97",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.scale.hover",
+      "cssVar": "--eds-motion-scale-hover",
+      "standard": "1.02",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.scale.enter",
+      "cssVar": "--eds-motion-scale-enter",
+      "standard": "0.96",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.scale.exit",
+      "cssVar": "--eds-motion-scale-exit",
+      "standard": "0.98",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.opacity.hidden",
+      "cssVar": "--eds-motion-opacity-hidden",
+      "standard": "0",
+      "reduced": "0",
+      "type": "number"
+    },
+    {
+      "path": "motion.opacity.dim",
+      "cssVar": "--eds-motion-opacity-dim",
+      "standard": "0.4",
+      "reduced": "0.4",
+      "type": "number"
+    },
+    {
+      "path": "motion.opacity.visible",
+      "cssVar": "--eds-motion-opacity-visible",
+      "standard": "1",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "motion.rotation.quarter",
+      "cssVar": "--eds-motion-rotation-quarter",
+      "standard": "90deg",
+      "reduced": "90deg",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.rotation.half",
+      "cssVar": "--eds-motion-rotation-half",
+      "standard": "180deg",
+      "reduced": "180deg",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.rotation.full",
+      "cssVar": "--eds-motion-rotation-full",
+      "standard": "360deg",
+      "reduced": "360deg",
+      "type": "dimension"
+    },
+    {
+      "path": "motion.semantic.state-duration",
+      "cssVar": "--eds-motion-semantic-state-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.fast",
+      "description": "Hover, press and selection feedback."
+    },
+    {
+      "path": "motion.semantic.state-easing",
+      "cssVar": "--eds-motion-semantic-state-easing",
+      "standard": "cubic-bezier(0.2, 0, 0, 1)",
+      "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+      "type": "cubicBezier",
+      "alias": "motion.easing.standard"
+    },
+    {
+      "path": "motion.semantic.enter-duration",
+      "cssVar": "--eds-motion-semantic-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.base",
+      "description": "Entrances of overlays and content."
+    },
+    {
+      "path": "motion.semantic.enter-easing",
+      "cssVar": "--eds-motion-semantic-enter-easing",
+      "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "type": "cubicBezier",
+      "alias": "motion.easing.decelerate"
+    },
+    {
+      "path": "motion.semantic.exit-duration",
+      "cssVar": "--eds-motion-semantic-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.fast",
+      "description": "Exits are faster than entrances."
+    },
+    {
+      "path": "motion.semantic.exit-easing",
+      "cssVar": "--eds-motion-semantic-exit-easing",
+      "standard": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "reduced": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "type": "cubicBezier",
+      "alias": "motion.easing.accelerate"
+    },
+    {
+      "path": "motion.semantic.expressive-duration",
+      "cssVar": "--eds-motion-semantic-expressive-duration",
+      "standard": "300ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.slow",
+      "description": "Expressive motion: celebrations, onboarding, empty states."
+    },
+    {
+      "path": "motion.semantic.expressive-easing",
+      "cssVar": "--eds-motion-semantic-expressive-easing",
+      "standard": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "reduced": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "type": "cubicBezier",
+      "alias": "motion.easing.emphasized"
+    },
+    {
+      "path": "motion.semantic.overlay-offset",
+      "cssVar": "--eds-motion-semantic-overlay-offset",
+      "standard": "8px",
+      "reduced": "0px",
+      "type": "dimension",
+      "alias": "motion.distance.sm"
+    },
+    {
+      "path": "motion.semantic.overlay-scale",
+      "cssVar": "--eds-motion-semantic-overlay-scale",
+      "standard": "0.96",
+      "reduced": "1",
+      "type": "number",
+      "alias": "motion.scale.enter"
+    },
+    {
+      "path": "motion.semantic.press-scale",
+      "cssVar": "--eds-motion-semantic-press-scale",
+      "standard": "0.97",
+      "reduced": "1",
+      "type": "number",
+      "alias": "motion.scale.press"
+    },
+    {
+      "path": "motion.semantic.list-stagger",
+      "cssVar": "--eds-motion-semantic-list-stagger",
+      "standard": "40ms",
+      "reduced": "0ms",
+      "type": "duration",
+      "alias": "motion.stagger.base"
+    },
+    {
+      "path": "motion.semantic.spring-stiffness",
+      "cssVar": "--eds-motion-semantic-spring-stiffness",
+      "standard": "300",
+      "reduced": "300",
+      "type": "number",
+      "alias": "motion.spring.default.stiffness"
+    },
+    {
+      "path": "motion.semantic.spring-damping",
+      "cssVar": "--eds-motion-semantic-spring-damping",
+      "standard": "30",
+      "reduced": "30",
+      "type": "number",
+      "alias": "motion.spring.default.damping"
+    },
+    {
+      "path": "motion.semantic.spring-mass",
+      "cssVar": "--eds-motion-semantic-spring-mass",
+      "standard": "1",
+      "reduced": "1",
+      "type": "number",
+      "alias": "motion.spring.default.mass"
+    },
+    {
+      "path": "motion.semantic.chart-duration",
+      "cssVar": "--eds-motion-semantic-chart-duration",
+      "standard": "450ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.slower"
+    },
+    {
+      "path": "motion.semantic.tooltip-delay",
+      "cssVar": "--eds-motion-semantic-tooltip-delay",
+      "standard": "300ms",
+      "reduced": "300ms",
+      "type": "duration",
+      "alias": "motion.delay.medium"
+    },
+    {
+      "path": "motion.semantic.spatial-duration",
+      "cssVar": "--eds-motion-semantic-spatial-duration",
+      "standard": "200ms",
+      "reduced": "0.01ms",
+      "type": "duration",
+      "alias": "motion.duration.base",
+      "description": "Movement that carries state (switch thumb, tab indicator, sidebar width). Instant under reduced motion; the end state is still applied."
+    },
+    {
+      "path": "component.button.press-scale",
+      "cssVar": "--eds-component-button-press-scale",
+      "standard": "0.97",
+      "reduced": "1",
+      "type": "number",
+      "alias": "motion.semantic.press-scale"
+    },
+    {
+      "path": "component.checkbox.mark-scale",
+      "cssVar": "--eds-component-checkbox-mark-scale",
+      "standard": "0.5",
+      "reduced": "1",
+      "type": "number"
+    },
+    {
+      "path": "component.switch.thumb-duration",
+      "cssVar": "--eds-component-switch-thumb-duration",
+      "standard": "200ms",
+      "reduced": "0.01ms",
+      "type": "duration",
+      "alias": "motion.semantic.spatial-duration"
+    },
+    {
+      "path": "component.menu.enter-duration",
+      "cssVar": "--eds-component-menu-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.enter-duration"
+    },
+    {
+      "path": "component.menu.exit-duration",
+      "cssVar": "--eds-component-menu-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.exit-duration"
+    },
+    {
+      "path": "component.menu.enter-offset",
+      "cssVar": "--eds-component-menu-enter-offset",
+      "standard": "4px",
+      "reduced": "0px",
+      "type": "dimension",
+      "alias": "motion.distance.xs"
+    },
+    {
+      "path": "component.modal.enter-duration",
+      "cssVar": "--eds-component-modal-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.enter-duration"
+    },
+    {
+      "path": "component.modal.exit-duration",
+      "cssVar": "--eds-component-modal-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.exit-duration"
+    },
+    {
+      "path": "component.modal.enter-offset",
+      "cssVar": "--eds-component-modal-enter-offset",
+      "standard": "8px",
+      "reduced": "0px",
+      "type": "dimension",
+      "alias": "motion.semantic.overlay-offset"
+    },
+    {
+      "path": "component.modal.enter-scale",
+      "cssVar": "--eds-component-modal-enter-scale",
+      "standard": "0.96",
+      "reduced": "1",
+      "type": "number",
+      "alias": "motion.semantic.overlay-scale"
+    },
+    {
+      "path": "component.tooltip.delay",
+      "cssVar": "--eds-component-tooltip-delay",
+      "standard": "300ms",
+      "reduced": "300ms",
+      "type": "duration",
+      "alias": "motion.semantic.tooltip-delay"
+    },
+    {
+      "path": "component.tooltip.enter-duration",
+      "cssVar": "--eds-component-tooltip-enter-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.fast"
+    },
+    {
+      "path": "component.card.hover-lift",
+      "cssVar": "--eds-component-card-hover-lift",
+      "standard": "4px",
+      "reduced": "0px",
+      "type": "dimension",
+      "alias": "motion.distance.xs"
+    },
+    {
+      "path": "component.card.hover-duration",
+      "cssVar": "--eds-component-card-hover-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.fast"
+    },
+    {
+      "path": "component.table.row-duration",
+      "cssVar": "--eds-component-table-row-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.fast"
+    },
+    {
+      "path": "component.popover.enter-duration",
+      "cssVar": "--eds-component-popover-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.enter-duration"
+    },
+    {
+      "path": "component.popover.exit-duration",
+      "cssVar": "--eds-component-popover-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.exit-duration"
+    },
+    {
+      "path": "component.popover.enter-offset",
+      "cssVar": "--eds-component-popover-enter-offset",
+      "standard": "4px",
+      "reduced": "0px",
+      "type": "dimension",
+      "alias": "motion.distance.xs"
+    },
+    {
+      "path": "component.accordion.duration",
+      "cssVar": "--eds-component-accordion-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.duration.base"
+    },
+    {
+      "path": "component.accordion.icon-rotation",
+      "cssVar": "--eds-component-accordion-icon-rotation",
+      "standard": "180deg",
+      "reduced": "180deg",
+      "type": "dimension",
+      "alias": "motion.rotation.half"
+    },
+    {
+      "path": "component.accordion.icon-duration",
+      "cssVar": "--eds-component-accordion-icon-duration",
+      "standard": "200ms",
+      "reduced": "0.01ms",
+      "type": "duration",
+      "alias": "motion.semantic.spatial-duration"
+    },
+    {
+      "path": "component.tabs.indicator-duration",
+      "cssVar": "--eds-component-tabs-indicator-duration",
+      "standard": "200ms",
+      "reduced": "0.01ms",
+      "type": "duration",
+      "alias": "motion.semantic.spatial-duration"
+    },
+    {
+      "path": "component.drawer.enter-duration",
+      "cssVar": "--eds-component-drawer-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.enter-duration"
+    },
+    {
+      "path": "component.drawer.exit-duration",
+      "cssVar": "--eds-component-drawer-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.exit-duration"
+    },
+    {
+      "path": "component.drawer.enter-offset",
+      "cssVar": "--eds-component-drawer-enter-offset",
+      "standard": "100%",
+      "reduced": "0%",
+      "type": "dimension"
+    },
+    {
+      "path": "component.toast.enter-duration",
+      "cssVar": "--eds-component-toast-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.enter-duration"
+    },
+    {
+      "path": "component.toast.exit-duration",
+      "cssVar": "--eds-component-toast-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.exit-duration"
+    },
+    {
+      "path": "component.toast.enter-offset",
+      "cssVar": "--eds-component-toast-enter-offset",
+      "standard": "16px",
+      "reduced": "0px",
+      "type": "dimension",
+      "alias": "motion.distance.md"
+    },
+    {
+      "path": "component.toast.auto-dismiss",
+      "cssVar": "--eds-component-toast-auto-dismiss",
+      "standard": "6000ms",
+      "reduced": "6000ms",
+      "type": "duration",
+      "description": "Default auto-dismiss delay. Pauses on hover and focus."
+    },
+    {
+      "path": "component.progress.duration",
+      "cssVar": "--eds-component-progress-duration",
+      "standard": "300ms",
+      "reduced": "0.01ms",
+      "type": "duration",
+      "alias": "motion.duration.slow"
+    },
+    {
+      "path": "component.command-palette.enter-duration",
+      "cssVar": "--eds-component-command-palette-enter-duration",
+      "standard": "200ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.enter-duration"
+    },
+    {
+      "path": "component.command-palette.exit-duration",
+      "cssVar": "--eds-component-command-palette-exit-duration",
+      "standard": "100ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.exit-duration"
+    },
+    {
+      "path": "component.command-palette.item-stagger",
+      "cssVar": "--eds-component-command-palette-item-stagger",
+      "standard": "20ms",
+      "reduced": "0ms",
+      "type": "duration",
+      "alias": "motion.stagger.tight"
+    },
+    {
+      "path": "component.sidebar.duration",
+      "cssVar": "--eds-component-sidebar-duration",
+      "standard": "200ms",
+      "reduced": "0.01ms",
+      "type": "duration",
+      "alias": "motion.semantic.spatial-duration"
+    },
+    {
+      "path": "component.chart.draw-duration",
+      "cssVar": "--eds-component-chart-draw-duration",
+      "standard": "450ms",
+      "reduced": "100ms",
+      "type": "duration",
+      "alias": "motion.semantic.chart-duration"
+    },
+    {
+      "path": "component.chart.stagger",
+      "cssVar": "--eds-component-chart-stagger",
+      "standard": "40ms",
+      "reduced": "0ms",
+      "type": "duration",
+      "alias": "motion.stagger.base"
+    },
+    {
+      "path": "component.skeleton.shimmer-duration",
+      "cssVar": "--eds-component-skeleton-shimmer-duration",
+      "standard": "1400ms",
+      "reduced": "1400ms",
+      "type": "duration"
+    },
+    {
+      "path": "component.radio.mark-scale",
+      "cssVar": "--eds-component-radio-mark-scale",
+      "standard": "0.4",
+      "reduced": "1",
+      "type": "number"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
+import { useId, useRef, type ReactNode, type RefObject } from 'react';
 import { cx } from '../internal/utils.js';
+import { useNativeDialog } from '../internal/useNativeDialog.js';
 import { IconButton } from './Button.js';
 
 export interface ModalFrameProps {
@@ -49,22 +50,14 @@ export interface ModalProps {
 
 /**
  * Modal built on the native `<dialog>` element and `showModal()`: the rest of the page becomes inert,
- * focus is contained, Escape closes, and focus returns to the opener. Content is mounted only while open.
+ * focus is contained, Escape closes, and focus returns to the opener immediately. Content stays mounted only while the
+ * CSS exit transition plays.
  */
 export function Modal({ open, title, description, children, footer, onClose, size = 'md', closeOnBackdrop = true, initialFocusRef, role = 'dialog', className }: ModalProps) {
-  const ref = useRef<HTMLDialogElement>(null);
+  const { ref, present, onTransitionEnd } = useNativeDialog(open, initialFocusRef);
   const titleId = useId();
   const descriptionId = useId();
   const downOnBackdrop = useRef(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (open && !el.open) {
-      el.showModal();
-      initialFocusRef?.current?.focus();
-    } else if (!open && el.open) el.close();
-  }, [open, initialFocusRef]);
 
   return (
     // Backdrop click is a pointer convenience; keyboard users close with Escape or the close button.
@@ -75,6 +68,7 @@ export function Modal({ open, title, description, children, footer, onClose, siz
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
       className={cx('eds-modal', `eds-modal--${size}`, className)}
+      onTransitionEnd={onTransitionEnd}
       onCancel={(e) => {
         e.preventDefault();
         onClose();
@@ -85,7 +79,7 @@ export function Modal({ open, title, description, children, footer, onClose, siz
         downOnBackdrop.current = false;
       }}
     >
-      {open && (
+      {present && (
         <ModalFrame title={title} titleId={titleId} description={description} descriptionId={descriptionId} footer={footer} onClose={onClose}>
           {children}
         </ModalFrame>

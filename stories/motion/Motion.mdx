@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Motion Design/Overview" />
+
+# Motion design
+
+Motion communicates **state, hierarchy and spatial relationships**. It never carries information alone and never delays an action.
+
+| Engine | Used for |
+|---|---|
+| CSS transitions and keyframes (token variables) | Hover, press, selection, dialogs and drawers on native `<dialog>`, tooltips, switch, tabs indicator, progress, skeletons |
+| Motion for React (`motion/react`, lazy-loaded `m` components) | Menus and popovers (exit animation), accordion height, toasts and layout reflow, command palette results, charts, drag reorder |
+
+No other animation engine is installed.
+
+## Single source
+
+`tokens/design.tokens.json` → `npm run tokens` → CSS variables, TypeScript (`motionTokens`, `reducedMotionTokens`), JSON, Figma specs and this documentation.
+
+## Reduced motion
+
+`prefers-reduced-motion`, `MotionProvider` (`system`, `reduced`, `full`) and `data-motion` all switch to the *reduced* token values: no travel, no scaling, no stagger, durations capped at 100 ms. Use the **Motion** toolbar item to preview.
+
+See **Tokens and patterns** for the approved patterns and the patterns to avoid, and **Playground** to tune values.

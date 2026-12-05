@@ -1,0 +1,16 @@
+import type { ComponentEntry } from './registry';
+import { AccordionDemo, AnimatedIconDemo, ChartsDemo, CommandDemo, DrawerDemo, PopoverDemo, ProgressDemo, SidebarDemo, SortableDemo, ToastDemo } from './animated';
+
+/** Components added with the motion system. */
+export const advancedEntries: ComponentEntry[] = [
+  { id: 'animatedicon', name: 'AnimatedIcon', category: 'Display', keywords: ['icon', 'morph', 'rotate', 'chevron', 'menu'], description: 'Icon that rotates or cross-fades between two glyphs with state. CSS only; the end state is applied instantly under reduced motion.', exports: ['AnimatedIcon'], Demo: AnimatedIconDemo },
+  { id: 'accordion', name: 'Accordion', category: 'Display', keywords: ['expand', 'collapse', 'disclosure', 'faq', 'collapsible'], description: 'Disclosure group whose panels animate height and opacity with Motion; keyboard shortcuts between headers.', exports: ['Accordion', 'AccordionItem'], Demo: () => <AccordionDemo /> },
+  { id: 'progress', name: 'Progress', category: 'Feedback', keywords: ['bar', 'loading', 'upload', 'percentage', 'circular'], description: 'Linear and circular progress. Determinate values animate with transforms; indeterminate pulses under reduced motion.', exports: ['Progress', 'CircularProgress'], Demo: ProgressDemo },
+  { id: 'toast', name: 'Toast', category: 'Feedback', keywords: ['notification', 'snackbar', 'message', 'announce', 'live region'], description: 'Transient notifications announced through live regions, with pause-on-hover, actions and a stack that reflows.', exports: ['ToastProvider', 'useToast'], Demo: ToastDemo },
+  { id: 'drawer', name: 'Drawer', category: 'Overlays', keywords: ['side panel', 'sheet', 'filters', 'slide'], description: 'Modal side panel on the native dialog; slides from either edge with CSS.', exports: ['Drawer'], Demo: DrawerDemo },
+  { id: 'popover', name: 'Popover', category: 'Overlays', keywords: ['anchored', 'floating', 'dialog', 'share'], description: 'Non-modal anchored panel for rich content with focus management and Escape to close.', exports: ['Popover'], Demo: PopoverDemo },
+  { id: 'commandpalette', name: 'CommandPalette', category: 'Overlays', keywords: ['search', 'command', 'cmd k', 'quick actions', 'combobox'], description: 'Searchable command list in a modal dialog using the combobox pattern, with animated results.', exports: ['CommandPalette', 'useCommandShortcut'], Demo: CommandDemo },
+  { id: 'sidebar', name: 'Sidebar', category: 'Navigation', keywords: ['navigation', 'collapse', 'menu', 'rail', 'nav'], description: 'Collapsible navigation landmark; labels stay accessible when collapsed.', exports: ['Sidebar'], Demo: SidebarDemo },
+  { id: 'charts', name: 'Charts', category: 'Data', keywords: ['bar', 'line', 'graph', 'visualisation', 'data'], description: 'Bar and line charts with animated entrances, dash patterns for non-colour distinction and a built-in data-table alternative.', exports: ['BarChart', 'LineChart'], Demo: ChartsDemo },
+  { id: 'sortable', name: 'SortableList', category: 'Data', keywords: ['drag', 'reorder', 'drop', 'sort', 'list'], description: 'Drag-to-reorder list with Move up/down buttons as the keyboard and touch alternative.', exports: ['SortableList'], Demo: SortableDemo },
+];

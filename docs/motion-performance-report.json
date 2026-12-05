@@ -1,0 +1,133 @@
+{
+  "generated": "2026-12-05T17:25:04.359Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "darwin 25.5.0",
+    "cpu": "Apple M1",
+    "cores": 8,
+    "browser": "Chromium (Playwright, headless)",
+    "note": "Desktop headless Chromium only. No mobile hardware was measured. Frame intervals under headless rAF are throttled to display refresh and are indicative only."
+  },
+  "bundleBudgets": {
+    "initialJsGzipKB": 140,
+    "motionFeaturesChunkGzipKB": 45,
+    "lazyDragChunkGzipKB": 8,
+    "cssGzipKB": 16
+  },
+  "bundle": {
+    "initialJsGzipKB": 125.01,
+    "motionFeaturesChunkGzipKB": 37.42,
+    "lazyDragChunkGzipKB": 4.34,
+    "cssGzipKB": 13.37
+  },
+  "assets": {
+    "SortableDrag-7Ey5i5Vb.js": {
+      "bytes": 9675,
+      "gzipKB": 4.34
+    },
+    "features-D2AcvYWU.js": {
+      "bytes": 109104,
+      "gzipKB": 37.42
+    },
+    "index-BQvCMxzw.css": {
+      "bytes": 94062,
+      "gzipKB": 13.37
+    },
+    "index-DQomvWHC.js": {
+      "bytes": 451225,
+      "gzipKB": 125.01
+    },
+    "interpolate-BvfFPlpU.js": {
+      "bytes": 3344,
+      "gzipKB": 1.6
+    }
+  },
+  "runtimeBudgets": {
+    "p95FrameMs": 40,
+    "maxLongTasks": 3,
+    "maxConcurrentAnimations": 40
+  },
+  "scenarios": [
+    {
+      "scenario": "modal open and close",
+      "frames": 69,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 15
+    },
+    {
+      "scenario": "drawer open and close",
+      "frames": 137,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 13
+    },
+    {
+      "scenario": "dropdown menu",
+      "frames": 62,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 11
+    },
+    {
+      "scenario": "accordion toggles (3)",
+      "frames": 163,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 11
+    },
+    {
+      "scenario": "toast burst (4)",
+      "frames": 71,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 13
+    },
+    {
+      "scenario": "chart data update",
+      "frames": 91,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 9
+    },
+    {
+      "scenario": "sidebar collapse",
+      "frames": 194,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 13
+    },
+    {
+      "scenario": "command palette",
+      "frames": 215,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "maxFrameMs": 16.7,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 31
+    }
+  ],
+  "failures": []
+}

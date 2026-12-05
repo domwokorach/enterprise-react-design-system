@@ -157,14 +157,72 @@
   --eds-breakpoint-md: 768px;
   --eds-breakpoint-lg: 1024px;
   --eds-breakpoint-xl: 1280px;
+  --eds-motion-duration-instant: 50ms;
   --eds-motion-duration-fast: 100ms;
   --eds-motion-duration-base: 200ms;
   --eds-motion-duration-slow: 300ms;
+  --eds-motion-duration-slower: 450ms;
+  --eds-motion-duration-slowest: 700ms;
   --eds-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --eds-motion-easing-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+  --eds-motion-easing-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --eds-motion-easing-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --eds-motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+  --eds-motion-spring-soft-stiffness: 170;
+  --eds-motion-spring-soft-damping: 26;
+  --eds-motion-spring-soft-mass: 1;
+  --eds-motion-spring-default-stiffness: 300;
+  --eds-motion-spring-default-damping: 30;
+  --eds-motion-spring-default-mass: 1;
+  --eds-motion-spring-snappy-stiffness: 500;
+  --eds-motion-spring-snappy-damping: 35;
+  --eds-motion-spring-snappy-mass: 1;
+  --eds-motion-spring-bouncy-stiffness: 400;
+  --eds-motion-spring-bouncy-damping: 18;
+  --eds-motion-spring-bouncy-mass: 1;
+  --eds-motion-delay-none: 0ms;
+  --eds-motion-delay-short: 100ms;
+  --eds-motion-delay-medium: 300ms;
+  --eds-motion-delay-long: 500ms;
+  --eds-motion-stagger-tight: 20ms;
+  --eds-motion-stagger-base: 40ms;
+  --eds-motion-stagger-loose: 80ms;
+  --eds-motion-distance-xs: 4px;
+  --eds-motion-distance-sm: 8px;
+  --eds-motion-distance-md: 16px;
+  --eds-motion-distance-lg: 24px;
+  --eds-motion-scale-press: 0.97;
+  --eds-motion-scale-hover: 1.02;
+  --eds-motion-scale-enter: 0.96;
+  --eds-motion-scale-exit: 0.98;
+  --eds-motion-opacity-hidden: 0;
+  --eds-motion-opacity-dim: 0.4;
+  --eds-motion-opacity-visible: 1;
+  --eds-motion-rotation-quarter: 90deg;
+  --eds-motion-rotation-half: 180deg;
+  --eds-motion-rotation-full: 360deg;
+  --eds-motion-semantic-state-duration: var(--eds-motion-duration-fast);
+  --eds-motion-semantic-state-easing: var(--eds-motion-easing-standard);
+  --eds-motion-semantic-enter-duration: var(--eds-motion-duration-base);
+  --eds-motion-semantic-enter-easing: var(--eds-motion-easing-decelerate);
+  --eds-motion-semantic-exit-duration: var(--eds-motion-duration-fast);
+  --eds-motion-semantic-exit-easing: var(--eds-motion-easing-accelerate);
+  --eds-motion-semantic-expressive-duration: var(--eds-motion-duration-slow);
+  --eds-motion-semantic-expressive-easing: var(--eds-motion-easing-emphasized);
+  --eds-motion-semantic-overlay-offset: var(--eds-motion-distance-sm);
+  --eds-motion-semantic-overlay-scale: var(--eds-motion-scale-enter);
+  --eds-motion-semantic-press-scale: var(--eds-motion-scale-press);
+  --eds-motion-semantic-list-stagger: var(--eds-motion-stagger-base);
+  --eds-motion-semantic-spring-stiffness: var(--eds-motion-spring-default-stiffness);
+  --eds-motion-semantic-spring-damping: var(--eds-motion-spring-default-damping);
+  --eds-motion-semantic-spring-mass: var(--eds-motion-spring-default-mass);
+  --eds-motion-semantic-chart-duration: var(--eds-motion-duration-slower);
+  --eds-motion-semantic-tooltip-delay: var(--eds-motion-delay-medium);
+  --eds-motion-semantic-spatial-duration: var(--eds-motion-duration-base);
   --eds-z-sticky: 100;
   --eds-z-dropdown: 1000;
   --eds-z-tooltip: 1100;
+  --eds-z-toast: 1300;
   --eds-size-target-min: 24px;
   --eds-size-target-comfortable: 44px;
   --eds-component-button-height-sm: 28px;
@@ -175,15 +233,18 @@
   --eds-component-button-padding-x-lg: var(--eds-space-4);
   --eds-component-button-gap: 6px;
   --eds-component-button-radius: var(--eds-radius-sm);
+  --eds-component-button-press-scale: var(--eds-motion-semantic-press-scale);
   --eds-component-field-height: 36px;
   --eds-component-field-padding-x: 10px;
   --eds-component-field-radius: var(--eds-radius-sm);
   --eds-component-field-gap: 5px;
   --eds-component-checkbox-size: 18px;
   --eds-component-checkbox-radius: var(--eds-radius-sm);
+  --eds-component-checkbox-mark-scale: 0.5;
   --eds-component-switch-width: 38px;
   --eds-component-switch-height: 24px;
   --eds-component-switch-thumb-size: 18px;
+  --eds-component-switch-thumb-duration: var(--eds-motion-semantic-spatial-duration);
   --eds-component-avatar-size-sm: 24px;
   --eds-component-avatar-size-md: 30px;
   --eds-component-avatar-size-lg: 40px;
@@ -191,14 +252,56 @@
   --eds-component-message-radius: var(--eds-radius-sm);
   --eds-component-menu-width: 220px;
   --eds-component-menu-item-height: 32px;
+  --eds-component-menu-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-menu-exit-duration: var(--eds-motion-semantic-exit-duration);
+  --eds-component-menu-enter-offset: var(--eds-motion-distance-xs);
   --eds-component-modal-width: 620px;
   --eds-component-modal-radius: var(--eds-radius-sm);
+  --eds-component-modal-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-modal-exit-duration: var(--eds-motion-semantic-exit-duration);
+  --eds-component-modal-enter-offset: var(--eds-motion-semantic-overlay-offset);
+  --eds-component-modal-enter-scale: var(--eds-motion-semantic-overlay-scale);
   --eds-component-tooltip-max-width: 280px;
   --eds-component-tooltip-radius: var(--eds-radius-md);
+  --eds-component-tooltip-delay: var(--eds-motion-semantic-tooltip-delay);
+  --eds-component-tooltip-enter-duration: var(--eds-motion-duration-fast);
   --eds-component-card-padding: var(--eds-space-4);
   --eds-component-card-radius: var(--eds-radius-md);
+  --eds-component-card-hover-lift: var(--eds-motion-distance-xs);
+  --eds-component-card-hover-duration: var(--eds-motion-duration-fast);
   --eds-component-table-cell-padding-x: var(--eds-space-4);
   --eds-component-table-cell-padding-y: var(--eds-space-3);
+  --eds-component-table-row-duration: var(--eds-motion-duration-fast);
+  --eds-component-popover-width: 320px;
+  --eds-component-popover-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-popover-exit-duration: var(--eds-motion-semantic-exit-duration);
+  --eds-component-popover-enter-offset: var(--eds-motion-distance-xs);
+  --eds-component-accordion-duration: var(--eds-motion-duration-base);
+  --eds-component-accordion-icon-rotation: var(--eds-motion-rotation-half);
+  --eds-component-accordion-icon-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-tabs-indicator-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-drawer-width: 420px;
+  --eds-component-drawer-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-drawer-exit-duration: var(--eds-motion-semantic-exit-duration);
+  --eds-component-drawer-enter-offset: 100%;
+  --eds-component-toast-width: 380px;
+  --eds-component-toast-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-toast-exit-duration: var(--eds-motion-semantic-exit-duration);
+  --eds-component-toast-enter-offset: var(--eds-motion-distance-md);
+  --eds-component-toast-auto-dismiss: 6000ms;
+  --eds-component-progress-height: 8px;
+  --eds-component-progress-duration: var(--eds-motion-duration-slow);
+  --eds-component-command-palette-width: 640px;
+  --eds-component-command-palette-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-command-palette-exit-duration: var(--eds-motion-semantic-exit-duration);
+  --eds-component-command-palette-item-stagger: var(--eds-motion-stagger-tight);
+  --eds-component-sidebar-width: 264px;
+  --eds-component-sidebar-collapsed-width: 64px;
+  --eds-component-sidebar-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-chart-draw-duration: var(--eds-motion-semantic-chart-duration);
+  --eds-component-chart-stagger: var(--eds-motion-stagger-base);
+  --eds-component-skeleton-shimmer-duration: 1400ms;
+  --eds-component-radio-mark-scale: 0.4;
   --eds-type-display-font-family: var(--eds-font-family-sans);
   --eds-type-display-font-size: var(--eds-font-size-display);
   --eds-type-display-font-weight: var(--eds-font-weight-bold);
@@ -340,5 +443,209 @@
     --eds-shadow-sm: 0px 1px 2px 0px rgb(0 0 0 / 0.5);
     --eds-shadow-md: 0px 2px 5px 0px rgb(0 0 0 / 0.5);
     --eds-shadow-lg: 0px 5px 16px 0px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Reduced motion: spatial tokens collapse to zero, durations are capped. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+    --eds-motion-duration-base: 100ms;
+    --eds-motion-duration-slow: 100ms;
+    --eds-motion-duration-slower: 100ms;
+    --eds-motion-duration-slowest: 100ms;
+    --eds-motion-stagger-tight: 0ms;
+    --eds-motion-stagger-base: 0ms;
+    --eds-motion-stagger-loose: 0ms;
+    --eds-motion-distance-xs: 0px;
+    --eds-motion-distance-sm: 0px;
+    --eds-motion-distance-md: 0px;
+    --eds-motion-distance-lg: 0px;
+    --eds-motion-scale-press: 1;
+    --eds-motion-scale-hover: 1;
+    --eds-motion-scale-enter: 1;
+    --eds-motion-scale-exit: 1;
+    --eds-motion-semantic-enter-duration: var(--eds-motion-duration-base);
+    --eds-motion-semantic-expressive-duration: var(--eds-motion-duration-slow);
+    --eds-motion-semantic-overlay-offset: var(--eds-motion-distance-sm);
+    --eds-motion-semantic-overlay-scale: var(--eds-motion-scale-enter);
+    --eds-motion-semantic-press-scale: var(--eds-motion-scale-press);
+    --eds-motion-semantic-list-stagger: var(--eds-motion-stagger-base);
+    --eds-motion-semantic-chart-duration: var(--eds-motion-duration-slower);
+    --eds-motion-semantic-spatial-duration: 0.01ms;
+    --eds-component-button-press-scale: var(--eds-motion-semantic-press-scale);
+    --eds-component-checkbox-mark-scale: 1;
+    --eds-component-switch-thumb-duration: var(--eds-motion-semantic-spatial-duration);
+    --eds-component-menu-enter-duration: var(--eds-motion-semantic-enter-duration);
+    --eds-component-menu-enter-offset: var(--eds-motion-distance-xs);
+    --eds-component-modal-enter-duration: var(--eds-motion-semantic-enter-duration);
+    --eds-component-modal-enter-offset: var(--eds-motion-semantic-overlay-offset);
+    --eds-component-modal-enter-scale: var(--eds-motion-semantic-overlay-scale);
+    --eds-component-card-hover-lift: var(--eds-motion-distance-xs);
+    --eds-component-popover-enter-duration: var(--eds-motion-semantic-enter-duration);
+    --eds-component-popover-enter-offset: var(--eds-motion-distance-xs);
+    --eds-component-accordion-duration: var(--eds-motion-duration-base);
+    --eds-component-accordion-icon-duration: var(--eds-motion-semantic-spatial-duration);
+    --eds-component-tabs-indicator-duration: var(--eds-motion-semantic-spatial-duration);
+    --eds-component-drawer-enter-duration: var(--eds-motion-semantic-enter-duration);
+    --eds-component-drawer-enter-offset: 0%;
+    --eds-component-toast-enter-duration: var(--eds-motion-semantic-enter-duration);
+    --eds-component-toast-enter-offset: var(--eds-motion-distance-md);
+    --eds-component-progress-duration: 0.01ms;
+    --eds-component-command-palette-enter-duration: var(--eds-motion-semantic-enter-duration);
+    --eds-component-command-palette-item-stagger: var(--eds-motion-stagger-tight);
+    --eds-component-sidebar-duration: var(--eds-motion-semantic-spatial-duration);
+    --eds-component-chart-draw-duration: var(--eds-motion-semantic-chart-duration);
+    --eds-component-chart-stagger: var(--eds-motion-stagger-base);
+    --eds-component-radio-mark-scale: 1;
+  }
+}
+
+[data-motion='reduced'] {
+  --eds-motion-duration-base: 100ms;
+  --eds-motion-duration-slow: 100ms;
+  --eds-motion-duration-slower: 100ms;
+  --eds-motion-duration-slowest: 100ms;
+  --eds-motion-stagger-tight: 0ms;
+  --eds-motion-stagger-base: 0ms;
+  --eds-motion-stagger-loose: 0ms;
+  --eds-motion-distance-xs: 0px;
+  --eds-motion-distance-sm: 0px;
+  --eds-motion-distance-md: 0px;
+  --eds-motion-distance-lg: 0px;
+  --eds-motion-scale-press: 1;
+  --eds-motion-scale-hover: 1;
+  --eds-motion-scale-enter: 1;
+  --eds-motion-scale-exit: 1;
+  --eds-motion-semantic-enter-duration: var(--eds-motion-duration-base);
+  --eds-motion-semantic-expressive-duration: var(--eds-motion-duration-slow);
+  --eds-motion-semantic-overlay-offset: var(--eds-motion-distance-sm);
+  --eds-motion-semantic-overlay-scale: var(--eds-motion-scale-enter);
+  --eds-motion-semantic-press-scale: var(--eds-motion-scale-press);
+  --eds-motion-semantic-list-stagger: var(--eds-motion-stagger-base);
+  --eds-motion-semantic-chart-duration: var(--eds-motion-duration-slower);
+  --eds-motion-semantic-spatial-duration: 0.01ms;
+  --eds-component-button-press-scale: var(--eds-motion-semantic-press-scale);
+  --eds-component-checkbox-mark-scale: 1;
+  --eds-component-switch-thumb-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-menu-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-menu-enter-offset: var(--eds-motion-distance-xs);
+  --eds-component-modal-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-modal-enter-offset: var(--eds-motion-semantic-overlay-offset);
+  --eds-component-modal-enter-scale: var(--eds-motion-semantic-overlay-scale);
+  --eds-component-card-hover-lift: var(--eds-motion-distance-xs);
+  --eds-component-popover-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-popover-enter-offset: var(--eds-motion-distance-xs);
+  --eds-component-accordion-duration: var(--eds-motion-duration-base);
+  --eds-component-accordion-icon-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-tabs-indicator-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-drawer-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-drawer-enter-offset: 0%;
+  --eds-component-toast-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-toast-enter-offset: var(--eds-motion-distance-md);
+  --eds-component-progress-duration: 0.01ms;
+  --eds-component-command-palette-enter-duration: var(--eds-motion-semantic-enter-duration);
+  --eds-component-command-palette-item-stagger: var(--eds-motion-stagger-tight);
+  --eds-component-sidebar-duration: var(--eds-motion-semantic-spatial-duration);
+  --eds-component-chart-draw-duration: var(--eds-motion-semantic-chart-duration);
+  --eds-component-chart-stagger: var(--eds-motion-stagger-base);
+  --eds-component-radio-mark-scale: 1;
+}
+
+/* Density: [data-density='compact'] on the root or any container. */
+[data-density='compact'] {
+  --eds-component-button-height-sm: 24px;
+  --eds-component-button-height-md: 28px;
+  --eds-component-button-height-lg: 36px;
+  --eds-component-button-padding-x-sm: var(--eds-space-1);
+  --eds-component-button-padding-x-md: var(--eds-space-2);
+  --eds-component-button-padding-x-lg: var(--eds-space-3);
+  --eds-component-button-gap: 4px;
+  --eds-component-field-height: 30px;
+  --eds-component-field-padding-x: 8px;
+  --eds-component-field-gap: 3px;
+  --eds-component-message-padding: 10px;
+  --eds-component-menu-item-height: 28px;
+  --eds-component-card-padding: var(--eds-space-3);
+  --eds-component-table-cell-padding-x: var(--eds-space-3);
+  --eds-component-table-cell-padding-y: var(--eds-space-2);
+}
+
+/* Brands: set data-brand on the root element. Colour tokens only; contrast is validated for light and dark. */
+[data-brand='ocean'] {
+  --eds-color-semantic-action: #0a6b68;
+  --eds-color-semantic-action-hover: #085754;
+  --eds-color-semantic-action-pressed: #064441;
+  --eds-color-semantic-on-action: #ffffff;
+  --eds-color-semantic-focus: #0e7f7b;
+  --eds-color-semantic-selected-bg: #def3f1;
+}
+[data-brand='ocean'][data-theme='dark'] {
+  --eds-color-semantic-action: #4fd1c5;
+  --eds-color-semantic-action-hover: #7ddfd5;
+  --eds-color-semantic-action-pressed: #a6ebe4;
+  --eds-color-semantic-on-action: #0f1f1e;
+  --eds-color-semantic-focus: #6fddd2;
+  --eds-color-semantic-selected-bg: #0f2f2d;
+}
+@media (prefers-color-scheme: dark) {
+  [data-brand='ocean']:not([data-theme]) {
+    --eds-color-semantic-action: #4fd1c5;
+    --eds-color-semantic-action-hover: #7ddfd5;
+    --eds-color-semantic-action-pressed: #a6ebe4;
+    --eds-color-semantic-on-action: #0f1f1e;
+    --eds-color-semantic-focus: #6fddd2;
+    --eds-color-semantic-selected-bg: #0f2f2d;
+  }
+}
+[data-brand='violet'] {
+  --eds-color-semantic-action: #6d3fc9;
+  --eds-color-semantic-action-hover: #5b32ab;
+  --eds-color-semantic-action-pressed: #4a288d;
+  --eds-color-semantic-on-action: #ffffff;
+  --eds-color-semantic-focus: #7c4fe0;
+  --eds-color-semantic-selected-bg: #efe9fb;
+}
+[data-brand='violet'][data-theme='dark'] {
+  --eds-color-semantic-action: #b79cf5;
+  --eds-color-semantic-action-hover: #c8b3f8;
+  --eds-color-semantic-action-pressed: #d9cbfa;
+  --eds-color-semantic-on-action: #1b1033;
+  --eds-color-semantic-focus: #c4abf8;
+  --eds-color-semantic-selected-bg: #2a1d4a;
+}
+@media (prefers-color-scheme: dark) {
+  [data-brand='violet']:not([data-theme]) {
+    --eds-color-semantic-action: #b79cf5;
+    --eds-color-semantic-action-hover: #c8b3f8;
+    --eds-color-semantic-action-pressed: #d9cbfa;
+    --eds-color-semantic-on-action: #1b1033;
+    --eds-color-semantic-focus: #c4abf8;
+    --eds-color-semantic-selected-bg: #2a1d4a;
+  }
+}
+[data-brand='ember'] {
+  --eds-color-semantic-action: #b4430a;
+  --eds-color-semantic-action-hover: #96370a;
+  --eds-color-semantic-action-pressed: #7a2d08;
+  --eds-color-semantic-on-action: #ffffff;
+  --eds-color-semantic-focus: #c2500f;
+  --eds-color-semantic-selected-bg: #fdeee4;
+}
+[data-brand='ember'][data-theme='dark'] {
+  --eds-color-semantic-action: #ff9a5c;
+  --eds-color-semantic-action-hover: #ffb07f;
+  --eds-color-semantic-action-pressed: #ffc7a3;
+  --eds-color-semantic-on-action: #2a1304;
+  --eds-color-semantic-focus: #ffae7a;
+  --eds-color-semantic-selected-bg: #3a2010;
+}
+@media (prefers-color-scheme: dark) {
+  [data-brand='ember']:not([data-theme]) {
+    --eds-color-semantic-action: #ff9a5c;
+    --eds-color-semantic-action-hover: #ffb07f;
+    --eds-color-semantic-action-pressed: #ffc7a3;
+    --eds-color-semantic-on-action: #2a1304;
+    --eds-color-semantic-focus: #ffae7a;
+    --eds-color-semantic-selected-bg: #3a2010;
   }
 }

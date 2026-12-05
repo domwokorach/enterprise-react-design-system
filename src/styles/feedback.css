@@ -80,15 +80,19 @@
 @keyframes eds-spin { to { transform: rotate(360deg); } }
 @keyframes eds-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
-  .eds-spinner-ring { animation: eds-pulse 1.6s ease-in-out infinite; }
+  :root:not([data-motion='full']) .eds-spinner-ring { animation: eds-pulse 1.6s ease-in-out infinite; }
 }
+:root[data-motion='reduced'] .eds-spinner-ring { animation: eds-pulse 1.6s ease-in-out infinite; }
 
-.eds-skeleton { display: block; background: var(--eds-color-semantic-skeleton); border-radius: var(--eds-radius-sm); background-image: linear-gradient(90deg, transparent, var(--eds-color-semantic-skeleton-highlight), transparent); background-size: 200% 100%; background-repeat: no-repeat; animation: eds-shimmer 1.4s ease-in-out infinite; }
+.eds-skeleton { display: block; background: var(--eds-color-semantic-skeleton); border-radius: var(--eds-radius-sm); background-image: linear-gradient(90deg, transparent, var(--eds-color-semantic-skeleton-highlight), transparent); background-size: 200% 100%; background-repeat: no-repeat; animation: eds-shimmer var(--eds-component-skeleton-shimmer-duration) ease-in-out infinite; }
 .eds-skeleton--text { height: 1em; width: 100%; }
 .eds-skeleton--rect { width: 100%; height: 96px; }
 .eds-skeleton--circle { width: 40px; height: 40px; border-radius: var(--eds-radius-full); }
 .eds-skeleton-lines { display: grid; gap: 8px; width: 100%; }
 @keyframes eds-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .eds-skeleton { animation: none; background-image: none; }
+  :root:not([data-motion='full']) .eds-skeleton { animation: none; background-image: none; }
 }
+:root[data-motion='reduced'] .eds-skeleton { animation: none; background-image: none; }
+/* Application-level pause for continuous animation (WCAG 2.2.2). */
+:root[data-motion-paused] :is(.eds-spinner-ring, .eds-skeleton, .eds-progress--indeterminate .eds-progress-fill) { animation-play-state: paused; }

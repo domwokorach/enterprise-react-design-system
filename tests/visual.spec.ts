@@ -1,13 +1,21 @@
 import { expect, test } from '@playwright/test';
 import { open, routes, themes } from './helpers';
 
+// Motion-driven content (charts) is rendered in its settled state: baselines must not depend on animation timing.
+// Motion states themselves are captured deterministically in motion.spec.ts.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem('eds-motion', 'reduced'); } catch { /* ignore */ } });
+});
+
 const name = (route: string) => (route === '/' ? 'overview' : route.slice(1));
 
 for (const theme of themes) {
   for (const route of routes) {
     test(`${name(route)} desktop ${theme} @visual`, async ({ page }) => {
       await open(page, route, theme);
-      await expect(page).toHaveScreenshot(`${name(route)}-desktop-${theme}.png`, { fullPage: true });
+      // Charts measure their container after layout; let them settle before capture.
+      if (route === '/data') await page.waitForTimeout(600);
+      await expect(page).toHaveScreenshot(`${name(route)}-desktop-${theme}.png`, { fullPage: true, timeout: 30000 });
     });
   }
 

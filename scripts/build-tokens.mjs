@@ -35,6 +35,12 @@ const aliasTarget = (v) => v.slice(1, -1);
 const cssName = (path) => PREFIX + path.replaceAll('.', '-');
 const darkOf = (token) => token.$extensions?.[MODE_KEY]?.dark;
 const hasDark = (token) => darkOf(token) !== undefined;
+const reducedOf = (token) => token.$extensions?.[MODE_KEY]?.reduced;
+const hasReduced = (token) => reducedOf(token) !== undefined;
+/** Raw (possibly aliased) value of a token for a mode: light, dark or reduced (reduced-motion). */
+const compactOf = (token) => token.$extensions?.[MODE_KEY]?.compact;
+const hasCompact = (token) => compactOf(token) !== undefined;
+const rawFor = (token, mode) => (mode === 'dark' && hasDark(token) ? darkOf(token) : mode === 'reduced' && hasReduced(token) ? reducedOf(token) : mode === 'compact' && hasCompact(token) ? compactOf(token) : token.$value);
 
 // ---------- formatting ----------
 const channel = (n) => Math.round(n * 255);
@@ -48,7 +54,7 @@ function resolveValue(path, mode, seen = new Set()) {
   if (seen.has(path)) throw new Error(`Circular alias: ${[...seen, path].join(' -> ')}`);
   const token = flat.get(path);
   if (!token) throw new Error(`Unknown token: ${path}`);
-  const raw = mode === 'dark' && hasDark(token) ? darkOf(token) : token.$value;
+  const raw = rawFor(token, mode);
   const next = new Set([...seen, path]);
   if (isAlias(raw)) return resolveValue(aliasTarget(raw), mode, next);
   if (token.$type === 'typography') {
@@ -75,7 +81,7 @@ const literalOf = (path, mode) => literal(flat.get(path).$type, resolveValue(pat
 const typeOfAliasTarget = (v) => flat.get(aliasTarget(v))?.$type;
 for (const [path, token] of flat) {
   if (!TYPES.has(token.$type)) fail(`${path}: unsupported $type "${token.$type}"`);
-  const values = [['light', token.$value], ...(hasDark(token) ? [['dark', darkOf(token)]] : [])];
+  const values = [['light', token.$value], ...(hasDark(token) ? [['dark', darkOf(token)]] : []), ...(hasReduced(token) ? [['reduced', reducedOf(token)]] : []), ...(hasCompact(token) ? [['compact', compactOf(token)]] : [])];
   for (const [mode, v] of values) {
     if (isAlias(v)) {
       if (!flat.has(aliasTarget(v))) fail(`${path} (${mode}): alias to unknown token ${v}`);
@@ -91,7 +97,7 @@ for (const [path, token] of flat) {
 }
 if (errors.length === 0) {
   for (const path of flat.keys()) {
-    try { resolveValue(path, 'light'); resolveValue(path, 'dark'); } catch (e) { fail(e.message); }
+    try { resolveValue(path, 'light'); resolveValue(path, 'dark'); resolveValue(path, 'reduced'); resolveValue(path, 'compact'); } catch (e) { fail(e.message); }
   }
 }
 
@@ -158,7 +164,7 @@ if (errors.length) {
 // ---------- CSS ----------
 const cssEntries = (path, mode) => {
   const token = flat.get(path);
-  const raw = mode === 'dark' && hasDark(token) ? darkOf(token) : token.$value;
+  const raw = rawFor(token, mode);
   const ref = (v) => (isAlias(v) ? `var(${cssName(aliasTarget(v))})` : null);
   if (token.$type === 'typography') {
     const kebab = { fontFamily: 'font-family', fontSize: 'font-size', fontWeight: 'font-weight', lineHeight: 'line-height' };
@@ -171,6 +177,51 @@ const decl = (entries) => entries.map(([k, v]) => `  ${k}: ${v};`).join('\n');
 const lightEntries = paths.flatMap((p) => cssEntries(p, 'light'));
 // Re-declare every token whose value differs in dark so nested [data-theme] scopes resolve correctly.
 const darkEntries = paths.filter((p) => JSON.stringify(resolveValue(p, 'dark')) !== JSON.stringify(resolveValue(p, 'light'))).flatMap((p) => cssEntries(p, 'dark'));
+// Reduced-motion overrides: applied for the OS preference (unless the app opts back in with data-motion="full")
+// and for the application-level preference data-motion="reduced".
+// Dependants (aliases) are re-declared too so nested [data-motion] scopes resolve correctly.
+const reducedPaths = paths.filter((p) => JSON.stringify(resolveValue(p, 'reduced')) !== JSON.stringify(resolveValue(p, 'light')));
+const reducedEntries = reducedPaths.flatMap((p) => cssEntries(p, 'reduced'));
+// Density: component size tokens that differ in compact are re-declared (with dependants) under [data-density='compact'].
+const compactPaths = paths.filter((p) => JSON.stringify(resolveValue(p, 'compact')) !== JSON.stringify(resolveValue(p, 'light')));
+const compactEntries = compactPaths.flatMap((p) => cssEntries(p, 'compact'));
+
+// Brands: overrides of semantic accent tokens, validated for WCAG contrast in both themes.
+const brandsSrc = JSON.parse(await readFile(new URL('tokens/brands.json', root), 'utf8')).brands;
+const hexToColor = (hex) => ({ components: [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255) });
+const brandPairs = (mode, v) => {
+  const get = (name) => (v[name] ? hexToColor(v[name]) : resolveValue(S + name, mode));
+  const surfaces = ['surface', 'surface-raised', 'subtle'].map((n) => resolveValue(S + n, mode));
+  const text = resolveValue(S + 'text', mode);
+  return [
+    ...['action', 'action-hover', 'action-pressed'].map((n) => [get('on-action'), get(n), 4.5, `on-action on ${n}`]),
+    ...surfaces.map((bg, i) => [get('action'), bg, 4.5, `action text on ${['surface', 'surface-raised', 'subtle'][i]}`]),
+    ...surfaces.map((bg, i) => [get('focus'), bg, 3, `focus on ${['surface', 'surface-raised', 'subtle'][i]}`]),
+    [text, get('selected-bg'), 4.5, 'text on selected-bg'],
+    [get('action'), get('selected-bg'), 4.5, 'action on selected-bg'],
+  ];
+};
+const brandRows = [];
+const brandCss = [];
+const hexRgb = (hex) => hex;
+for (const [id, brand] of Object.entries(brandsSrc)) {
+  if (!brand.light) continue;
+  for (const mode of ['light', 'dark']) {
+    for (const [fg, bg, min, label] of brandPairs(mode, brand[mode])) {
+      const r = ratio(fg, bg);
+      brandRows.push({ brand: id, mode, label, min, ratio: Math.round(r * 100) / 100 });
+      if (r < min) fail(`Brand ${id} (${mode}): ${label} is ${r.toFixed(2)}:1, needs ${min}:1`);
+    }
+  }
+  const decls = (v) => Object.entries(v).map(([k, hex]) => `  ${PREFIX}color-semantic-${k}: ${hexRgb(hex)};`).join('\n');
+  brandCss.push(`[data-brand='${id}'] {\n${decls(brand.light)}\n}\n[data-brand='${id}'][data-theme='dark'] {\n${decls(brand.dark)}\n}\n@media (prefers-color-scheme: dark) {\n  [data-brand='${id}']:not([data-theme]) {\n${decls(brand.dark).replace(/^/gm, '  ')}\n  }\n}`);
+}
+if (errors.length) {
+  console.error(errors.map((e) => `  ✗ ${e}`).join('\n'));
+  process.exit(1);
+}
+const brandList = Object.entries(brandsSrc).map(([id, b]) => ({ id, label: b.label }));
+
 const css = `/* Generated from tokens/design.tokens.json; do not edit. */
 :root,
 [data-theme='light'] {
@@ -189,6 +240,25 @@ ${decl(darkEntries)}
 ${decl(darkEntries).replace(/^/gm, '  ')}
   }
 }
+
+/* Reduced motion: spatial tokens collapse to zero, durations are capped. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) {
+${decl(reducedEntries).replace(/^/gm, '  ')}
+  }
+}
+
+[data-motion='reduced'] {
+${decl(reducedEntries)}
+}
+
+/* Density: [data-density='compact'] on the root or any container. */
+[data-density='compact'] {
+${decl(compactEntries)}
+}
+
+/* Brands: set data-brand on the root element. Colour tokens only; contrast is validated for light and dark. */
+${brandCss.join('\n')}
 `;
 
 // ---------- TypeScript ----------
@@ -244,6 +314,8 @@ export const tokens = ${JSON.stringify(nest('light'), null, 2)} as const;
 /** Dark theme values grouped by path. */
 export const darkTokens = ${JSON.stringify(nest('dark'), null, 2)} as const;
 
+export const brandList: readonly { readonly id: string; readonly label: string }[] = ${JSON.stringify(brandList, null, 2)};
+
 export type TokenPath = ${records.map((r) => JSON.stringify(r.path)).join(' | ')};
 
 /** Look up the CSS custom property for a token path, e.g. \`var(\${cssVar('color.semantic.action')})\`. */
@@ -281,8 +353,11 @@ const figmaTree = (mode) => {
 const collections = [
   { id: 'primitives', name: 'Primitives', modes: ['Value'], tier: 'primitive' },
   { id: 'semantic', name: 'Semantic', modes: ['Light', 'Dark'], tier: 'semantic' },
-  { id: 'component', name: 'Component', modes: ['Value'], tier: 'component' },
+  { id: 'component', name: 'Component', modes: ['Value', 'Compact'], tier: 'component' },
+  { id: 'motion', name: 'Motion', modes: ['Standard', 'Reduced'], tier: 'motion' },
 ];
+// Motion tokens live in their own collection so that Standard/Reduced are real Figma modes.
+const figmaTier = (p) => (p.startsWith('motion.') ? 'motion' : tierOf(p));
 const variablePaths = paths.filter((p) => FIGMA_TYPES.has(flat.get(p).$type));
 const resolvedType = (t) => (t === 'color' ? 'COLOR' : t === 'fontFamily' || t === 'cubicBezier' ? 'STRING' : 'FLOAT');
 const scopesOf = (p) => {
@@ -299,7 +374,7 @@ const scopesOf = (p) => {
 };
 const restValue = (path, mode) => {
   const token = flat.get(path);
-  const raw = mode === 'dark' && hasDark(token) ? darkOf(token) : token.$value;
+  const raw = rawFor(token, mode);
   if (isAlias(raw)) return { type: 'VARIABLE_ALIAS', id: `var:${aliasTarget(raw)}` };
   switch (token.$type) {
     case 'color': return { r: raw.components[0], g: raw.components[1], b: raw.components[2], a: raw.alpha };
@@ -314,14 +389,14 @@ const rest = {
   variableCollections: collections.map((c) => ({ action: 'CREATE', id: c.id, name: c.name, initialModeId: `${c.id}:${c.modes[0]}` })),
   variableModes: collections.flatMap((c) => c.modes.map((m, i) => ({ action: i === 0 ? 'UPDATE' : 'CREATE', id: `${c.id}:${m}`, name: m, variableCollectionId: c.id }))),
   variables: variablePaths.map((p) => ({
-    action: 'CREATE', id: `var:${p}`, name: p.replaceAll('.', '/'), variableCollectionId: collections.find((c) => c.tier === tierOf(p)).id,
-    resolvedType: resolvedType(flat.get(p).$type), scopes: scopesOf(p), hiddenFromPublishing: tierOf(p) === 'primitive',
+    action: 'CREATE', id: `var:${p}`, name: p.replaceAll('.', '/'), variableCollectionId: collections.find((c) => c.tier === figmaTier(p)).id,
+    resolvedType: resolvedType(flat.get(p).$type), scopes: scopesOf(p), hiddenFromPublishing: figmaTier(p) === 'primitive',
     ...(flat.get(p).$description ? { description: flat.get(p).$description } : {}),
     codeSyntax: { WEB: `var(${cssName(p)})` },
   })),
   variableModeValues: variablePaths.flatMap((p) => {
-    const c = collections.find((x) => x.tier === tierOf(p));
-    return c.modes.map((m) => ({ variableId: `var:${p}`, modeId: `${c.id}:${m}`, value: restValue(p, m === 'Dark' ? 'dark' : 'light') }));
+    const c = collections.find((x) => x.tier === figmaTier(p));
+    return c.modes.map((m) => ({ variableId: `var:${p}`, modeId: `${c.id}:${m}`, value: restValue(p, m === 'Dark' ? 'dark' : m === 'Reduced' ? 'reduced' : m === 'Compact' ? 'compact' : 'light') }));
   }),
 };
 
@@ -340,6 +415,138 @@ void num;
 const stylesJson = { $comment: 'Generated from tokens/design.tokens.json. Create these as Figma text and effect styles.', textStyles, effectStyles };
 const json = (v) => JSON.stringify(v, null, 2) + '\n';
 
+// ---------- Motion ----------
+// Motion tokens are everything under motion.* plus component tokens that describe motion.
+const MOTION_LEAF = /(duration|easing|offset|scale|stagger|delay|rotation|lift|auto-dismiss)$/;
+const isMotionPath = (p) => p.startsWith('motion.') || (p.startsWith('component.') && MOTION_LEAF.test(p));
+const motionPaths = paths.filter(isMotionPath);
+const camel = (k) => k.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+/** Plain JS value for Motion for React: durations in seconds, dimensions as numbers, curves as arrays. */
+const jsValue = (path, mode) => {
+  const t = flat.get(path).$type;
+  const v = resolveValue(path, mode);
+  if (t === 'duration') return Math.round(v.value) / 1000;
+  if (t === 'dimension') return v.value;
+  return v;
+};
+const motionTree = (mode) => {
+  const out = {};
+  for (const p of motionPaths) {
+    const parts = p.split('.').map(camel);
+    if (parts[0] === 'motion') parts.shift();
+    else parts.shift(); // "component"
+    const root = p.startsWith('motion.') ? out : (out.component ??= {});
+    let node = root;
+    for (const part of parts.slice(0, -1)) node = node[part] ??= {};
+    node[parts.at(-1)] = jsValue(p, mode);
+  }
+  return out;
+};
+const compact = (j) => j.replace(/\[\s*(-?[\d.]+(?:,\s*-?[\d.]+)*)\s*\]/g, (_, inner) => `[${inner.replace(/\s+/g, ' ')}]`);
+const motionTs = `// Generated from tokens/design.tokens.json; do not edit.
+// Units: durations, delays and staggers in SECONDS (Motion for React convention); distances in px; rotation in deg;
+// easing as cubic-bezier control points; springs as { stiffness, damping, mass }.
+
+/** Standard motion values. */
+export const motionTokens = ${compact(JSON.stringify(motionTree('light'), null, 2))} as const;
+
+/** Values for reduced motion: spatial tokens are zero/identity, durations are capped. */
+export const reducedMotionTokens = ${compact(JSON.stringify(motionTree('reduced'), null, 2))} as const;
+
+export type MotionTokens = typeof motionTokens;
+`;
+const motionCssNames = motionPaths.map((p) => ({ path: p, cssVar: cssName(p), standard: literalOf(p, 'light'), reduced: literalOf(p, 'reduced'), type: flat.get(p).$type, ...(isAlias(flat.get(p).$value) ? { alias: aliasTarget(flat.get(p).$value) } : {}), ...(flat.get(p).$description ? { description: flat.get(p).$description } : {}) }));
+const motionJson = {
+  $description: 'Generated motion tokens (W3C DTCG subset). `tokens` mirror the canonical source; `resolved` lists CSS values per mode.',
+  tokens: Object.fromEntries(motionPaths.map((p) => [p, flat.get(p)])),
+  resolved: motionCssNames,
+};
+
+// ---------- Motion patterns ----------
+const patternsSrc = JSON.parse(await readFile(new URL('tokens/motion-patterns.json', root), 'utf8'));
+const hasToken = (ref) => flat.has(ref) || [...flat.keys()].some((k) => k.startsWith(ref + '.'));
+const patternErrors = [];
+const seenIds = new Set();
+for (const pat of patternsSrc.patterns) {
+  if (seenIds.has(pat.id)) patternErrors.push(`Duplicate motion pattern id: ${pat.id}`);
+  seenIds.add(pat.id);
+  if (!['productive', 'expressive'].includes(pat.tier)) patternErrors.push(`${pat.id}: tier must be productive or expressive`);
+  for (const f of ['name', 'components', 'trigger', 'communicates', 'properties', 'tokens', 'figma', 'reduced', 'implementation']) if (!(f in pat)) patternErrors.push(`${pat.id}: missing ${f}`);
+  for (const [role, ref] of Object.entries(pat.tokens)) if (!hasToken(ref)) patternErrors.push(`${pat.id}: ${role} references unknown token ${ref}`);
+  // Productive motion must stay at or under 300 ms.
+  if (pat.tier === 'productive' && pat.tokens.duration && flat.has(pat.tokens.duration)) {
+    const ms = resolveValue(pat.tokens.duration, 'light').value;
+    if (ms > 300) patternErrors.push(`${pat.id}: productive duration is ${ms} ms (max 300)`);
+  }
+}
+if (patternErrors.length) { console.error(patternErrors.map((e) => `  ✗ ${e}`).join('\n')); process.exit(1); }
+
+const describeRef = (ref) => {
+  if (flat.has(ref)) {
+    const t = flat.get(ref);
+    return { ref, standard: literalOf(ref, 'light'), reduced: literalOf(ref, 'reduced'), type: t.$type };
+  }
+  const leaves = [...flat.keys()].filter((k) => k.startsWith(ref + '.'));
+  return { ref, standard: Object.fromEntries(leaves.map((k) => [k.slice(ref.length + 1), literalOf(k, 'light')])), reduced: 'JS: handled by MotionConfig reducedMotion', type: 'group' };
+};
+const FIGMA_EASING = (ref) => (ref && flat.has(ref) && flat.get(ref).$type === 'cubicBezier' ? resolveValue(ref, 'light') : null);
+const specs = patternsSrc.patterns.map((pat) => {
+  const dur = pat.tokens.duration ? describeRef(pat.tokens.duration) : null;
+  const ease = pat.tokens.easing ? FIGMA_EASING(pat.tokens.easing) : null;
+  return {
+    id: pat.id, name: pat.name, tier: pat.tier, components: pat.components, trigger: pat.trigger,
+    tokens: Object.fromEntries(Object.entries(pat.tokens).map(([k, ref]) => [k, describeRef(ref)])),
+    figmaPrototype: {
+      transition: pat.figma.transition,
+      trigger: pat.figma.trigger,
+      durationMs: dur && typeof dur.standard === 'string' ? Number.parseFloat(dur.standard) : null,
+      easing: ease ? { type: 'CUSTOM_CUBIC_BEZIER', points: ease } : pat.tokens.spring ? { type: 'CUSTOM_SPRING', token: pat.tokens.spring } : null,
+      notes: pat.figma.notes,
+    },
+    reducedAlternative: pat.reduced,
+    react: pat.implementation,
+  };
+});
+const figmaMotion = {
+  $comment: 'Generated from tokens/design.tokens.json and tokens/motion-patterns.json. Prototype transition settings for Figma; the Motion variable collection (Standard / Reduced modes) is in variables.rest.json. Figma variables cannot hold cubic-bezier or spring objects, so easing and spring values are documented here and stored as STRING variables.',
+  figmaLimits: [
+    'Variables: duration, distance, scale, rotation and opacity map to FLOAT variables; cubic-bezier is stored as a STRING (CSS syntax).',
+    'Prototype transitions cannot bind to variables: copy durationMs and easing points from this file.',
+    'Springs: Figma supports spring easing presets (Gentle, Quick, Bouncy, Slow) with different parameters; use the closest preset and note the React spring token.',
+    'Stagger and delay are approximated with After-delay triggers or chained frames.',
+  ],
+  specs,
+};
+
+const flatNames = [...flat.keys()];
+const fmtRow = (cols) => `| ${cols.join(' | ')} |`;
+const mdTable = (head, rows) => [fmtRow(head), fmtRow(head.map(() => '---')), ...rows.map(fmtRow)].join('\n');
+const groupOf = (p) => (p.startsWith('component.') ? 'component' : p.split('.')[1] === 'semantic' ? 'semantic' : p.split('.')[1]);
+const motionDoc = `# Motion tokens
+
+> Generated from \`tokens/design.tokens.json\` by \`npm run tokens\`. Do not edit.
+
+${motionCssNames.length} motion tokens. **Standard** is the default; **Reduced** applies under \`prefers-reduced-motion: reduce\` (unless \`data-motion="full"\`) or \`data-motion="reduced"\`.
+
+${[...new Set(motionCssNames.map((t) => groupOf(t.path)))].map((g) => `## ${g}\n\n${mdTable(['Token', 'CSS variable', 'Standard', 'Reduced', 'Notes'], motionCssNames.filter((t) => groupOf(t.path) === g).map((t) => [`\`${t.path}\``, `\`${t.cssVar}\``, `\`${t.standard}\``, t.standard === t.reduced ? 'same' : `\`${t.reduced}\``, t.alias ? `alias of \`${t.alias}\`` : t.description ?? '']))}`).join('\n\n')}
+
+## Patterns
+
+${mdTable(['Pattern', 'Tier', 'Components', 'Reduced alternative'], patternsSrc.patterns.map((x) => [x.name, x.tier, x.components.join(', '), x.reduced]))}
+
+## Discouraged
+
+${mdTable(['Pattern', 'Why', 'Instead'], patternsSrc.discouraged.map((x) => [x.pattern, x.why, x.instead]))}
+`;
+void flatNames;
+const storyData = `// Generated from tokens/design.tokens.json and tokens/motion-patterns.json; do not edit.
+export interface MotionTokenRow { path: string; cssVar: string; type: string; standard: string; reduced: string; alias?: string; description?: string }
+export const motionTokenRows: MotionTokenRow[] = ${JSON.stringify(motionCssNames.map(({ path, cssVar, type, standard, reduced, alias, description }) => ({ path, cssVar, type, standard, reduced, ...(alias ? { alias } : {}), ...(description ? { description } : {}) })), null, 2)};
+export interface MotionPatternRow { id: string; name: string; tier: 'productive' | 'expressive'; components: string[]; trigger: string; communicates: string; properties: string[]; tokens: Record<string, string>; reduced: string; implementation: string; figma: { transition: string; trigger: string; notes: string } }
+export const motionPatterns: MotionPatternRow[] = ${JSON.stringify(patternsSrc.patterns, null, 2)};
+export const discouragedPatterns: { pattern: string; why: string; instead: string }[] = ${JSON.stringify(patternsSrc.discouraged, null, 2)};
+`;
+
 const artifacts = {
   'src/tokens.css': css,
   'src/tokens.ts': ts,
@@ -347,7 +554,12 @@ const artifacts = {
   'figma/variables.dark.tokens.json': json(figmaTree('dark')),
   'figma/variables.rest.json': json(rest),
   'figma/styles.json': json(stylesJson),
-  'docs/contrast-report.json': json({ $comment: 'Generated by npm run tokens: WCAG contrast of semantic token pairs.', pairs: contrastReport }),
+  'src/motion/tokens.ts': motionTs,
+  'src/motion/motion.tokens.json': json(motionJson),
+  'figma/motion-specs.json': json(figmaMotion),
+  'docs/motion-tokens.md': motionDoc,
+  'stories/motion/motion-data.generated.ts': storyData,
+  'docs/contrast-report.json': json({ $comment: 'Generated by npm run tokens: WCAG contrast of semantic token pairs, and of every brand in light and dark.', pairs: contrastReport, brands: brandRows }),
 };
 
 let stale = 0;

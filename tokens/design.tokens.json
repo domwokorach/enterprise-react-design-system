@@ -2218,11 +2218,35 @@
   },
   "motion": {
     "duration": {
+      "instant": {
+        "$type": "duration",
+        "$value": {
+          "value": 50,
+          "unit": "ms"
+        },
+        "$description": "Micro-feedback: colour and opacity changes.",
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 50,
+              "unit": "ms"
+            }
+          }
+        }
+      },
       "fast": {
         "$type": "duration",
         "$value": {
           "value": 100,
           "unit": "ms"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 100,
+              "unit": "ms"
+            }
+          }
         }
       },
       "base": {
@@ -2230,6 +2254,14 @@
         "$value": {
           "value": 200,
           "unit": "ms"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 100,
+              "unit": "ms"
+            }
+          }
         }
       },
       "slow": {
@@ -2237,6 +2269,46 @@
         "$value": {
           "value": 300,
           "unit": "ms"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 100,
+              "unit": "ms"
+            }
+          }
+        }
+      },
+      "slower": {
+        "$type": "duration",
+        "$value": {
+          "value": 450,
+          "unit": "ms"
+        },
+        "$description": "Large spatial changes and chart draws.",
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 100,
+              "unit": "ms"
+            }
+          }
+        }
+      },
+      "slowest": {
+        "$type": "duration",
+        "$value": {
+          "value": 700,
+          "unit": "ms"
+        },
+        "$description": "Expressive sequences only.",
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 100,
+              "unit": "ms"
+            }
+          }
         }
       }
     },
@@ -2258,6 +2330,395 @@
           0,
           1.2
         ]
+      },
+      "decelerate": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.05,
+          0.7,
+          0.1,
+          1
+        ],
+        "$description": "Entrances: arrive quickly, settle gently."
+      },
+      "accelerate": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0,
+          0.8,
+          0.15
+        ],
+        "$description": "Exits: leave slowly, finish quickly."
+      },
+      "linear": {
+        "$type": "cubicBezier",
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "$description": "Continuous loops only."
+      }
+    },
+    "spring": {
+      "soft": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 170
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 26
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "default": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 300
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 30
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "snappy": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 500
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 35
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "bouncy": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 400
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 18
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      }
+    },
+    "delay": {
+      "none": {
+        "$type": "duration",
+        "$value": {
+          "value": 0,
+          "unit": "ms"
+        }
+      },
+      "short": {
+        "$type": "duration",
+        "$value": {
+          "value": 100,
+          "unit": "ms"
+        }
+      },
+      "medium": {
+        "$type": "duration",
+        "$value": {
+          "value": 300,
+          "unit": "ms"
+        }
+      },
+      "long": {
+        "$type": "duration",
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        }
+      }
+    },
+    "stagger": {
+      "tight": {
+        "$type": "duration",
+        "$value": {
+          "value": 20,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "ms"
+            }
+          }
+        }
+      },
+      "base": {
+        "$type": "duration",
+        "$value": {
+          "value": 40,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "ms"
+            }
+          }
+        }
+      },
+      "loose": {
+        "$type": "duration",
+        "$value": {
+          "value": 80,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "ms"
+            }
+          }
+        }
+      }
+    },
+    "distance": {
+      "xs": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      }
+    },
+    "scale": {
+      "press": {
+        "$type": "number",
+        "$value": 0.97,
+        "$extensions": {
+          "eds.modes": {
+            "reduced": 1
+          }
+        }
+      },
+      "hover": {
+        "$type": "number",
+        "$value": 1.02,
+        "$extensions": {
+          "eds.modes": {
+            "reduced": 1
+          }
+        }
+      },
+      "enter": {
+        "$type": "number",
+        "$value": 0.96,
+        "$extensions": {
+          "eds.modes": {
+            "reduced": 1
+          }
+        }
+      },
+      "exit": {
+        "$type": "number",
+        "$value": 0.98,
+        "$extensions": {
+          "eds.modes": {
+            "reduced": 1
+          }
+        }
+      }
+    },
+    "opacity": {
+      "hidden": {
+        "$type": "number",
+        "$value": 0
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 0.4
+      },
+      "visible": {
+        "$type": "number",
+        "$value": 1
+      }
+    },
+    "rotation": {
+      "quarter": {
+        "$type": "dimension",
+        "$value": {
+          "value": 90,
+          "unit": "deg"
+        }
+      },
+      "half": {
+        "$type": "dimension",
+        "$value": {
+          "value": 180,
+          "unit": "deg"
+        }
+      },
+      "full": {
+        "$type": "dimension",
+        "$value": {
+          "value": 360,
+          "unit": "deg"
+        }
+      }
+    },
+    "semantic": {
+      "state-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Hover, press and selection feedback."
+      },
+      "state-easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "Entrances of overlays and content."
+      },
+      "enter-easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.decelerate}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}",
+        "$description": "Exits are faster than entrances."
+      },
+      "exit-easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.accelerate}"
+      },
+      "expressive-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.slow}",
+        "$description": "Expressive motion: celebrations, onboarding, empty states."
+      },
+      "expressive-easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.emphasized}"
+      },
+      "overlay-offset": {
+        "$type": "dimension",
+        "$value": "{motion.distance.sm}"
+      },
+      "overlay-scale": {
+        "$type": "number",
+        "$value": "{motion.scale.enter}"
+      },
+      "press-scale": {
+        "$type": "number",
+        "$value": "{motion.scale.press}"
+      },
+      "list-stagger": {
+        "$type": "duration",
+        "$value": "{motion.stagger.base}"
+      },
+      "spring-stiffness": {
+        "$type": "number",
+        "$value": "{motion.spring.default.stiffness}"
+      },
+      "spring-damping": {
+        "$type": "number",
+        "$value": "{motion.spring.default.damping}"
+      },
+      "spring-mass": {
+        "$type": "number",
+        "$value": "{motion.spring.default.mass}"
+      },
+      "chart-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.slower}"
+      },
+      "tooltip-delay": {
+        "$type": "duration",
+        "$value": "{motion.delay.medium}"
+      },
+      "spatial-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}",
+        "$description": "Movement that carries state (switch thumb, tab indicator, sidebar width). Instant under reduced motion; the end state is still applied.",
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0.01,
+              "unit": "ms"
+            }
+          }
+        }
       }
     }
   },
@@ -2273,6 +2734,10 @@
     "tooltip": {
       "$type": "number",
       "$value": 1100
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 1300
     }
   },
   "size": {
@@ -2299,6 +2764,14 @@
         "$value": {
           "value": 28,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 24,
+              "unit": "px"
+            }
+          }
         }
       },
       "height-md": {
@@ -2306,6 +2779,14 @@
         "$value": {
           "value": 34,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 28,
+              "unit": "px"
+            }
+          }
         }
       },
       "height-lg": {
@@ -2313,30 +2794,65 @@
         "$value": {
           "value": 44,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 36,
+              "unit": "px"
+            }
+          }
         }
       },
       "padding-x-sm": {
         "$type": "dimension",
-        "$value": "{space.2}"
+        "$value": "{space.2}",
+        "$extensions": {
+          "eds.modes": {
+            "compact": "{space.1}"
+          }
+        }
       },
       "padding-x-md": {
         "$type": "dimension",
-        "$value": "{space.3}"
+        "$value": "{space.3}",
+        "$extensions": {
+          "eds.modes": {
+            "compact": "{space.2}"
+          }
+        }
       },
       "padding-x-lg": {
         "$type": "dimension",
-        "$value": "{space.4}"
+        "$value": "{space.4}",
+        "$extensions": {
+          "eds.modes": {
+            "compact": "{space.3}"
+          }
+        }
       },
       "gap": {
         "$type": "dimension",
         "$value": {
           "value": 6,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 4,
+              "unit": "px"
+            }
+          }
         }
       },
       "radius": {
         "$type": "dimension",
         "$value": "{radius.sm}"
+      },
+      "press-scale": {
+        "$type": "number",
+        "$value": "{motion.semantic.press-scale}"
       }
     },
     "field": {
@@ -2345,6 +2861,14 @@
         "$value": {
           "value": 36,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 30,
+              "unit": "px"
+            }
+          }
         }
       },
       "padding-x": {
@@ -2352,6 +2876,14 @@
         "$value": {
           "value": 10,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 8,
+              "unit": "px"
+            }
+          }
         }
       },
       "radius": {
@@ -2363,6 +2895,14 @@
         "$value": {
           "value": 5,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 3,
+              "unit": "px"
+            }
+          }
         }
       }
     },
@@ -2377,6 +2917,15 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.sm}"
+      },
+      "mark-scale": {
+        "$type": "number",
+        "$value": 0.5,
+        "$extensions": {
+          "eds.modes": {
+            "reduced": 1
+          }
+        }
       }
     },
     "switch": {
@@ -2400,6 +2949,10 @@
           "value": 18,
           "unit": "px"
         }
+      },
+      "thumb-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.spatial-duration}"
       }
     },
     "avatar": {
@@ -2431,6 +2984,14 @@
         "$value": {
           "value": 14,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 10,
+              "unit": "px"
+            }
+          }
         }
       },
       "radius": {
@@ -2451,7 +3012,27 @@
         "$value": {
           "value": 32,
           "unit": "px"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "compact": {
+              "value": 28,
+              "unit": "px"
+            }
+          }
         }
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "dimension",
+        "$value": "{motion.distance.xs}"
       }
     },
     "modal": {
@@ -2465,6 +3046,22 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.sm}"
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "dimension",
+        "$value": "{motion.semantic.overlay-offset}"
+      },
+      "enter-scale": {
+        "$type": "number",
+        "$value": "{motion.semantic.overlay-scale}"
       }
     },
     "tooltip": {
@@ -2478,26 +3075,255 @@
       "radius": {
         "$type": "dimension",
         "$value": "{radius.md}"
+      },
+      "delay": {
+        "$type": "duration",
+        "$value": "{motion.semantic.tooltip-delay}"
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}"
       }
     },
     "card": {
       "padding": {
         "$type": "dimension",
-        "$value": "{space.4}"
+        "$value": "{space.4}",
+        "$extensions": {
+          "eds.modes": {
+            "compact": "{space.3}"
+          }
+        }
       },
       "radius": {
         "$type": "dimension",
         "$value": "{radius.md}"
+      },
+      "hover-lift": {
+        "$type": "dimension",
+        "$value": "{motion.distance.xs}"
+      },
+      "hover-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}"
       }
     },
     "table": {
       "cell-padding-x": {
         "$type": "dimension",
-        "$value": "{space.4}"
+        "$value": "{space.4}",
+        "$extensions": {
+          "eds.modes": {
+            "compact": "{space.3}"
+          }
+        }
       },
       "cell-padding-y": {
         "$type": "dimension",
-        "$value": "{space.3}"
+        "$value": "{space.3}",
+        "$extensions": {
+          "eds.modes": {
+            "compact": "{space.2}"
+          }
+        }
+      },
+      "row-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.fast}"
+      }
+    },
+    "popover": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
+          "unit": "px"
+        }
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "dimension",
+        "$value": "{motion.distance.xs}"
+      }
+    },
+    "accordion": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.base}"
+      },
+      "icon-rotation": {
+        "$type": "dimension",
+        "$value": "{motion.rotation.half}"
+      },
+      "icon-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.spatial-duration}"
+      }
+    },
+    "tabs": {
+      "indicator-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.spatial-duration}"
+      }
+    },
+    "drawer": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 420,
+          "unit": "px"
+        }
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 100,
+          "unit": "%"
+        },
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0,
+              "unit": "%"
+            }
+          }
+        }
+      }
+    },
+    "toast": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 380,
+          "unit": "px"
+        }
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "dimension",
+        "$value": "{motion.distance.md}"
+      },
+      "auto-dismiss": {
+        "$type": "duration",
+        "$value": {
+          "value": 6000,
+          "unit": "ms"
+        },
+        "$description": "Default auto-dismiss delay. Pauses on hover and focus."
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.slow}",
+        "$extensions": {
+          "eds.modes": {
+            "reduced": {
+              "value": 0.01,
+              "unit": "ms"
+            }
+          }
+        }
+      }
+    },
+    "command-palette": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        }
+      },
+      "enter-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "item-stagger": {
+        "$type": "duration",
+        "$value": "{motion.stagger.tight}"
+      }
+    },
+    "sidebar": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 264,
+          "unit": "px"
+        }
+      },
+      "collapsed-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        }
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.spatial-duration}"
+      }
+    },
+    "chart": {
+      "draw-duration": {
+        "$type": "duration",
+        "$value": "{motion.semantic.chart-duration}"
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": "{motion.stagger.base}"
+      }
+    },
+    "skeleton": {
+      "shimmer-duration": {
+        "$type": "duration",
+        "$value": {
+          "value": 1400,
+          "unit": "ms"
+        }
+      }
+    },
+    "radio": {
+      "mark-scale": {
+        "$type": "number",
+        "$value": 0.4,
+        "$extensions": {
+          "eds.modes": {
+            "reduced": 1
+          }
+        }
       }
     }
   },

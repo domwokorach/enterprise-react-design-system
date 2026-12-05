@@ -10,7 +10,7 @@
 | Semantic | `color.semantic.action`, `color.semantic.surface-raised`, `shadow.md`, `type.heading-xl` | Meaning. Carry light and dark values. |
 | Component | `component.button.height-md`, `component.switch.width` | Sizes and shapes per component; alias primitives. |
 
-Groups: colour palettes (neutral, blue, green, red, yellow, purple), semantic colours, spacing, radius, typography (`font.*` and composite `type.*`), shadow, opacity, breakpoints, motion (duration, easing), z-index, size (touch targets).
+Groups: colour palettes (neutral, blue, green, red, yellow, purple), semantic colours, spacing, radius, typography (`font.*` and composite `type.*`), shadow, opacity, breakpoints, motion (duration, easing, spring, delay, stagger, distance, scale, opacity, rotation; see motion-tokens.md), z-index, size (touch targets).
 
 ## Modes
 
@@ -39,3 +39,8 @@ A token may define `"$extensions": { "eds.modes": { "dark": <value or {alias}> }
 1. Edit `tokens/design.tokens.json`. Prefer a semantic or component token over a new primitive.
 2. `npm run tokens`; commit the regenerated files.
 3. Use `var(--eds-…)` in CSS or `cssVar('…')` in TypeScript; never hard-code colours that have a semantic token.
+
+
+## Modes
+
+Besides `dark`, tokens may carry `$extensions["eds.modes"].reduced` (reduced motion) and `.compact` (density). The generator emits `[data-motion='reduced']` and the `prefers-reduced-motion` media query for reduced values, and `[data-density='compact']` for compact values; both re-declare dependent aliases so nested scopes resolve. Brands live in `tokens/brands.json` and generate `[data-brand]` blocks, failing the build if contrast drops below WCAG AA in light or dark.

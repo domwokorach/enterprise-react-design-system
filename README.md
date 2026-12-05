@@ -2,7 +2,7 @@
 
 Accessible, token-driven React components (WCAG 2.2 AA target) with Storybook, Figma-ready variables, Playwright visual regression and a guarded npm release pipeline. The visual direction follows `reference/source.webp`.
 
-> **Status:** 26 components, 206 design tokens, light and dark themes. See [docs/known-limitations.md](docs/known-limitations.md) for what is *not* verified (no live Figma library, Linux visual baselines pending, manual assistive-technology testing outstanding).
+> **Status:** 36 components, 309 design tokens (including motion), light and dark themes, density modes, three brands and a token-driven motion system. See [docs/known-limitations.md](docs/known-limitations.md) for what is *not* verified (no live Figma library, Linux visual baselines pending, manual assistive-technology testing outstanding).
 
 ## Install and use
 
@@ -17,6 +17,20 @@ import { tokens, cssVar } from '@your-org/enterprise-react-design-system/tokens'
 ```
 
 Peer dependencies: React 18.2+ or 19. Theme: set `data-theme="light" | "dark"` on `<html>` (or any element); omit it to follow `prefers-color-scheme`.
+
+## Motion
+
+Motion values are design tokens (`motion.*`, with *reduced* values), generated to CSS, TypeScript (`motionTokens`), JSON (`dist/motion.json`) and Figma specs. CSS handles lightweight interactions; [Motion for React](https://motion.dev) (lazy-loaded) handles exits, height, layout and drag.
+
+```tsx
+import { MotionProvider, ToastProvider, motionTokens, useMotion } from '@your-org/enterprise-react-design-system';
+
+<MotionProvider>   {/* optional: app-level preference, pause control, lazy features */}
+  <ToastProvider><App /></ToastProvider>
+</MotionProvider>
+```
+
+Reduced motion follows `prefers-reduced-motion`, `MotionProvider` (`system | reduced | full`) or `<html data-motion="reduced">`. Brands and density: `<html data-brand="ocean" data-density="compact">`. See [motion architecture](docs/motion-architecture.md), [governance](docs/motion-governance.md), [verification report](docs/motion-verification-report.md).
 
 ## Develop
 
@@ -36,6 +50,8 @@ Requires Node 22 (`.nvmrc`).
 | `npm test` | Interaction, keyboard, responsive, theme, token and axe tests |
 | `npm run test:visual` | Visual regression against reviewed baselines |
 | `npm run test:stories` | axe over every Storybook story (build Storybook first) |
+| `npm run verify:motion` | Bundle budgets and animation frame measurements (writes `docs/motion-performance-report.json`) |
+| `npm run docs:api` | Regenerate the portal's component API docs from TypeScript |
 | `npm pack` / `npm run verify:package` | Tarball / install it in a clean consumer app |
 
 ## Repository map
@@ -50,6 +66,7 @@ tests/                      Playwright     .github/workflows/  CI, release, base
 
 ## Documentation
 
+- Motion: [architecture and decisions](docs/motion-architecture.md) · [governance](docs/motion-governance.md) · [tokens](docs/motion-tokens.md) · [performance](docs/motion-performance-report.json) · [Figma motion](figma/motion.md)
 - [Tokens](docs/tokens.md) · [Accessibility](docs/accessibility.md) · [Accessibility audit](docs/accessibility-audit.md) · [Visual regression report](docs/visual-regression-report.md)
 - [Figma workflow](figma/README.md) · [Component mapping](figma/component-map.md)
 - [Installation and deployment](docs/installation-deployment.md) · [Release process](docs/release.md) · [Known limitations](docs/known-limitations.md) · [Changelog](CHANGELOG.md)

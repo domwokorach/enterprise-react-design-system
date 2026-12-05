@@ -1466,6 +1466,11 @@
   },
   "motion": {
     "duration": {
+      "instant": {
+        "$type": "number",
+        "$value": 50,
+        "$description": "Micro-feedback: colour and opacity changes."
+      },
       "fast": {
         "$type": "number",
         "$value": 100
@@ -1477,6 +1482,16 @@
       "slow": {
         "$type": "number",
         "$value": 300
+      },
+      "slower": {
+        "$type": "number",
+        "$value": 450,
+        "$description": "Large spatial changes and chart draws."
+      },
+      "slowest": {
+        "$type": "number",
+        "$value": 700,
+        "$description": "Expressive sequences only."
       }
     },
     "easing": {
@@ -1487,6 +1502,254 @@
       "emphasized": {
         "$type": "string",
         "$value": "cubic-bezier(0.3, 0, 0, 1.2)"
+      },
+      "decelerate": {
+        "$type": "string",
+        "$value": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "$description": "Entrances: arrive quickly, settle gently."
+      },
+      "accelerate": {
+        "$type": "string",
+        "$value": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+        "$description": "Exits: leave slowly, finish quickly."
+      },
+      "linear": {
+        "$type": "string",
+        "$value": "cubic-bezier(0, 0, 1, 1)",
+        "$description": "Continuous loops only."
+      }
+    },
+    "spring": {
+      "soft": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 170
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 26
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "default": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 300
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 30
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "snappy": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 500
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 35
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      },
+      "bouncy": {
+        "stiffness": {
+          "$type": "number",
+          "$value": 400
+        },
+        "damping": {
+          "$type": "number",
+          "$value": 18
+        },
+        "mass": {
+          "$type": "number",
+          "$value": 1
+        }
+      }
+    },
+    "delay": {
+      "none": {
+        "$type": "number",
+        "$value": 0
+      },
+      "short": {
+        "$type": "number",
+        "$value": 100
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 300
+      },
+      "long": {
+        "$type": "number",
+        "$value": 500
+      }
+    },
+    "stagger": {
+      "tight": {
+        "$type": "number",
+        "$value": 20
+      },
+      "base": {
+        "$type": "number",
+        "$value": 40
+      },
+      "loose": {
+        "$type": "number",
+        "$value": 80
+      }
+    },
+    "distance": {
+      "xs": {
+        "$type": "number",
+        "$value": 4
+      },
+      "sm": {
+        "$type": "number",
+        "$value": 8
+      },
+      "md": {
+        "$type": "number",
+        "$value": 16
+      },
+      "lg": {
+        "$type": "number",
+        "$value": 24
+      }
+    },
+    "scale": {
+      "press": {
+        "$type": "number",
+        "$value": 0.97
+      },
+      "hover": {
+        "$type": "number",
+        "$value": 1.02
+      },
+      "enter": {
+        "$type": "number",
+        "$value": 0.96
+      },
+      "exit": {
+        "$type": "number",
+        "$value": 0.98
+      }
+    },
+    "opacity": {
+      "hidden": {
+        "$type": "number",
+        "$value": 0
+      },
+      "dim": {
+        "$type": "number",
+        "$value": 0.4
+      },
+      "visible": {
+        "$type": "number",
+        "$value": 1
+      }
+    },
+    "rotation": {
+      "quarter": {
+        "$type": "number",
+        "$value": 90
+      },
+      "half": {
+        "$type": "number",
+        "$value": 180
+      },
+      "full": {
+        "$type": "number",
+        "$value": 360
+      }
+    },
+    "semantic": {
+      "state-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.fast}",
+        "$description": "Hover, press and selection feedback."
+      },
+      "state-easing": {
+        "$type": "string",
+        "$value": "{motion.easing.standard}"
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.base}",
+        "$description": "Entrances of overlays and content."
+      },
+      "enter-easing": {
+        "$type": "string",
+        "$value": "{motion.easing.decelerate}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.fast}",
+        "$description": "Exits are faster than entrances."
+      },
+      "exit-easing": {
+        "$type": "string",
+        "$value": "{motion.easing.accelerate}"
+      },
+      "expressive-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.slow}",
+        "$description": "Expressive motion: celebrations, onboarding, empty states."
+      },
+      "expressive-easing": {
+        "$type": "string",
+        "$value": "{motion.easing.emphasized}"
+      },
+      "overlay-offset": {
+        "$type": "number",
+        "$value": "{motion.distance.sm}"
+      },
+      "overlay-scale": {
+        "$type": "number",
+        "$value": "{motion.scale.enter}"
+      },
+      "press-scale": {
+        "$type": "number",
+        "$value": "{motion.scale.press}"
+      },
+      "list-stagger": {
+        "$type": "number",
+        "$value": "{motion.stagger.base}"
+      },
+      "spring-stiffness": {
+        "$type": "number",
+        "$value": "{motion.spring.default.stiffness}"
+      },
+      "spring-damping": {
+        "$type": "number",
+        "$value": "{motion.spring.default.damping}"
+      },
+      "spring-mass": {
+        "$type": "number",
+        "$value": "{motion.spring.default.mass}"
+      },
+      "chart-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.slower}"
+      },
+      "tooltip-delay": {
+        "$type": "number",
+        "$value": "{motion.delay.medium}"
+      },
+      "spatial-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.base}",
+        "$description": "Movement that carries state (switch thumb, tab indicator, sidebar width). Instant under reduced motion; the end state is still applied."
       }
     }
   },
@@ -1502,6 +1765,10 @@
     "tooltip": {
       "$type": "number",
       "$value": 1100
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 1300
     }
   },
   "size": {
@@ -1548,6 +1815,10 @@
       "radius": {
         "$type": "number",
         "$value": "{radius.sm}"
+      },
+      "press-scale": {
+        "$type": "number",
+        "$value": "{motion.semantic.press-scale}"
       }
     },
     "field": {
@@ -1576,6 +1847,10 @@
       "radius": {
         "$type": "number",
         "$value": "{radius.sm}"
+      },
+      "mark-scale": {
+        "$type": "number",
+        "$value": 0.5
       }
     },
     "switch": {
@@ -1590,6 +1865,10 @@
       "thumb-size": {
         "$type": "number",
         "$value": 18
+      },
+      "thumb-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.spatial-duration}"
       }
     },
     "avatar": {
@@ -1624,6 +1903,18 @@
       "item-height": {
         "$type": "number",
         "$value": 32
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "number",
+        "$value": "{motion.distance.xs}"
       }
     },
     "modal": {
@@ -1634,6 +1925,22 @@
       "radius": {
         "$type": "number",
         "$value": "{radius.sm}"
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "number",
+        "$value": "{motion.semantic.overlay-offset}"
+      },
+      "enter-scale": {
+        "$type": "number",
+        "$value": "{motion.semantic.overlay-scale}"
       }
     },
     "tooltip": {
@@ -1644,6 +1951,14 @@
       "radius": {
         "$type": "number",
         "$value": "{radius.md}"
+      },
+      "delay": {
+        "$type": "number",
+        "$value": "{motion.semantic.tooltip-delay}"
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.fast}"
       }
     },
     "card": {
@@ -1654,6 +1969,14 @@
       "radius": {
         "$type": "number",
         "$value": "{radius.md}"
+      },
+      "hover-lift": {
+        "$type": "number",
+        "$value": "{motion.distance.xs}"
+      },
+      "hover-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.fast}"
       }
     },
     "table": {
@@ -1664,6 +1987,153 @@
       "cell-padding-y": {
         "$type": "number",
         "$value": "{space.3}"
+      },
+      "row-duration": {
+        "$type": "number",
+        "$value": "{motion.duration.fast}"
+      }
+    },
+    "popover": {
+      "width": {
+        "$type": "number",
+        "$value": 320
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "number",
+        "$value": "{motion.distance.xs}"
+      }
+    },
+    "accordion": {
+      "duration": {
+        "$type": "number",
+        "$value": "{motion.duration.base}"
+      },
+      "icon-rotation": {
+        "$type": "number",
+        "$value": "{motion.rotation.half}"
+      },
+      "icon-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.spatial-duration}"
+      }
+    },
+    "tabs": {
+      "indicator-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.spatial-duration}"
+      }
+    },
+    "drawer": {
+      "width": {
+        "$type": "number",
+        "$value": 420
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "number",
+        "$value": 100
+      }
+    },
+    "toast": {
+      "width": {
+        "$type": "number",
+        "$value": 380
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "enter-offset": {
+        "$type": "number",
+        "$value": "{motion.distance.md}"
+      },
+      "auto-dismiss": {
+        "$type": "number",
+        "$value": 6000,
+        "$description": "Default auto-dismiss delay. Pauses on hover and focus."
+      }
+    },
+    "progress": {
+      "height": {
+        "$type": "number",
+        "$value": 8
+      },
+      "duration": {
+        "$type": "number",
+        "$value": "{motion.duration.slow}"
+      }
+    },
+    "command-palette": {
+      "width": {
+        "$type": "number",
+        "$value": 640
+      },
+      "enter-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.enter-duration}"
+      },
+      "exit-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.exit-duration}"
+      },
+      "item-stagger": {
+        "$type": "number",
+        "$value": "{motion.stagger.tight}"
+      }
+    },
+    "sidebar": {
+      "width": {
+        "$type": "number",
+        "$value": 264
+      },
+      "collapsed-width": {
+        "$type": "number",
+        "$value": 64
+      },
+      "duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.spatial-duration}"
+      }
+    },
+    "chart": {
+      "draw-duration": {
+        "$type": "number",
+        "$value": "{motion.semantic.chart-duration}"
+      },
+      "stagger": {
+        "$type": "number",
+        "$value": "{motion.stagger.base}"
+      }
+    },
+    "skeleton": {
+      "shimmer-duration": {
+        "$type": "number",
+        "$value": 1400
+      }
+    },
+    "radio": {
+      "mark-scale": {
+        "$type": "number",
+        "$value": 0.4
       }
     }
   }

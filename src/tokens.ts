@@ -1314,6 +1314,15 @@ export const tokenList: readonly TokenRecord[] = [
     "dark": "1280px"
   },
   {
+    "path": "motion.duration.instant",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-duration-instant",
+    "light": "50ms",
+    "dark": "50ms",
+    "description": "Micro-feedback: colour and opacity changes."
+  },
+  {
     "path": "motion.duration.fast",
     "tier": "primitive",
     "type": "duration",
@@ -1338,6 +1347,24 @@ export const tokenList: readonly TokenRecord[] = [
     "dark": "300ms"
   },
   {
+    "path": "motion.duration.slower",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-duration-slower",
+    "light": "450ms",
+    "dark": "450ms",
+    "description": "Large spatial changes and chart draws."
+  },
+  {
+    "path": "motion.duration.slowest",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-duration-slowest",
+    "light": "700ms",
+    "dark": "700ms",
+    "description": "Expressive sequences only."
+  },
+  {
     "path": "motion.easing.standard",
     "tier": "primitive",
     "type": "cubicBezier",
@@ -1352,6 +1379,464 @@ export const tokenList: readonly TokenRecord[] = [
     "cssVar": "--eds-motion-easing-emphasized",
     "light": "cubic-bezier(0.3, 0, 0, 1.2)",
     "dark": "cubic-bezier(0.3, 0, 0, 1.2)"
+  },
+  {
+    "path": "motion.easing.decelerate",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-easing-decelerate",
+    "light": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+    "dark": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+    "description": "Entrances: arrive quickly, settle gently."
+  },
+  {
+    "path": "motion.easing.accelerate",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-easing-accelerate",
+    "light": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+    "dark": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+    "description": "Exits: leave slowly, finish quickly."
+  },
+  {
+    "path": "motion.easing.linear",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-easing-linear",
+    "light": "cubic-bezier(0, 0, 1, 1)",
+    "dark": "cubic-bezier(0, 0, 1, 1)",
+    "description": "Continuous loops only."
+  },
+  {
+    "path": "motion.spring.soft.stiffness",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-soft-stiffness",
+    "light": "170",
+    "dark": "170"
+  },
+  {
+    "path": "motion.spring.soft.damping",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-soft-damping",
+    "light": "26",
+    "dark": "26"
+  },
+  {
+    "path": "motion.spring.soft.mass",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-soft-mass",
+    "light": "1",
+    "dark": "1"
+  },
+  {
+    "path": "motion.spring.default.stiffness",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-default-stiffness",
+    "light": "300",
+    "dark": "300"
+  },
+  {
+    "path": "motion.spring.default.damping",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-default-damping",
+    "light": "30",
+    "dark": "30"
+  },
+  {
+    "path": "motion.spring.default.mass",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-default-mass",
+    "light": "1",
+    "dark": "1"
+  },
+  {
+    "path": "motion.spring.snappy.stiffness",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-snappy-stiffness",
+    "light": "500",
+    "dark": "500"
+  },
+  {
+    "path": "motion.spring.snappy.damping",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-snappy-damping",
+    "light": "35",
+    "dark": "35"
+  },
+  {
+    "path": "motion.spring.snappy.mass",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-snappy-mass",
+    "light": "1",
+    "dark": "1"
+  },
+  {
+    "path": "motion.spring.bouncy.stiffness",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-bouncy-stiffness",
+    "light": "400",
+    "dark": "400"
+  },
+  {
+    "path": "motion.spring.bouncy.damping",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-bouncy-damping",
+    "light": "18",
+    "dark": "18"
+  },
+  {
+    "path": "motion.spring.bouncy.mass",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-spring-bouncy-mass",
+    "light": "1",
+    "dark": "1"
+  },
+  {
+    "path": "motion.delay.none",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-delay-none",
+    "light": "0ms",
+    "dark": "0ms"
+  },
+  {
+    "path": "motion.delay.short",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-delay-short",
+    "light": "100ms",
+    "dark": "100ms"
+  },
+  {
+    "path": "motion.delay.medium",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-delay-medium",
+    "light": "300ms",
+    "dark": "300ms"
+  },
+  {
+    "path": "motion.delay.long",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-delay-long",
+    "light": "500ms",
+    "dark": "500ms"
+  },
+  {
+    "path": "motion.stagger.tight",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-stagger-tight",
+    "light": "20ms",
+    "dark": "20ms"
+  },
+  {
+    "path": "motion.stagger.base",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-stagger-base",
+    "light": "40ms",
+    "dark": "40ms"
+  },
+  {
+    "path": "motion.stagger.loose",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-stagger-loose",
+    "light": "80ms",
+    "dark": "80ms"
+  },
+  {
+    "path": "motion.distance.xs",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-distance-xs",
+    "light": "4px",
+    "dark": "4px"
+  },
+  {
+    "path": "motion.distance.sm",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-distance-sm",
+    "light": "8px",
+    "dark": "8px"
+  },
+  {
+    "path": "motion.distance.md",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-distance-md",
+    "light": "16px",
+    "dark": "16px"
+  },
+  {
+    "path": "motion.distance.lg",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-distance-lg",
+    "light": "24px",
+    "dark": "24px"
+  },
+  {
+    "path": "motion.scale.press",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-scale-press",
+    "light": "0.97",
+    "dark": "0.97"
+  },
+  {
+    "path": "motion.scale.hover",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-scale-hover",
+    "light": "1.02",
+    "dark": "1.02"
+  },
+  {
+    "path": "motion.scale.enter",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-scale-enter",
+    "light": "0.96",
+    "dark": "0.96"
+  },
+  {
+    "path": "motion.scale.exit",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-scale-exit",
+    "light": "0.98",
+    "dark": "0.98"
+  },
+  {
+    "path": "motion.opacity.hidden",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-opacity-hidden",
+    "light": "0",
+    "dark": "0"
+  },
+  {
+    "path": "motion.opacity.dim",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-opacity-dim",
+    "light": "0.4",
+    "dark": "0.4"
+  },
+  {
+    "path": "motion.opacity.visible",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-opacity-visible",
+    "light": "1",
+    "dark": "1"
+  },
+  {
+    "path": "motion.rotation.quarter",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-rotation-quarter",
+    "light": "90deg",
+    "dark": "90deg"
+  },
+  {
+    "path": "motion.rotation.half",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-rotation-half",
+    "light": "180deg",
+    "dark": "180deg"
+  },
+  {
+    "path": "motion.rotation.full",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-rotation-full",
+    "light": "360deg",
+    "dark": "360deg"
+  },
+  {
+    "path": "motion.semantic.state-duration",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-state-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.duration.fast",
+    "description": "Hover, press and selection feedback."
+  },
+  {
+    "path": "motion.semantic.state-easing",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-semantic-state-easing",
+    "light": "cubic-bezier(0.2, 0, 0, 1)",
+    "dark": "cubic-bezier(0.2, 0, 0, 1)",
+    "alias": "motion.easing.standard"
+  },
+  {
+    "path": "motion.semantic.enter-duration",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.duration.base",
+    "description": "Entrances of overlays and content."
+  },
+  {
+    "path": "motion.semantic.enter-easing",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-semantic-enter-easing",
+    "light": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+    "dark": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+    "alias": "motion.easing.decelerate"
+  },
+  {
+    "path": "motion.semantic.exit-duration",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.duration.fast",
+    "description": "Exits are faster than entrances."
+  },
+  {
+    "path": "motion.semantic.exit-easing",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-semantic-exit-easing",
+    "light": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+    "dark": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+    "alias": "motion.easing.accelerate"
+  },
+  {
+    "path": "motion.semantic.expressive-duration",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-expressive-duration",
+    "light": "300ms",
+    "dark": "300ms",
+    "alias": "motion.duration.slow",
+    "description": "Expressive motion: celebrations, onboarding, empty states."
+  },
+  {
+    "path": "motion.semantic.expressive-easing",
+    "tier": "primitive",
+    "type": "cubicBezier",
+    "cssVar": "--eds-motion-semantic-expressive-easing",
+    "light": "cubic-bezier(0.3, 0, 0, 1.2)",
+    "dark": "cubic-bezier(0.3, 0, 0, 1.2)",
+    "alias": "motion.easing.emphasized"
+  },
+  {
+    "path": "motion.semantic.overlay-offset",
+    "tier": "primitive",
+    "type": "dimension",
+    "cssVar": "--eds-motion-semantic-overlay-offset",
+    "light": "8px",
+    "dark": "8px",
+    "alias": "motion.distance.sm"
+  },
+  {
+    "path": "motion.semantic.overlay-scale",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-semantic-overlay-scale",
+    "light": "0.96",
+    "dark": "0.96",
+    "alias": "motion.scale.enter"
+  },
+  {
+    "path": "motion.semantic.press-scale",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-semantic-press-scale",
+    "light": "0.97",
+    "dark": "0.97",
+    "alias": "motion.scale.press"
+  },
+  {
+    "path": "motion.semantic.list-stagger",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-list-stagger",
+    "light": "40ms",
+    "dark": "40ms",
+    "alias": "motion.stagger.base"
+  },
+  {
+    "path": "motion.semantic.spring-stiffness",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-semantic-spring-stiffness",
+    "light": "300",
+    "dark": "300",
+    "alias": "motion.spring.default.stiffness"
+  },
+  {
+    "path": "motion.semantic.spring-damping",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-semantic-spring-damping",
+    "light": "30",
+    "dark": "30",
+    "alias": "motion.spring.default.damping"
+  },
+  {
+    "path": "motion.semantic.spring-mass",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-motion-semantic-spring-mass",
+    "light": "1",
+    "dark": "1",
+    "alias": "motion.spring.default.mass"
+  },
+  {
+    "path": "motion.semantic.chart-duration",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-chart-duration",
+    "light": "450ms",
+    "dark": "450ms",
+    "alias": "motion.duration.slower"
+  },
+  {
+    "path": "motion.semantic.tooltip-delay",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-tooltip-delay",
+    "light": "300ms",
+    "dark": "300ms",
+    "alias": "motion.delay.medium"
+  },
+  {
+    "path": "motion.semantic.spatial-duration",
+    "tier": "primitive",
+    "type": "duration",
+    "cssVar": "--eds-motion-semantic-spatial-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.duration.base",
+    "description": "Movement that carries state (switch thumb, tab indicator, sidebar width). Instant under reduced motion; the end state is still applied."
   },
   {
     "path": "z.sticky",
@@ -1376,6 +1861,14 @@ export const tokenList: readonly TokenRecord[] = [
     "cssVar": "--eds-z-tooltip",
     "light": "1100",
     "dark": "1100"
+  },
+  {
+    "path": "z.toast",
+    "tier": "primitive",
+    "type": "number",
+    "cssVar": "--eds-z-toast",
+    "light": "1300",
+    "dark": "1300"
   },
   {
     "path": "size.target-min",
@@ -1463,6 +1956,15 @@ export const tokenList: readonly TokenRecord[] = [
     "alias": "radius.sm"
   },
   {
+    "path": "component.button.press-scale",
+    "tier": "component",
+    "type": "number",
+    "cssVar": "--eds-component-button-press-scale",
+    "light": "0.97",
+    "dark": "0.97",
+    "alias": "motion.semantic.press-scale"
+  },
+  {
     "path": "component.field.height",
     "tier": "component",
     "type": "dimension",
@@ -1513,6 +2015,14 @@ export const tokenList: readonly TokenRecord[] = [
     "alias": "radius.sm"
   },
   {
+    "path": "component.checkbox.mark-scale",
+    "tier": "component",
+    "type": "number",
+    "cssVar": "--eds-component-checkbox-mark-scale",
+    "light": "0.5",
+    "dark": "0.5"
+  },
+  {
     "path": "component.switch.width",
     "tier": "component",
     "type": "dimension",
@@ -1535,6 +2045,15 @@ export const tokenList: readonly TokenRecord[] = [
     "cssVar": "--eds-component-switch-thumb-size",
     "light": "18px",
     "dark": "18px"
+  },
+  {
+    "path": "component.switch.thumb-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-switch-thumb-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.spatial-duration"
   },
   {
     "path": "component.avatar.size-sm",
@@ -1594,6 +2113,33 @@ export const tokenList: readonly TokenRecord[] = [
     "dark": "32px"
   },
   {
+    "path": "component.menu.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-menu-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.enter-duration"
+  },
+  {
+    "path": "component.menu.exit-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-menu-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.semantic.exit-duration"
+  },
+  {
+    "path": "component.menu.enter-offset",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-menu-enter-offset",
+    "light": "4px",
+    "dark": "4px",
+    "alias": "motion.distance.xs"
+  },
+  {
     "path": "component.modal.width",
     "tier": "component",
     "type": "dimension",
@@ -1611,6 +2157,42 @@ export const tokenList: readonly TokenRecord[] = [
     "alias": "radius.sm"
   },
   {
+    "path": "component.modal.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-modal-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.enter-duration"
+  },
+  {
+    "path": "component.modal.exit-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-modal-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.semantic.exit-duration"
+  },
+  {
+    "path": "component.modal.enter-offset",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-modal-enter-offset",
+    "light": "8px",
+    "dark": "8px",
+    "alias": "motion.semantic.overlay-offset"
+  },
+  {
+    "path": "component.modal.enter-scale",
+    "tier": "component",
+    "type": "number",
+    "cssVar": "--eds-component-modal-enter-scale",
+    "light": "0.96",
+    "dark": "0.96",
+    "alias": "motion.semantic.overlay-scale"
+  },
+  {
     "path": "component.tooltip.max-width",
     "tier": "component",
     "type": "dimension",
@@ -1626,6 +2208,24 @@ export const tokenList: readonly TokenRecord[] = [
     "light": "4px",
     "dark": "4px",
     "alias": "radius.md"
+  },
+  {
+    "path": "component.tooltip.delay",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-tooltip-delay",
+    "light": "300ms",
+    "dark": "300ms",
+    "alias": "motion.semantic.tooltip-delay"
+  },
+  {
+    "path": "component.tooltip.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-tooltip-enter-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.duration.fast"
   },
   {
     "path": "component.card.padding",
@@ -1646,6 +2246,24 @@ export const tokenList: readonly TokenRecord[] = [
     "alias": "radius.md"
   },
   {
+    "path": "component.card.hover-lift",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-card-hover-lift",
+    "light": "4px",
+    "dark": "4px",
+    "alias": "motion.distance.xs"
+  },
+  {
+    "path": "component.card.hover-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-card-hover-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.duration.fast"
+  },
+  {
     "path": "component.table.cell-padding-x",
     "tier": "component",
     "type": "dimension",
@@ -1662,6 +2280,275 @@ export const tokenList: readonly TokenRecord[] = [
     "light": "12px",
     "dark": "12px",
     "alias": "space.3"
+  },
+  {
+    "path": "component.table.row-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-table-row-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.duration.fast"
+  },
+  {
+    "path": "component.popover.width",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-popover-width",
+    "light": "320px",
+    "dark": "320px"
+  },
+  {
+    "path": "component.popover.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-popover-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.enter-duration"
+  },
+  {
+    "path": "component.popover.exit-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-popover-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.semantic.exit-duration"
+  },
+  {
+    "path": "component.popover.enter-offset",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-popover-enter-offset",
+    "light": "4px",
+    "dark": "4px",
+    "alias": "motion.distance.xs"
+  },
+  {
+    "path": "component.accordion.duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-accordion-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.duration.base"
+  },
+  {
+    "path": "component.accordion.icon-rotation",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-accordion-icon-rotation",
+    "light": "180deg",
+    "dark": "180deg",
+    "alias": "motion.rotation.half"
+  },
+  {
+    "path": "component.accordion.icon-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-accordion-icon-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.spatial-duration"
+  },
+  {
+    "path": "component.tabs.indicator-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-tabs-indicator-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.spatial-duration"
+  },
+  {
+    "path": "component.drawer.width",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-drawer-width",
+    "light": "420px",
+    "dark": "420px"
+  },
+  {
+    "path": "component.drawer.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-drawer-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.enter-duration"
+  },
+  {
+    "path": "component.drawer.exit-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-drawer-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.semantic.exit-duration"
+  },
+  {
+    "path": "component.drawer.enter-offset",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-drawer-enter-offset",
+    "light": "100%",
+    "dark": "100%"
+  },
+  {
+    "path": "component.toast.width",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-toast-width",
+    "light": "380px",
+    "dark": "380px"
+  },
+  {
+    "path": "component.toast.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-toast-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.enter-duration"
+  },
+  {
+    "path": "component.toast.exit-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-toast-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.semantic.exit-duration"
+  },
+  {
+    "path": "component.toast.enter-offset",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-toast-enter-offset",
+    "light": "16px",
+    "dark": "16px",
+    "alias": "motion.distance.md"
+  },
+  {
+    "path": "component.toast.auto-dismiss",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-toast-auto-dismiss",
+    "light": "6000ms",
+    "dark": "6000ms",
+    "description": "Default auto-dismiss delay. Pauses on hover and focus."
+  },
+  {
+    "path": "component.progress.height",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-progress-height",
+    "light": "8px",
+    "dark": "8px"
+  },
+  {
+    "path": "component.progress.duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-progress-duration",
+    "light": "300ms",
+    "dark": "300ms",
+    "alias": "motion.duration.slow"
+  },
+  {
+    "path": "component.command-palette.width",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-command-palette-width",
+    "light": "640px",
+    "dark": "640px"
+  },
+  {
+    "path": "component.command-palette.enter-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-command-palette-enter-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.enter-duration"
+  },
+  {
+    "path": "component.command-palette.exit-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-command-palette-exit-duration",
+    "light": "100ms",
+    "dark": "100ms",
+    "alias": "motion.semantic.exit-duration"
+  },
+  {
+    "path": "component.command-palette.item-stagger",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-command-palette-item-stagger",
+    "light": "20ms",
+    "dark": "20ms",
+    "alias": "motion.stagger.tight"
+  },
+  {
+    "path": "component.sidebar.width",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-sidebar-width",
+    "light": "264px",
+    "dark": "264px"
+  },
+  {
+    "path": "component.sidebar.collapsed-width",
+    "tier": "component",
+    "type": "dimension",
+    "cssVar": "--eds-component-sidebar-collapsed-width",
+    "light": "64px",
+    "dark": "64px"
+  },
+  {
+    "path": "component.sidebar.duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-sidebar-duration",
+    "light": "200ms",
+    "dark": "200ms",
+    "alias": "motion.semantic.spatial-duration"
+  },
+  {
+    "path": "component.chart.draw-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-chart-draw-duration",
+    "light": "450ms",
+    "dark": "450ms",
+    "alias": "motion.semantic.chart-duration"
+  },
+  {
+    "path": "component.chart.stagger",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-chart-stagger",
+    "light": "40ms",
+    "dark": "40ms",
+    "alias": "motion.stagger.base"
+  },
+  {
+    "path": "component.skeleton.shimmer-duration",
+    "tier": "component",
+    "type": "duration",
+    "cssVar": "--eds-component-skeleton-shimmer-duration",
+    "light": "1400ms",
+    "dark": "1400ms"
+  },
+  {
+    "path": "component.radio.mark-scale",
+    "tier": "component",
+    "type": "number",
+    "cssVar": "--eds-component-radio-mark-scale",
+    "light": "0.4",
+    "dark": "0.4"
   },
   {
     "path": "type.display",
@@ -1941,19 +2828,101 @@ export const tokens = {
   },
   "motion": {
     "duration": {
+      "instant": "50ms",
       "fast": "100ms",
       "base": "200ms",
-      "slow": "300ms"
+      "slow": "300ms",
+      "slower": "450ms",
+      "slowest": "700ms"
     },
     "easing": {
       "standard": "cubic-bezier(0.2, 0, 0, 1)",
-      "emphasized": "cubic-bezier(0.3, 0, 0, 1.2)"
+      "emphasized": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "decelerate": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "accelerate": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "linear": "cubic-bezier(0, 0, 1, 1)"
+    },
+    "spring": {
+      "soft": {
+        "stiffness": "170",
+        "damping": "26",
+        "mass": "1"
+      },
+      "default": {
+        "stiffness": "300",
+        "damping": "30",
+        "mass": "1"
+      },
+      "snappy": {
+        "stiffness": "500",
+        "damping": "35",
+        "mass": "1"
+      },
+      "bouncy": {
+        "stiffness": "400",
+        "damping": "18",
+        "mass": "1"
+      }
+    },
+    "delay": {
+      "none": "0ms",
+      "short": "100ms",
+      "medium": "300ms",
+      "long": "500ms"
+    },
+    "stagger": {
+      "tight": "20ms",
+      "base": "40ms",
+      "loose": "80ms"
+    },
+    "distance": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px"
+    },
+    "scale": {
+      "press": "0.97",
+      "hover": "1.02",
+      "enter": "0.96",
+      "exit": "0.98"
+    },
+    "opacity": {
+      "hidden": "0",
+      "dim": "0.4",
+      "visible": "1"
+    },
+    "rotation": {
+      "quarter": "90deg",
+      "half": "180deg",
+      "full": "360deg"
+    },
+    "semantic": {
+      "state-duration": "100ms",
+      "state-easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "enter-duration": "200ms",
+      "enter-easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "exit-duration": "100ms",
+      "exit-easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "expressive-duration": "300ms",
+      "expressive-easing": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "overlay-offset": "8px",
+      "overlay-scale": "0.96",
+      "press-scale": "0.97",
+      "list-stagger": "40ms",
+      "spring-stiffness": "300",
+      "spring-damping": "30",
+      "spring-mass": "1",
+      "chart-duration": "450ms",
+      "tooltip-delay": "300ms",
+      "spatial-duration": "200ms"
     }
   },
   "z": {
     "sticky": "100",
     "dropdown": "1000",
-    "tooltip": "1100"
+    "tooltip": "1100",
+    "toast": "1300"
   },
   "size": {
     "target-min": "24px",
@@ -1968,7 +2937,8 @@ export const tokens = {
       "padding-x-md": "12px",
       "padding-x-lg": "16px",
       "gap": "6px",
-      "radius": "2px"
+      "radius": "2px",
+      "press-scale": "0.97"
     },
     "field": {
       "height": "36px",
@@ -1978,12 +2948,14 @@ export const tokens = {
     },
     "checkbox": {
       "size": "18px",
-      "radius": "2px"
+      "radius": "2px",
+      "mark-scale": "0.5"
     },
     "switch": {
       "width": "38px",
       "height": "24px",
-      "thumb-size": "18px"
+      "thumb-size": "18px",
+      "thumb-duration": "200ms"
     },
     "avatar": {
       "size-sm": "24px",
@@ -1996,23 +2968,87 @@ export const tokens = {
     },
     "menu": {
       "width": "220px",
-      "item-height": "32px"
+      "item-height": "32px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "4px"
     },
     "modal": {
       "width": "620px",
-      "radius": "2px"
+      "radius": "2px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "8px",
+      "enter-scale": "0.96"
     },
     "tooltip": {
       "max-width": "280px",
-      "radius": "4px"
+      "radius": "4px",
+      "delay": "300ms",
+      "enter-duration": "100ms"
     },
     "card": {
       "padding": "16px",
-      "radius": "4px"
+      "radius": "4px",
+      "hover-lift": "4px",
+      "hover-duration": "100ms"
     },
     "table": {
       "cell-padding-x": "16px",
-      "cell-padding-y": "12px"
+      "cell-padding-y": "12px",
+      "row-duration": "100ms"
+    },
+    "popover": {
+      "width": "320px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "4px"
+    },
+    "accordion": {
+      "duration": "200ms",
+      "icon-rotation": "180deg",
+      "icon-duration": "200ms"
+    },
+    "tabs": {
+      "indicator-duration": "200ms"
+    },
+    "drawer": {
+      "width": "420px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "100%"
+    },
+    "toast": {
+      "width": "380px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "16px",
+      "auto-dismiss": "6000ms"
+    },
+    "progress": {
+      "height": "8px",
+      "duration": "300ms"
+    },
+    "command-palette": {
+      "width": "640px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "item-stagger": "20ms"
+    },
+    "sidebar": {
+      "width": "264px",
+      "collapsed-width": "64px",
+      "duration": "200ms"
+    },
+    "chart": {
+      "draw-duration": "450ms",
+      "stagger": "40ms"
+    },
+    "skeleton": {
+      "shimmer-duration": "1400ms"
+    },
+    "radio": {
+      "mark-scale": "0.4"
     }
   },
   "type": {
@@ -2223,19 +3259,101 @@ export const darkTokens = {
   },
   "motion": {
     "duration": {
+      "instant": "50ms",
       "fast": "100ms",
       "base": "200ms",
-      "slow": "300ms"
+      "slow": "300ms",
+      "slower": "450ms",
+      "slowest": "700ms"
     },
     "easing": {
       "standard": "cubic-bezier(0.2, 0, 0, 1)",
-      "emphasized": "cubic-bezier(0.3, 0, 0, 1.2)"
+      "emphasized": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "decelerate": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "accelerate": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "linear": "cubic-bezier(0, 0, 1, 1)"
+    },
+    "spring": {
+      "soft": {
+        "stiffness": "170",
+        "damping": "26",
+        "mass": "1"
+      },
+      "default": {
+        "stiffness": "300",
+        "damping": "30",
+        "mass": "1"
+      },
+      "snappy": {
+        "stiffness": "500",
+        "damping": "35",
+        "mass": "1"
+      },
+      "bouncy": {
+        "stiffness": "400",
+        "damping": "18",
+        "mass": "1"
+      }
+    },
+    "delay": {
+      "none": "0ms",
+      "short": "100ms",
+      "medium": "300ms",
+      "long": "500ms"
+    },
+    "stagger": {
+      "tight": "20ms",
+      "base": "40ms",
+      "loose": "80ms"
+    },
+    "distance": {
+      "xs": "4px",
+      "sm": "8px",
+      "md": "16px",
+      "lg": "24px"
+    },
+    "scale": {
+      "press": "0.97",
+      "hover": "1.02",
+      "enter": "0.96",
+      "exit": "0.98"
+    },
+    "opacity": {
+      "hidden": "0",
+      "dim": "0.4",
+      "visible": "1"
+    },
+    "rotation": {
+      "quarter": "90deg",
+      "half": "180deg",
+      "full": "360deg"
+    },
+    "semantic": {
+      "state-duration": "100ms",
+      "state-easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "enter-duration": "200ms",
+      "enter-easing": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+      "exit-duration": "100ms",
+      "exit-easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+      "expressive-duration": "300ms",
+      "expressive-easing": "cubic-bezier(0.3, 0, 0, 1.2)",
+      "overlay-offset": "8px",
+      "overlay-scale": "0.96",
+      "press-scale": "0.97",
+      "list-stagger": "40ms",
+      "spring-stiffness": "300",
+      "spring-damping": "30",
+      "spring-mass": "1",
+      "chart-duration": "450ms",
+      "tooltip-delay": "300ms",
+      "spatial-duration": "200ms"
     }
   },
   "z": {
     "sticky": "100",
     "dropdown": "1000",
-    "tooltip": "1100"
+    "tooltip": "1100",
+    "toast": "1300"
   },
   "size": {
     "target-min": "24px",
@@ -2250,7 +3368,8 @@ export const darkTokens = {
       "padding-x-md": "12px",
       "padding-x-lg": "16px",
       "gap": "6px",
-      "radius": "2px"
+      "radius": "2px",
+      "press-scale": "0.97"
     },
     "field": {
       "height": "36px",
@@ -2260,12 +3379,14 @@ export const darkTokens = {
     },
     "checkbox": {
       "size": "18px",
-      "radius": "2px"
+      "radius": "2px",
+      "mark-scale": "0.5"
     },
     "switch": {
       "width": "38px",
       "height": "24px",
-      "thumb-size": "18px"
+      "thumb-size": "18px",
+      "thumb-duration": "200ms"
     },
     "avatar": {
       "size-sm": "24px",
@@ -2278,23 +3399,87 @@ export const darkTokens = {
     },
     "menu": {
       "width": "220px",
-      "item-height": "32px"
+      "item-height": "32px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "4px"
     },
     "modal": {
       "width": "620px",
-      "radius": "2px"
+      "radius": "2px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "8px",
+      "enter-scale": "0.96"
     },
     "tooltip": {
       "max-width": "280px",
-      "radius": "4px"
+      "radius": "4px",
+      "delay": "300ms",
+      "enter-duration": "100ms"
     },
     "card": {
       "padding": "16px",
-      "radius": "4px"
+      "radius": "4px",
+      "hover-lift": "4px",
+      "hover-duration": "100ms"
     },
     "table": {
       "cell-padding-x": "16px",
-      "cell-padding-y": "12px"
+      "cell-padding-y": "12px",
+      "row-duration": "100ms"
+    },
+    "popover": {
+      "width": "320px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "4px"
+    },
+    "accordion": {
+      "duration": "200ms",
+      "icon-rotation": "180deg",
+      "icon-duration": "200ms"
+    },
+    "tabs": {
+      "indicator-duration": "200ms"
+    },
+    "drawer": {
+      "width": "420px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "100%"
+    },
+    "toast": {
+      "width": "380px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "enter-offset": "16px",
+      "auto-dismiss": "6000ms"
+    },
+    "progress": {
+      "height": "8px",
+      "duration": "300ms"
+    },
+    "command-palette": {
+      "width": "640px",
+      "enter-duration": "200ms",
+      "exit-duration": "100ms",
+      "item-stagger": "20ms"
+    },
+    "sidebar": {
+      "width": "264px",
+      "collapsed-width": "64px",
+      "duration": "200ms"
+    },
+    "chart": {
+      "draw-duration": "450ms",
+      "stagger": "40ms"
+    },
+    "skeleton": {
+      "shimmer-duration": "1400ms"
+    },
+    "radio": {
+      "mark-scale": "0.4"
     }
   },
   "type": {
@@ -2310,7 +3495,26 @@ export const darkTokens = {
   }
 } as const;
 
-export type TokenPath = "color.neutral.0" | "color.neutral.100" | "color.neutral.200" | "color.neutral.300" | "color.neutral.400" | "color.neutral.500" | "color.neutral.600" | "color.neutral.700" | "color.neutral.800" | "color.neutral.900" | "color.neutral.1000" | "color.blue.0" | "color.blue.100" | "color.blue.200" | "color.blue.300" | "color.blue.400" | "color.blue.500" | "color.blue.600" | "color.blue.700" | "color.blue.800" | "color.blue.900" | "color.blue.1000" | "color.green.0" | "color.green.100" | "color.green.200" | "color.green.300" | "color.green.400" | "color.green.500" | "color.green.600" | "color.green.700" | "color.green.800" | "color.green.900" | "color.green.1000" | "color.red.100" | "color.red.200" | "color.red.300" | "color.red.400" | "color.red.500" | "color.red.600" | "color.red.700" | "color.red.800" | "color.red.900" | "color.red.1000" | "color.yellow.100" | "color.yellow.200" | "color.yellow.300" | "color.yellow.400" | "color.yellow.500" | "color.yellow.600" | "color.yellow.700" | "color.yellow.800" | "color.yellow.900" | "color.yellow.1000" | "color.purple.100" | "color.purple.200" | "color.purple.300" | "color.purple.400" | "color.purple.500" | "color.purple.600" | "color.purple.700" | "color.purple.800" | "color.purple.900" | "color.purple.1000" | "color.semantic.text" | "color.semantic.muted" | "color.semantic.surface" | "color.semantic.subtle" | "color.semantic.border" | "color.semantic.action" | "color.semantic.action-hover" | "color.semantic.action-pressed" | "color.semantic.on-action" | "color.semantic.focus" | "color.semantic.info-bg" | "color.semantic.info-border" | "color.semantic.info-text" | "color.semantic.positive-bg" | "color.semantic.positive-border" | "color.semantic.positive-text" | "color.semantic.negative-bg" | "color.semantic.negative-border" | "color.semantic.negative-text" | "color.semantic.warning-bg" | "color.semantic.warning-border" | "color.semantic.warning-text" | "color.semantic.purple-bg" | "color.semantic.purple-text" | "color.semantic.purple-solid" | "color.semantic.green-solid" | "color.semantic.on-solid" | "color.semantic.surface-raised" | "color.semantic.surface-muted" | "color.semantic.surface-strong" | "color.semantic.hover" | "color.semantic.divider" | "color.semantic.outline" | "color.semantic.overlay" | "color.semantic.negative-solid" | "color.semantic.negative-solid-hover" | "color.semantic.on-negative" | "color.semantic.skeleton" | "color.semantic.skeleton-highlight" | "color.semantic.tooltip-bg" | "color.semantic.tooltip-text" | "color.semantic.selected-bg" | "color.semantic.blue-soft-bg" | "color.semantic.blue-soft-text" | "color.semantic.green-soft-bg" | "color.semantic.green-soft-text" | "color.semantic.control-off" | "color.semantic.control-thumb" | "space.0" | "space.1" | "space.2" | "space.3" | "space.4" | "space.5" | "space.6" | "space.7" | "space.8" | "space.9" | "space.10" | "radius.sm" | "radius.md" | "radius.lg" | "radius.none" | "radius.full" | "font.family.sans" | "font.family.mono" | "font.size.xs" | "font.size.sm" | "font.size.md" | "font.size.lg" | "font.size.xl" | "font.size.2xl" | "font.size.3xl" | "font.size.4xl" | "font.size.display" | "font.weight.regular" | "font.weight.medium" | "font.weight.semibold" | "font.weight.bold" | "font.line-height.tight" | "font.line-height.normal" | "font.line-height.relaxed" | "shadow.sm" | "shadow.md" | "shadow.lg" | "opacity.disabled" | "opacity.hover" | "opacity.pressed" | "breakpoint.sm" | "breakpoint.md" | "breakpoint.lg" | "breakpoint.xl" | "motion.duration.fast" | "motion.duration.base" | "motion.duration.slow" | "motion.easing.standard" | "motion.easing.emphasized" | "z.sticky" | "z.dropdown" | "z.tooltip" | "size.target-min" | "size.target-comfortable" | "component.button.height-sm" | "component.button.height-md" | "component.button.height-lg" | "component.button.padding-x-sm" | "component.button.padding-x-md" | "component.button.padding-x-lg" | "component.button.gap" | "component.button.radius" | "component.field.height" | "component.field.padding-x" | "component.field.radius" | "component.field.gap" | "component.checkbox.size" | "component.checkbox.radius" | "component.switch.width" | "component.switch.height" | "component.switch.thumb-size" | "component.avatar.size-sm" | "component.avatar.size-md" | "component.avatar.size-lg" | "component.message.padding" | "component.message.radius" | "component.menu.width" | "component.menu.item-height" | "component.modal.width" | "component.modal.radius" | "component.tooltip.max-width" | "component.tooltip.radius" | "component.card.padding" | "component.card.radius" | "component.table.cell-padding-x" | "component.table.cell-padding-y" | "type.display" | "type.heading-4xl" | "type.heading-3xl" | "type.heading-2xl" | "type.heading-xl" | "type.body-lg" | "type.body-md" | "type.body-sm" | "type.caption";
+export const brandList: readonly { readonly id: string; readonly label: string }[] = [
+  {
+    "id": "enterprise",
+    "label": "Enterprise (default)"
+  },
+  {
+    "id": "ocean",
+    "label": "Ocean"
+  },
+  {
+    "id": "violet",
+    "label": "Violet"
+  },
+  {
+    "id": "ember",
+    "label": "Ember"
+  }
+];
+
+export type TokenPath = "color.neutral.0" | "color.neutral.100" | "color.neutral.200" | "color.neutral.300" | "color.neutral.400" | "color.neutral.500" | "color.neutral.600" | "color.neutral.700" | "color.neutral.800" | "color.neutral.900" | "color.neutral.1000" | "color.blue.0" | "color.blue.100" | "color.blue.200" | "color.blue.300" | "color.blue.400" | "color.blue.500" | "color.blue.600" | "color.blue.700" | "color.blue.800" | "color.blue.900" | "color.blue.1000" | "color.green.0" | "color.green.100" | "color.green.200" | "color.green.300" | "color.green.400" | "color.green.500" | "color.green.600" | "color.green.700" | "color.green.800" | "color.green.900" | "color.green.1000" | "color.red.100" | "color.red.200" | "color.red.300" | "color.red.400" | "color.red.500" | "color.red.600" | "color.red.700" | "color.red.800" | "color.red.900" | "color.red.1000" | "color.yellow.100" | "color.yellow.200" | "color.yellow.300" | "color.yellow.400" | "color.yellow.500" | "color.yellow.600" | "color.yellow.700" | "color.yellow.800" | "color.yellow.900" | "color.yellow.1000" | "color.purple.100" | "color.purple.200" | "color.purple.300" | "color.purple.400" | "color.purple.500" | "color.purple.600" | "color.purple.700" | "color.purple.800" | "color.purple.900" | "color.purple.1000" | "color.semantic.text" | "color.semantic.muted" | "color.semantic.surface" | "color.semantic.subtle" | "color.semantic.border" | "color.semantic.action" | "color.semantic.action-hover" | "color.semantic.action-pressed" | "color.semantic.on-action" | "color.semantic.focus" | "color.semantic.info-bg" | "color.semantic.info-border" | "color.semantic.info-text" | "color.semantic.positive-bg" | "color.semantic.positive-border" | "color.semantic.positive-text" | "color.semantic.negative-bg" | "color.semantic.negative-border" | "color.semantic.negative-text" | "color.semantic.warning-bg" | "color.semantic.warning-border" | "color.semantic.warning-text" | "color.semantic.purple-bg" | "color.semantic.purple-text" | "color.semantic.purple-solid" | "color.semantic.green-solid" | "color.semantic.on-solid" | "color.semantic.surface-raised" | "color.semantic.surface-muted" | "color.semantic.surface-strong" | "color.semantic.hover" | "color.semantic.divider" | "color.semantic.outline" | "color.semantic.overlay" | "color.semantic.negative-solid" | "color.semantic.negative-solid-hover" | "color.semantic.on-negative" | "color.semantic.skeleton" | "color.semantic.skeleton-highlight" | "color.semantic.tooltip-bg" | "color.semantic.tooltip-text" | "color.semantic.selected-bg" | "color.semantic.blue-soft-bg" | "color.semantic.blue-soft-text" | "color.semantic.green-soft-bg" | "color.semantic.green-soft-text" | "color.semantic.control-off" | "color.semantic.control-thumb" | "space.0" | "space.1" | "space.2" | "space.3" | "space.4" | "space.5" | "space.6" | "space.7" | "space.8" | "space.9" | "space.10" | "radius.sm" | "radius.md" | "radius.lg" | "radius.none" | "radius.full" | "font.family.sans" | "font.family.mono" | "font.size.xs" | "font.size.sm" | "font.size.md" | "font.size.lg" | "font.size.xl" | "font.size.2xl" | "font.size.3xl" | "font.size.4xl" | "font.size.display" | "font.weight.regular" | "font.weight.medium" | "font.weight.semibold" | "font.weight.bold" | "font.line-height.tight" | "font.line-height.normal" | "font.line-height.relaxed" | "shadow.sm" | "shadow.md" | "shadow.lg" | "opacity.disabled" | "opacity.hover" | "opacity.pressed" | "breakpoint.sm" | "breakpoint.md" | "breakpoint.lg" | "breakpoint.xl" | "motion.duration.instant" | "motion.duration.fast" | "motion.duration.base" | "motion.duration.slow" | "motion.duration.slower" | "motion.duration.slowest" | "motion.easing.standard" | "motion.easing.emphasized" | "motion.easing.decelerate" | "motion.easing.accelerate" | "motion.easing.linear" | "motion.spring.soft.stiffness" | "motion.spring.soft.damping" | "motion.spring.soft.mass" | "motion.spring.default.stiffness" | "motion.spring.default.damping" | "motion.spring.default.mass" | "motion.spring.snappy.stiffness" | "motion.spring.snappy.damping" | "motion.spring.snappy.mass" | "motion.spring.bouncy.stiffness" | "motion.spring.bouncy.damping" | "motion.spring.bouncy.mass" | "motion.delay.none" | "motion.delay.short" | "motion.delay.medium" | "motion.delay.long" | "motion.stagger.tight" | "motion.stagger.base" | "motion.stagger.loose" | "motion.distance.xs" | "motion.distance.sm" | "motion.distance.md" | "motion.distance.lg" | "motion.scale.press" | "motion.scale.hover" | "motion.scale.enter" | "motion.scale.exit" | "motion.opacity.hidden" | "motion.opacity.dim" | "motion.opacity.visible" | "motion.rotation.quarter" | "motion.rotation.half" | "motion.rotation.full" | "motion.semantic.state-duration" | "motion.semantic.state-easing" | "motion.semantic.enter-duration" | "motion.semantic.enter-easing" | "motion.semantic.exit-duration" | "motion.semantic.exit-easing" | "motion.semantic.expressive-duration" | "motion.semantic.expressive-easing" | "motion.semantic.overlay-offset" | "motion.semantic.overlay-scale" | "motion.semantic.press-scale" | "motion.semantic.list-stagger" | "motion.semantic.spring-stiffness" | "motion.semantic.spring-damping" | "motion.semantic.spring-mass" | "motion.semantic.chart-duration" | "motion.semantic.tooltip-delay" | "motion.semantic.spatial-duration" | "z.sticky" | "z.dropdown" | "z.tooltip" | "z.toast" | "size.target-min" | "size.target-comfortable" | "component.button.height-sm" | "component.button.height-md" | "component.button.height-lg" | "component.button.padding-x-sm" | "component.button.padding-x-md" | "component.button.padding-x-lg" | "component.button.gap" | "component.button.radius" | "component.button.press-scale" | "component.field.height" | "component.field.padding-x" | "component.field.radius" | "component.field.gap" | "component.checkbox.size" | "component.checkbox.radius" | "component.checkbox.mark-scale" | "component.switch.width" | "component.switch.height" | "component.switch.thumb-size" | "component.switch.thumb-duration" | "component.avatar.size-sm" | "component.avatar.size-md" | "component.avatar.size-lg" | "component.message.padding" | "component.message.radius" | "component.menu.width" | "component.menu.item-height" | "component.menu.enter-duration" | "component.menu.exit-duration" | "component.menu.enter-offset" | "component.modal.width" | "component.modal.radius" | "component.modal.enter-duration" | "component.modal.exit-duration" | "component.modal.enter-offset" | "component.modal.enter-scale" | "component.tooltip.max-width" | "component.tooltip.radius" | "component.tooltip.delay" | "component.tooltip.enter-duration" | "component.card.padding" | "component.card.radius" | "component.card.hover-lift" | "component.card.hover-duration" | "component.table.cell-padding-x" | "component.table.cell-padding-y" | "component.table.row-duration" | "component.popover.width" | "component.popover.enter-duration" | "component.popover.exit-duration" | "component.popover.enter-offset" | "component.accordion.duration" | "component.accordion.icon-rotation" | "component.accordion.icon-duration" | "component.tabs.indicator-duration" | "component.drawer.width" | "component.drawer.enter-duration" | "component.drawer.exit-duration" | "component.drawer.enter-offset" | "component.toast.width" | "component.toast.enter-duration" | "component.toast.exit-duration" | "component.toast.enter-offset" | "component.toast.auto-dismiss" | "component.progress.height" | "component.progress.duration" | "component.command-palette.width" | "component.command-palette.enter-duration" | "component.command-palette.exit-duration" | "component.command-palette.item-stagger" | "component.sidebar.width" | "component.sidebar.collapsed-width" | "component.sidebar.duration" | "component.chart.draw-duration" | "component.chart.stagger" | "component.skeleton.shimmer-duration" | "component.radio.mark-scale" | "type.display" | "type.heading-4xl" | "type.heading-3xl" | "type.heading-2xl" | "type.heading-xl" | "type.body-lg" | "type.body-md" | "type.body-sm" | "type.caption";
 
 /** Look up the CSS custom property for a token path, e.g. `var(${cssVar('color.semantic.action')})`. */
 export const cssVar = (path: TokenPath): string => '--eds-' + path.replaceAll('.', '-');

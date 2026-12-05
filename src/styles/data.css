@@ -1,5 +1,5 @@
 .eds-table-wrap { position: relative; }
-.eds-table-scroll { overflow-x: auto; border: 1px solid var(--eds-color-semantic-outline); border-radius: var(--eds-radius-md); background: var(--eds-color-semantic-surface); }
+.eds-table-scroll { position: relative; overflow-x: auto; border: 1px solid var(--eds-color-semantic-outline); border-radius: var(--eds-radius-md); background: var(--eds-color-semantic-surface); }
 .eds-table { width: 100%; border-collapse: collapse; color: var(--eds-color-semantic-text); font-size: var(--eds-font-size-md); }
 .eds-table-caption { padding: 12px var(--eds-component-table-cell-padding-x); text-align: start; font-weight: var(--eds-font-weight-semibold); }
 .eds-table th, .eds-table td { padding: var(--eds-component-table-cell-padding-y) var(--eds-component-table-cell-padding-x); text-align: start; vertical-align: middle; border-bottom: 1px solid var(--eds-color-semantic-divider); }

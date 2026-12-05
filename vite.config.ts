@@ -5,5 +5,8 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   base: './',
+  // Pre-bundle every Motion entry point together so they share one React instance in dev.
+  optimizeDeps: { include: ['motion/react', 'motion/react-m'] },
+  resolve: { dedupe: ['react', 'react-dom'] },
   build: { outDir: 'showcase-dist', emptyOutDir: true },
 });

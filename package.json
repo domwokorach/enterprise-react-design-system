@@ -1,7 +1,7 @@
 {
   "name": "@your-org/enterprise-react-design-system",
-  "version": "0.2.0",
-  "description": "Accessible, token-driven React component library (WCAG 2.2 AA target) with Storybook, Figma variables and Playwright visual regression.",
+  "version": "0.3.0",
+  "description": "Accessible, token-driven React component library (WCAG 2.2 AA target) with motion, Storybook, Figma variables and Playwright visual regression.",
   "keywords": [
     "react",
     "design-system",
@@ -32,7 +32,8 @@
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
     "./figma/*": "./dist/figma/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./motion.json": "./dist/motion.json"
   },
   "files": [
     "dist",
@@ -64,7 +65,10 @@
     "test:stories": "playwright test -c playwright.stories.config.ts",
     "verify:package": "node scripts/verify-package.mjs",
     "release:check": "node scripts/release-check.mjs",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "verify:motion": "node scripts/verify-motion.mjs",
+    "docs:api": "node scripts/build-api-docs.mjs",
+    "docs:api:check": "node scripts/build-api-docs.mjs --check"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",
@@ -96,5 +100,8 @@
   },
   "overrides": {
     "playwright-core": "1.51.1"
+  },
+  "dependencies": {
+    "motion": "^15.0.1"
   }
 }

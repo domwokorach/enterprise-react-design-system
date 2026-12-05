@@ -81,7 +81,7 @@
   border-radius: var(--eds-radius-full);
   background: var(--eds-color-semantic-control-off);
   cursor: pointer;
-  transition: background-color var(--eds-motion-duration-base) var(--eds-motion-easing-standard);
+  transition: background-color var(--eds-component-switch-thumb-duration) var(--eds-motion-semantic-state-easing);
 }
 .eds-switch[aria-checked='true'] { background: var(--eds-color-semantic-green-solid); }
 .eds-switch-thumb {
@@ -90,7 +90,7 @@
   border-radius: var(--eds-radius-full);
   background: var(--eds-color-semantic-control-thumb);
   box-shadow: var(--eds-shadow-sm);
-  transition: transform var(--eds-motion-duration-base) var(--eds-motion-easing-standard);
+  transition: transform var(--eds-component-switch-thumb-duration) var(--eds-motion-semantic-state-easing);
 }
 .eds-switch[aria-checked='true'] .eds-switch-thumb { transform: translateX(calc(var(--eds-component-switch-width) - 6px - var(--eds-component-switch-thumb-size))); }
 .eds-switch:disabled { cursor: not-allowed; opacity: var(--eds-opacity-disabled); }

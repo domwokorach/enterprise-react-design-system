@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 
-export const routes = ['/', '/gallery', '/components', '/playground', '/typography', '/colors', '/tokens', '/forms', '/modals'] as const;
+export const routes = ['/', '/gallery', '/components', '/playground', '/typography', '/colors', '/tokens', '/forms', '/modals', '/animated', '/motion', '/data', '/navigation', '/theming', '/templates', '/patterns', '/api'] as const;
 export type Theme = 'light' | 'dark';
 export const themes: Theme[] = ['light', 'dark'];
 

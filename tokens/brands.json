@@ -1,0 +1,21 @@
+{
+  "$description": "Brand themes. Each brand overrides the interactive accent only; every other token is shared. `npm run tokens` converts these to [data-brand] CSS and fails if any brand misses WCAG contrast in light or dark.",
+  "brands": {
+    "enterprise": { "label": "Enterprise (default)" },
+    "ocean": {
+      "label": "Ocean",
+      "light": { "action": "#0a6b68", "action-hover": "#085754", "action-pressed": "#064441", "on-action": "#ffffff", "focus": "#0e7f7b", "selected-bg": "#def3f1" },
+      "dark": { "action": "#4fd1c5", "action-hover": "#7ddfd5", "action-pressed": "#a6ebe4", "on-action": "#0f1f1e", "focus": "#6fddd2", "selected-bg": "#0f2f2d" }
+    },
+    "violet": {
+      "label": "Violet",
+      "light": { "action": "#6d3fc9", "action-hover": "#5b32ab", "action-pressed": "#4a288d", "on-action": "#ffffff", "focus": "#7c4fe0", "selected-bg": "#efe9fb" },
+      "dark": { "action": "#b79cf5", "action-hover": "#c8b3f8", "action-pressed": "#d9cbfa", "on-action": "#1b1033", "focus": "#c4abf8", "selected-bg": "#2a1d4a" }
+    },
+    "ember": {
+      "label": "Ember",
+      "light": { "action": "#b4430a", "action-hover": "#96370a", "action-pressed": "#7a2d08", "on-action": "#ffffff", "focus": "#c2500f", "selected-bg": "#fdeee4" },
+      "dark": { "action": "#ff9a5c", "action-hover": "#ffb07f", "action-pressed": "#ffc7a3", "on-action": "#2a1304", "focus": "#ffae7a", "selected-bg": "#3a2010" }
+    }
+  }
+}

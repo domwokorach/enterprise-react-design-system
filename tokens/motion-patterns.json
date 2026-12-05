@@ -1,0 +1,642 @@
+{
+  "$description": "Approved motion patterns. Every pattern references tokens in design.tokens.json by path; `npm run tokens` validates the references and generates figma/motion-specs.json, docs/motion-tokens.md and the Storybook motion data. A new shared pattern needs design and engineering review (docs/motion-governance.md).",
+  "patterns": [
+    {
+      "id": "state-feedback",
+      "name": "Hover and press feedback",
+      "tier": "productive",
+      "components": [
+        "Button",
+        "IconButton",
+        "Menu item",
+        "Tab",
+        "Pagination"
+      ],
+      "trigger": "hover, press",
+      "communicates": "The control is interactive and responding.",
+      "properties": [
+        "background-color",
+        "border-color",
+        "transform: scale (press only)"
+      ],
+      "tokens": {
+        "duration": "motion.semantic.state-duration",
+        "easing": "motion.semantic.state-easing",
+        "scale": "component.button.press-scale"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While pressing",
+        "notes": "Variant Default \u2192 Pressed with Smart Animate."
+      },
+      "reduced": "Colour change only; no scale.",
+      "implementation": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "icon-morph",
+      "name": "Animated icon",
+      "tier": "productive",
+      "components": [
+        "AnimatedIcon",
+        "Accordion"
+      ],
+      "trigger": "state change",
+      "communicates": "A binary state changed (open/closed, menu/close).",
+      "properties": [
+        "transform: rotate"
+      ],
+      "tokens": {
+        "duration": "component.accordion.icon-duration",
+        "easing": "motion.semantic.state-easing",
+        "rotation": "motion.rotation.half"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Rotate the chevron layer 180\u00b0 between variants."
+      },
+      "reduced": "The end state (rotated or swapped icon) is applied instantly so the state stays visible.",
+      "implementation": "src/components/AnimatedIcon.tsx (CSS)"
+    },
+    {
+      "id": "choice-select",
+      "name": "Checkbox and radio selection",
+      "tier": "productive",
+      "components": [
+        "Checkbox",
+        "RadioButton"
+      ],
+      "trigger": "change",
+      "communicates": "The choice was registered.",
+      "properties": [
+        "transform: scale",
+        "opacity"
+      ],
+      "tokens": {
+        "duration": "motion.duration.fast",
+        "easing": "motion.easing.decelerate",
+        "scale": "component.checkbox.mark-scale",
+        "radioScale": "component.radio.mark-scale"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Unchecked \u2192 Checked variant."
+      },
+      "reduced": "Mark appears without scaling.",
+      "implementation": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "switch-toggle",
+      "name": "Switch toggle",
+      "tier": "productive",
+      "components": [
+        "Switch"
+      ],
+      "trigger": "toggle",
+      "communicates": "Setting applied immediately; the thumb travels between positions.",
+      "properties": [
+        "transform: translateX",
+        "background-color"
+      ],
+      "tokens": {
+        "duration": "component.switch.thumb-duration",
+        "easing": "motion.semantic.state-easing"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Off \u2192 On variant."
+      },
+      "reduced": "Thumb jumps; track colour still changes.",
+      "implementation": "src/styles/forms.css (CSS)"
+    },
+    {
+      "id": "field-validation",
+      "name": "Field focus and validation",
+      "tier": "productive",
+      "components": [
+        "TextField",
+        "TextArea",
+        "Select"
+      ],
+      "trigger": "focus, error",
+      "communicates": "Focus location; error appeared next to the field (never colour or motion alone).",
+      "properties": [
+        "border-color",
+        "opacity",
+        "transform: translateY"
+      ],
+      "tokens": {
+        "duration": "motion.semantic.enter-duration",
+        "easing": "motion.semantic.enter-easing",
+        "offset": "motion.distance.xs"
+      },
+      "figma": {
+        "transition": "DISSOLVE",
+        "trigger": "On change",
+        "notes": "Error message layer dissolves in under the field."
+      },
+      "reduced": "Message appears with an opacity fade only.",
+      "implementation": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "menu-reveal",
+      "name": "Menu and select reveal",
+      "tier": "productive",
+      "components": [
+        "Dropdown",
+        "ActionMenu"
+      ],
+      "trigger": "open, close",
+      "communicates": "The menu belongs to its trigger.",
+      "properties": [
+        "opacity",
+        "transform: translateY, scale"
+      ],
+      "tokens": {
+        "duration": "component.menu.enter-duration",
+        "exitDuration": "component.menu.exit-duration",
+        "easing": "motion.semantic.enter-easing",
+        "offset": "component.menu.enter-offset",
+        "scale": "motion.scale.enter"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Menu frame moves in from -4 px with opacity 0 \u2192 1."
+      },
+      "reduced": "Opacity fade only.",
+      "implementation": "src/components/Dropdown.tsx (Motion AnimatePresence)"
+    },
+    {
+      "id": "expand-collapse",
+      "name": "Expandable content",
+      "tier": "productive",
+      "components": [
+        "Accordion",
+        "Collapsible"
+      ],
+      "trigger": "toggle",
+      "communicates": "Content grew or shrank below its header; siblings reflow.",
+      "properties": [
+        "height: auto",
+        "opacity"
+      ],
+      "tokens": {
+        "duration": "component.accordion.duration",
+        "easing": "motion.semantic.state-easing",
+        "rotation": "component.accordion.icon-rotation"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Auto-layout frame expands; Smart Animate resizes siblings."
+      },
+      "reduced": "Panel opens instantly.",
+      "implementation": "src/components/Accordion.tsx (Motion height: auto)"
+    },
+    {
+      "id": "tab-indicator",
+      "name": "Tab indicator",
+      "tier": "productive",
+      "components": [
+        "Tabs"
+      ],
+      "trigger": "selection",
+      "communicates": "Selection moved from one tab to another.",
+      "properties": [
+        "transform: translateX, scaleX"
+      ],
+      "tokens": {
+        "duration": "component.tabs.indicator-duration",
+        "easing": "motion.semantic.state-easing"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Indicator rectangle moves and resizes between tab variants."
+      },
+      "reduced": "Indicator jumps.",
+      "implementation": "src/components/Tabs.tsx (CSS transform, measured with ResizeObserver)"
+    },
+    {
+      "id": "dialog-transition",
+      "name": "Dialog and modal",
+      "tier": "productive",
+      "components": [
+        "Modal",
+        "Dialog"
+      ],
+      "trigger": "open, close",
+      "communicates": "A layer opened above the page; focus moved into it.",
+      "properties": [
+        "opacity",
+        "transform: translateY, scale",
+        "backdrop opacity"
+      ],
+      "tokens": {
+        "duration": "component.modal.enter-duration",
+        "exitDuration": "component.modal.exit-duration",
+        "easing": "motion.semantic.enter-easing",
+        "offset": "component.modal.enter-offset",
+        "scale": "component.modal.enter-scale"
+      },
+      "figma": {
+        "transition": "MOVE_IN",
+        "trigger": "On click",
+        "notes": "Overlay: Move in from bottom 8 px, dissolve backdrop."
+      },
+      "reduced": "Opacity only; focus handling unchanged.",
+      "implementation": "src/styles/motion.css (CSS @starting-style on native dialog)"
+    },
+    {
+      "id": "drawer-slide",
+      "name": "Drawer",
+      "tier": "productive",
+      "components": [
+        "Drawer"
+      ],
+      "trigger": "open, close",
+      "communicates": "A side panel slid in from its edge.",
+      "properties": [
+        "transform: translateX",
+        "backdrop opacity"
+      ],
+      "tokens": {
+        "duration": "component.drawer.enter-duration",
+        "exitDuration": "component.drawer.exit-duration",
+        "easing": "motion.easing.decelerate",
+        "offset": "component.drawer.enter-offset"
+      },
+      "figma": {
+        "transition": "MOVE_IN",
+        "trigger": "On click",
+        "notes": "Move in from the right edge."
+      },
+      "reduced": "Opacity only.",
+      "implementation": "src/components/Drawer.tsx (CSS on native dialog)"
+    },
+    {
+      "id": "tooltip-reveal",
+      "name": "Tooltip",
+      "tier": "productive",
+      "components": [
+        "Tooltip"
+      ],
+      "trigger": "hover (delayed), focus (immediate)",
+      "communicates": "Supplementary help for the focused control.",
+      "properties": [
+        "opacity"
+      ],
+      "tokens": {
+        "duration": "component.tooltip.enter-duration",
+        "delay": "component.tooltip.delay",
+        "easing": "motion.semantic.state-easing"
+      },
+      "figma": {
+        "transition": "DISSOLVE",
+        "trigger": "While hovering",
+        "notes": "After delay 300 ms."
+      },
+      "reduced": "Same: opacity only.",
+      "implementation": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "popover-reveal",
+      "name": "Popover",
+      "tier": "productive",
+      "components": [
+        "Popover"
+      ],
+      "trigger": "open, close",
+      "communicates": "Anchored rich content opened.",
+      "properties": [
+        "opacity",
+        "transform: translateY, scale"
+      ],
+      "tokens": {
+        "duration": "component.popover.enter-duration",
+        "exitDuration": "component.popover.exit-duration",
+        "easing": "motion.semantic.enter-easing",
+        "offset": "component.popover.enter-offset"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "As menu reveal."
+      },
+      "reduced": "Opacity only.",
+      "implementation": "src/components/Popover.tsx (Motion AnimatePresence)"
+    },
+    {
+      "id": "toast",
+      "name": "Toast notification",
+      "tier": "expressive",
+      "components": [
+        "Toast"
+      ],
+      "trigger": "event",
+      "communicates": "Something happened that is not tied to the focused control. Announced by a live region.",
+      "properties": [
+        "opacity",
+        "transform: translateY",
+        "layout reflow of the stack"
+      ],
+      "tokens": {
+        "duration": "component.toast.enter-duration",
+        "exitDuration": "component.toast.exit-duration",
+        "easing": "motion.semantic.enter-easing",
+        "offset": "component.toast.enter-offset",
+        "spring": "motion.spring.default"
+      },
+      "figma": {
+        "transition": "MOVE_IN",
+        "trigger": "After delay",
+        "notes": "Move in from the bottom; auto-dismiss after 6 s unless hovered or focused."
+      },
+      "reduced": "Fade only; stack reflows instantly.",
+      "implementation": "src/components/Toast.tsx (Motion AnimatePresence + layout)"
+    },
+    {
+      "id": "progress",
+      "name": "Progress and loading",
+      "tier": "productive",
+      "components": [
+        "Progress",
+        "Spinner",
+        "Skeleton",
+        "Button (loading)"
+      ],
+      "trigger": "value change, loading",
+      "communicates": "Work is under way; value (never motion alone) states the amount.",
+      "properties": [
+        "transform: scaleX",
+        "opacity",
+        "rotate (spinner)",
+        "background-position (skeleton)"
+      ],
+      "tokens": {
+        "duration": "component.progress.duration",
+        "easing": "motion.semantic.state-easing",
+        "shimmer": "component.skeleton.shimmer-duration"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "After delay",
+        "notes": "Bar fill width changes between variants."
+      },
+      "reduced": "Spinner pulses; skeleton is static; bar updates without easing.",
+      "implementation": "src/components/Progress.tsx, src/styles/feedback.css"
+    },
+    {
+      "id": "card-hover",
+      "name": "Card hover lift",
+      "tier": "productive",
+      "components": [
+        "Card"
+      ],
+      "trigger": "hover (interactive cards only)",
+      "communicates": "The card is a link or button.",
+      "properties": [
+        "transform: translateY",
+        "box-shadow"
+      ],
+      "tokens": {
+        "duration": "component.card.hover-duration",
+        "easing": "motion.semantic.state-easing",
+        "offset": "component.card.hover-lift"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While hovering",
+        "notes": "Raise -4 px and swap shadow Elevation/md."
+      },
+      "reduced": "Shadow change only.",
+      "implementation": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "table-row",
+      "name": "Table rows",
+      "tier": "productive",
+      "components": [
+        "Table"
+      ],
+      "trigger": "hover",
+      "communicates": "Row under the pointer.",
+      "properties": [
+        "background-color"
+      ],
+      "tokens": {
+        "duration": "component.table.row-duration",
+        "easing": "motion.semantic.state-easing"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While hovering",
+        "notes": "Row background Default \u2192 Hover."
+      },
+      "reduced": "Changes apply instantly.",
+      "implementation": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "chart-draw",
+      "name": "Chart entrance",
+      "tier": "expressive",
+      "components": [
+        "BarChart",
+        "LineChart"
+      ],
+      "trigger": "mount, data change",
+      "communicates": "Data series and their relative size. The data table alternative is never animated.",
+      "properties": [
+        "transform: scaleY (bars)",
+        "stroke-dashoffset (lines)"
+      ],
+      "tokens": {
+        "duration": "component.chart.draw-duration",
+        "easing": "motion.easing.decelerate",
+        "stagger": "component.chart.stagger"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "After delay",
+        "notes": "Bars grow from baseline with 40 ms stagger."
+      },
+      "reduced": "Final state is rendered immediately.",
+      "implementation": "src/components/Chart.tsx (Motion)"
+    },
+    {
+      "id": "sidebar-collapse",
+      "name": "Sidebar and navigation",
+      "tier": "productive",
+      "components": [
+        "Sidebar"
+      ],
+      "trigger": "collapse, expand",
+      "communicates": "Navigation width changed; labels hidden or shown.",
+      "properties": [
+        "width",
+        "opacity (labels)"
+      ],
+      "tokens": {
+        "duration": "component.sidebar.duration",
+        "easing": "motion.easing.standard"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "notes": "Expanded \u2192 Collapsed variants."
+      },
+      "reduced": "Width changes instantly.",
+      "implementation": "src/components/Sidebar.tsx (CSS width transition; documented layout exception)"
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "tier": "productive",
+      "components": [
+        "CommandPalette"
+      ],
+      "trigger": "open, filter",
+      "communicates": "Palette opened; results updated.",
+      "properties": [
+        "opacity",
+        "transform: translateY, scale",
+        "list item layout"
+      ],
+      "tokens": {
+        "duration": "component.command-palette.enter-duration",
+        "exitDuration": "component.command-palette.exit-duration",
+        "easing": "motion.semantic.enter-easing",
+        "stagger": "component.command-palette.item-stagger"
+      },
+      "figma": {
+        "transition": "MOVE_IN",
+        "trigger": "On key press",
+        "notes": "Key: \u2318K. Overlay from top."
+      },
+      "reduced": "Opacity only; results reorder instantly.",
+      "implementation": "src/components/CommandPalette.tsx (native dialog + Motion list)"
+    },
+    {
+      "id": "theme-transition",
+      "name": "Theme transition",
+      "tier": "expressive",
+      "components": [
+        "Theme switcher"
+      ],
+      "trigger": "theme change",
+      "communicates": "The whole interface changed theme.",
+      "properties": [
+        "cross-fade of the page (View Transitions API)"
+      ],
+      "tokens": {
+        "duration": "motion.duration.slow",
+        "easing": "motion.easing.standard"
+      },
+      "figma": {
+        "transition": "DISSOLVE",
+        "trigger": "On click",
+        "notes": "Dissolve between Light and Dark mode frames."
+      },
+      "reduced": "Theme switches instantly.",
+      "implementation": "src/motion/theme.ts (View Transitions API, no-op fallback)"
+    },
+    {
+      "id": "drag-reorder",
+      "name": "Drag to reorder",
+      "tier": "productive",
+      "components": [
+        "SortableList"
+      ],
+      "trigger": "drag, keyboard move",
+      "communicates": "Item lifted, position changed. A keyboard alternative always exists.",
+      "properties": [
+        "transform: translate, scale",
+        "layout of siblings"
+      ],
+      "tokens": {
+        "spring": "motion.spring.default",
+        "scale": "motion.scale.hover"
+      },
+      "figma": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While dragging",
+        "notes": "Smart Animate list items; use 'Drag' trigger."
+      },
+      "reduced": "Items follow the pointer; siblings jump.",
+      "implementation": "src/components/SortableList.tsx (Motion Reorder, lazy-loaded)"
+    },
+    {
+      "id": "status-feedback",
+      "name": "Success and error feedback",
+      "tier": "productive",
+      "components": [
+        "TextField error",
+        "Select error",
+        "Toast"
+      ],
+      "trigger": "outcome",
+      "communicates": "Outcome of an action; text and icon carry the meaning.",
+      "properties": [
+        "opacity",
+        "transform: translateY"
+      ],
+      "tokens": {
+        "duration": "motion.semantic.enter-duration",
+        "easing": "motion.semantic.enter-easing",
+        "offset": "motion.distance.xs"
+      },
+      "figma": {
+        "transition": "DISSOLVE",
+        "trigger": "After delay",
+        "notes": "Success and error use the same transition; no shake or bounce."
+      },
+      "reduced": "Opacity only.",
+      "implementation": "src/styles/motion.css (CSS)"
+    }
+  ],
+  "discouraged": [
+    {
+      "pattern": "Looping decorative animation beside task content",
+      "why": "WCAG 2.2.2: anything moving for more than 5 s needs a pause control; it competes with the task.",
+      "instead": "Static content, or a user-started animation."
+    },
+    {
+      "pattern": "Bounce or shake on validation errors",
+      "why": "Penalises users with vestibular disorders and conveys nothing text does not.",
+      "instead": "Inline message with icon and text, fade only."
+    },
+    {
+      "pattern": "Productive transitions longer than 300 ms",
+      "why": "Feels slow in repeated workflows.",
+      "instead": "Use state-duration or enter-duration."
+    },
+    {
+      "pattern": "Animating width, height, top or left on large or frequent elements",
+      "why": "Triggers layout; drops frames on mid-range mobile.",
+      "instead": "Transform and opacity. Height: auto is allowed for Accordion only."
+    },
+    {
+      "pattern": "Blocking input until an animation finishes",
+      "why": "Essential actions must not wait.",
+      "instead": "Make animations interruptible; state changes apply immediately."
+    },
+    {
+      "pattern": "Flashing more than three times per second",
+      "why": "WCAG 2.3.1 seizure risk.",
+      "instead": "Single fades."
+    },
+    {
+      "pattern": "Parallax and scroll-jacking in product UI",
+      "why": "Motion-triggered discomfort and unpredictable scrolling.",
+      "instead": "Marketing pages only, kept outside this package."
+    },
+    {
+      "pattern": "Hard-coded durations and easings",
+      "why": "Bypasses reduced-motion tokens and review.",
+      "instead": "Use motion tokens."
+    }
+  ]
+}

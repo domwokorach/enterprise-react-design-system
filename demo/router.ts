@@ -17,6 +17,14 @@ export const routes: RouteDef[] = [
   { path: '/colors', label: 'Colors', icon: 'tag', description: 'Primitive palettes and semantic colours for the active theme.' },
   { path: '/tokens', label: 'Token inspector', icon: 'search', description: 'Search every design token with its CSS variable and light/dark values.' },
   { path: '/forms', label: 'Forms', icon: 'mail', description: 'A complete form with accessible validation and an error summary.' },
+  { path: '/animated', label: 'Animated components', icon: 'move', description: 'Every animated component with live examples that follow the motion tokens and your reduced-motion setting.' },
+  { path: '/motion', label: 'Motion playground', icon: 'edit', description: 'Tune duration, easing, springs, distance, scale, opacity, rotation and stagger; replay and copy code.' },
+  { path: '/data', label: 'Data visualisation', icon: 'clipboard', description: 'Animated charts with data-table alternatives and in-cell progress.' },
+  { path: '/navigation', label: 'Navigation', icon: 'menu', description: 'Sidebar, tabs, menus, pagination and the command palette.' },
+  { path: '/theming', label: 'Theming', icon: 'sun', description: 'Theme, brand, density and motion preferences.' },
+  { path: '/templates', label: 'Page templates', icon: 'folder', description: 'Dashboard and settings templates built from library components.' },
+  { path: '/patterns', label: 'Patterns and a11y', icon: 'help', description: 'Approved and discouraged motion patterns and accessibility demonstrations.' },
+  { path: '/api', label: 'Component API', icon: 'file', description: 'Generated props documentation for every component.' },
   { path: '/modals', label: 'Modals', icon: 'archive', description: 'Modal and confirmation dialog behaviour, focus management and keyboard use.' },
 ];
 

@@ -58,6 +58,8 @@ test('reduced motion: spinner pulses instead of rotating, skeleton stops shimmer
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await anim('#component-spinner .eds-spinner-ring')).toBe('eds-pulse');
   expect(await anim('#component-skeleton .eds-skeleton')).toBe('none');
-  const t = await page.locator('#component-button .eds-button').first().evaluate((el) => getComputedStyle(el).transitionDuration);
-  expect(parseFloat(t)).toBeLessThan(0.001);
+  // Spatial motion tokens collapse; see tests/motion.spec.ts for the full reduced-motion matrix.
+  const v = (name: string) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+  expect(await v('--eds-motion-distance-sm')).toBe('0px');
+  expect(await v('--eds-motion-scale-press')).toBe('1');
 });

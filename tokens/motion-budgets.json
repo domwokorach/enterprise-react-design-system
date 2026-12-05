@@ -1,0 +1,14 @@
+{
+  "$description": "Motion bundle and runtime budgets, enforced by `npm run verify:motion`. Bundle sizes are gzip KB of the built showcase; frame budgets are measured in headless Chromium on the machine running the check and are a regression signal, not a guaranteed frame rate.",
+  "bundle": {
+    "initialJsGzipKB": 140,
+    "motionFeaturesChunkGzipKB": 45,
+    "lazyDragChunkGzipKB": 8,
+    "cssGzipKB": 16
+  },
+  "runtime": {
+    "p95FrameMs": 40,
+    "maxLongTasks": 3,
+    "maxConcurrentAnimations": 40
+  }
+}

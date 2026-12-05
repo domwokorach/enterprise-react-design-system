@@ -23,4 +23,9 @@ export default tseslint.config(
     files: ['scripts/**/*.mjs', 'eslint.config.js', 'playwright*.ts', 'tests/**/*.ts', '.storybook/**/*.ts'],
     languageOptions: { globals: { ...globals.node } },
   },
+  {
+    // verify-motion.mjs runs callbacks inside the browser page.
+    files: ['scripts/verify-motion.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
 );

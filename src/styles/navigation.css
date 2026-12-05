@@ -1,7 +1,10 @@
-.eds-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--eds-color-semantic-divider); }
+.eds-tablist { position: relative; display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--eds-color-semantic-divider); }
 .eds-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: -1px; padding: 8px 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--eds-color-semantic-muted); font: inherit; font-size: var(--eds-font-size-md); white-space: nowrap; cursor: pointer; transition: color var(--eds-motion-duration-fast) var(--eds-motion-easing-standard); }
 .eds-tab:hover:not(:disabled) { color: var(--eds-color-semantic-text); background: var(--eds-color-semantic-hover); }
-.eds-tab[aria-selected='true'] { color: var(--eds-color-semantic-action); border-bottom-color: var(--eds-color-semantic-action); font-weight: var(--eds-font-weight-semibold); }
+.eds-tab[aria-selected='true'] { color: var(--eds-color-semantic-action); font-weight: var(--eds-font-weight-semibold); }
+/* Sliding indicator: a 1px-wide bar scaled and translated on the compositor from measured tab geometry. */
+.eds-tab-indicator { position: absolute; bottom: 0; left: 0; width: 1px; height: 2px; background: var(--eds-color-semantic-action); transform-origin: 0 0; transform: translateX(var(--eds-tab-x, 0px)) scaleX(var(--eds-tab-w, 0)); pointer-events: none; }
+.eds-tablist[data-ready] .eds-tab-indicator { transition: transform var(--eds-component-tabs-indicator-duration) var(--eds-motion-semantic-state-easing); }
 .eds-tab:disabled { opacity: var(--eds-opacity-disabled); cursor: not-allowed; }
 .eds-tab:focus-visible { outline-offset: -2px; }
 .eds-tabpanel { padding: 16px 0; color: var(--eds-color-semantic-text); }
@@ -14,6 +17,6 @@
 .eds-page:disabled { opacity: var(--eds-opacity-disabled); cursor: not-allowed; }
 .eds-page-gap { display: inline-grid; place-items: center; min-width: 24px; color: var(--eds-color-semantic-muted); }
 @media (forced-colors: active) {
-  .eds-tab[aria-selected='true'] { border-bottom-color: Highlight; }
+  .eds-tab-indicator { background: Highlight; forced-color-adjust: none; }
   .eds-page[aria-current='page'] { border: 2px solid Highlight; }
 }

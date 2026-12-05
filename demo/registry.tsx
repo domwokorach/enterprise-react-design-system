@@ -4,6 +4,8 @@ import {
   Modal, Pagination, RadioButton, RadioGroup, Select, Skeleton, Spinner, Surface, Switch, Tab, TabList, TabPanel, Table, Tabs, TextArea, TextField, Tooltip, Typography,
   type TableColumn, type Tone,
 } from '../src';
+import { advancedEntries } from './registry-advanced';
+
 
 export type Category = 'Actions' | 'Forms' | 'Feedback' | 'Display' | 'Overlays' | 'Navigation' | 'Data';
 
@@ -300,7 +302,7 @@ function PaginationDemo() {
   );
 }
 
-export const registry: ComponentEntry[] = [
+const baseEntries: ComponentEntry[] = [
   { id: 'button', name: 'Button', category: 'Actions', keywords: ['action', 'cta', 'submit', 'icon button'], description: 'Triggers an action. Five variants, three sizes, icons and a loading state.', exports: ['Button', 'IconButton'], Demo: ButtonDemo },
   { id: 'icon', name: 'Icon', category: 'Display', keywords: ['svg', 'glyph', 'symbol'], description: `${iconNames.length} line icons that inherit the current text colour. Decorative unless labelled.`, exports: ['Icon', 'iconNames'], Demo: IconDemo },
   { id: 'textfield', name: 'TextField', category: 'Forms', keywords: ['input', 'text', 'form', 'validation'], description: 'Single-line input with label, helper text and accessible error messaging.', exports: ['TextField'], Demo: TextFieldDemo },
@@ -328,3 +330,5 @@ export const registry: ComponentEntry[] = [
   { id: 'skeleton', name: 'Skeleton', category: 'Feedback', keywords: ['placeholder', 'loading', 'shimmer'], description: 'Decorative loading placeholders for text, circles and blocks.', exports: ['Skeleton'], Demo: SkeletonDemo },
   { id: 'pagination', name: 'Pagination', category: 'Navigation', keywords: ['pages', 'next', 'previous', 'paging'], description: 'Page navigation landmark with current-page and collapsed ranges.', exports: ['Pagination'], Demo: PaginationDemo },
 ];
+
+export const registry: ComponentEntry[] = [...baseEntries, ...advancedEntries];

@@ -1,0 +1,1067 @@
+{
+  "$comment": "Generated from tokens/design.tokens.json and tokens/motion-patterns.json. Prototype transition settings for Figma; the Motion variable collection (Standard / Reduced modes) is in variables.rest.json. Figma variables cannot hold cubic-bezier or spring objects, so easing and spring values are documented here and stored as STRING variables.",
+  "figmaLimits": [
+    "Variables: duration, distance, scale, rotation and opacity map to FLOAT variables; cubic-bezier is stored as a STRING (CSS syntax).",
+    "Prototype transitions cannot bind to variables: copy durationMs and easing points from this file.",
+    "Springs: Figma supports spring easing presets (Gentle, Quick, Bouncy, Slow) with different parameters; use the closest preset and note the React spring token.",
+    "Stagger and delay are approximated with After-delay triggers or chained frames."
+  ],
+  "specs": [
+    {
+      "id": "state-feedback",
+      "name": "Hover and press feedback",
+      "tier": "productive",
+      "components": [
+        "Button",
+        "IconButton",
+        "Menu item",
+        "Tab",
+        "Pagination"
+      ],
+      "trigger": "hover, press",
+      "tokens": {
+        "duration": {
+          "ref": "motion.semantic.state-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        },
+        "scale": {
+          "ref": "component.button.press-scale",
+          "standard": "0.97",
+          "reduced": "1",
+          "type": "number"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While pressing",
+        "durationMs": 100,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Variant Default → Pressed with Smart Animate."
+      },
+      "reducedAlternative": "Colour change only; no scale.",
+      "react": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "icon-morph",
+      "name": "Animated icon",
+      "tier": "productive",
+      "components": [
+        "AnimatedIcon",
+        "Accordion"
+      ],
+      "trigger": "state change",
+      "tokens": {
+        "duration": {
+          "ref": "component.accordion.icon-duration",
+          "standard": "200ms",
+          "reduced": "0.01ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        },
+        "rotation": {
+          "ref": "motion.rotation.half",
+          "standard": "180deg",
+          "reduced": "180deg",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Rotate the chevron layer 180° between variants."
+      },
+      "reducedAlternative": "The end state (rotated or swapped icon) is applied instantly so the state stays visible.",
+      "react": "src/components/AnimatedIcon.tsx (CSS)"
+    },
+    {
+      "id": "choice-select",
+      "name": "Checkbox and radio selection",
+      "tier": "productive",
+      "components": [
+        "Checkbox",
+        "RadioButton"
+      ],
+      "trigger": "change",
+      "tokens": {
+        "duration": {
+          "ref": "motion.duration.fast",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.easing.decelerate",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "scale": {
+          "ref": "component.checkbox.mark-scale",
+          "standard": "0.5",
+          "reduced": "1",
+          "type": "number"
+        },
+        "radioScale": {
+          "ref": "component.radio.mark-scale",
+          "standard": "0.4",
+          "reduced": "1",
+          "type": "number"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 100,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Unchecked → Checked variant."
+      },
+      "reducedAlternative": "Mark appears without scaling.",
+      "react": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "switch-toggle",
+      "name": "Switch toggle",
+      "tier": "productive",
+      "components": [
+        "Switch"
+      ],
+      "trigger": "toggle",
+      "tokens": {
+        "duration": {
+          "ref": "component.switch.thumb-duration",
+          "standard": "200ms",
+          "reduced": "0.01ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Off → On variant."
+      },
+      "reducedAlternative": "Thumb jumps; track colour still changes.",
+      "react": "src/styles/forms.css (CSS)"
+    },
+    {
+      "id": "field-validation",
+      "name": "Field focus and validation",
+      "tier": "productive",
+      "components": [
+        "TextField",
+        "TextArea",
+        "Select"
+      ],
+      "trigger": "focus, error",
+      "tokens": {
+        "duration": {
+          "ref": "motion.semantic.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "motion.distance.xs",
+          "standard": "4px",
+          "reduced": "0px",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "DISSOLVE",
+        "trigger": "On change",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Error message layer dissolves in under the field."
+      },
+      "reducedAlternative": "Message appears with an opacity fade only.",
+      "react": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "menu-reveal",
+      "name": "Menu and select reveal",
+      "tier": "productive",
+      "components": [
+        "Dropdown",
+        "ActionMenu"
+      ],
+      "trigger": "open, close",
+      "tokens": {
+        "duration": {
+          "ref": "component.menu.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "exitDuration": {
+          "ref": "component.menu.exit-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "component.menu.enter-offset",
+          "standard": "4px",
+          "reduced": "0px",
+          "type": "dimension"
+        },
+        "scale": {
+          "ref": "motion.scale.enter",
+          "standard": "0.96",
+          "reduced": "1",
+          "type": "number"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Menu frame moves in from -4 px with opacity 0 → 1."
+      },
+      "reducedAlternative": "Opacity fade only.",
+      "react": "src/components/Dropdown.tsx (Motion AnimatePresence)"
+    },
+    {
+      "id": "expand-collapse",
+      "name": "Expandable content",
+      "tier": "productive",
+      "components": [
+        "Accordion",
+        "Collapsible"
+      ],
+      "trigger": "toggle",
+      "tokens": {
+        "duration": {
+          "ref": "component.accordion.duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        },
+        "rotation": {
+          "ref": "component.accordion.icon-rotation",
+          "standard": "180deg",
+          "reduced": "180deg",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Auto-layout frame expands; Smart Animate resizes siblings."
+      },
+      "reducedAlternative": "Panel opens instantly.",
+      "react": "src/components/Accordion.tsx (Motion height: auto)"
+    },
+    {
+      "id": "tab-indicator",
+      "name": "Tab indicator",
+      "tier": "productive",
+      "components": [
+        "Tabs"
+      ],
+      "trigger": "selection",
+      "tokens": {
+        "duration": {
+          "ref": "component.tabs.indicator-duration",
+          "standard": "200ms",
+          "reduced": "0.01ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Indicator rectangle moves and resizes between tab variants."
+      },
+      "reducedAlternative": "Indicator jumps.",
+      "react": "src/components/Tabs.tsx (CSS transform, measured with ResizeObserver)"
+    },
+    {
+      "id": "dialog-transition",
+      "name": "Dialog and modal",
+      "tier": "productive",
+      "components": [
+        "Modal",
+        "Dialog"
+      ],
+      "trigger": "open, close",
+      "tokens": {
+        "duration": {
+          "ref": "component.modal.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "exitDuration": {
+          "ref": "component.modal.exit-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "component.modal.enter-offset",
+          "standard": "8px",
+          "reduced": "0px",
+          "type": "dimension"
+        },
+        "scale": {
+          "ref": "component.modal.enter-scale",
+          "standard": "0.96",
+          "reduced": "1",
+          "type": "number"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "MOVE_IN",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Overlay: Move in from bottom 8 px, dissolve backdrop."
+      },
+      "reducedAlternative": "Opacity only; focus handling unchanged.",
+      "react": "src/styles/motion.css (CSS @starting-style on native dialog)"
+    },
+    {
+      "id": "drawer-slide",
+      "name": "Drawer",
+      "tier": "productive",
+      "components": [
+        "Drawer"
+      ],
+      "trigger": "open, close",
+      "tokens": {
+        "duration": {
+          "ref": "component.drawer.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "exitDuration": {
+          "ref": "component.drawer.exit-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.easing.decelerate",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "component.drawer.enter-offset",
+          "standard": "100%",
+          "reduced": "0%",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "MOVE_IN",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Move in from the right edge."
+      },
+      "reducedAlternative": "Opacity only.",
+      "react": "src/components/Drawer.tsx (CSS on native dialog)"
+    },
+    {
+      "id": "tooltip-reveal",
+      "name": "Tooltip",
+      "tier": "productive",
+      "components": [
+        "Tooltip"
+      ],
+      "trigger": "hover (delayed), focus (immediate)",
+      "tokens": {
+        "duration": {
+          "ref": "component.tooltip.enter-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "delay": {
+          "ref": "component.tooltip.delay",
+          "standard": "300ms",
+          "reduced": "300ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "DISSOLVE",
+        "trigger": "While hovering",
+        "durationMs": 100,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "After delay 300 ms."
+      },
+      "reducedAlternative": "Same: opacity only.",
+      "react": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "popover-reveal",
+      "name": "Popover",
+      "tier": "productive",
+      "components": [
+        "Popover"
+      ],
+      "trigger": "open, close",
+      "tokens": {
+        "duration": {
+          "ref": "component.popover.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "exitDuration": {
+          "ref": "component.popover.exit-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "component.popover.enter-offset",
+          "standard": "4px",
+          "reduced": "0px",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "As menu reveal."
+      },
+      "reducedAlternative": "Opacity only.",
+      "react": "src/components/Popover.tsx (Motion AnimatePresence)"
+    },
+    {
+      "id": "toast",
+      "name": "Toast notification",
+      "tier": "expressive",
+      "components": [
+        "Toast"
+      ],
+      "trigger": "event",
+      "tokens": {
+        "duration": {
+          "ref": "component.toast.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "exitDuration": {
+          "ref": "component.toast.exit-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "component.toast.enter-offset",
+          "standard": "16px",
+          "reduced": "0px",
+          "type": "dimension"
+        },
+        "spring": {
+          "ref": "motion.spring.default",
+          "standard": {
+            "stiffness": "300",
+            "damping": "30",
+            "mass": "1"
+          },
+          "reduced": "JS: handled by MotionConfig reducedMotion",
+          "type": "group"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "MOVE_IN",
+        "trigger": "After delay",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Move in from the bottom; auto-dismiss after 6 s unless hovered or focused."
+      },
+      "reducedAlternative": "Fade only; stack reflows instantly.",
+      "react": "src/components/Toast.tsx (Motion AnimatePresence + layout)"
+    },
+    {
+      "id": "progress",
+      "name": "Progress and loading",
+      "tier": "productive",
+      "components": [
+        "Progress",
+        "Spinner",
+        "Skeleton",
+        "Button (loading)"
+      ],
+      "trigger": "value change, loading",
+      "tokens": {
+        "duration": {
+          "ref": "component.progress.duration",
+          "standard": "300ms",
+          "reduced": "0.01ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        },
+        "shimmer": {
+          "ref": "component.skeleton.shimmer-duration",
+          "standard": "1400ms",
+          "reduced": "1400ms",
+          "type": "duration"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "After delay",
+        "durationMs": 300,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Bar fill width changes between variants."
+      },
+      "reducedAlternative": "Spinner pulses; skeleton is static; bar updates without easing.",
+      "react": "src/components/Progress.tsx, src/styles/feedback.css"
+    },
+    {
+      "id": "card-hover",
+      "name": "Card hover lift",
+      "tier": "productive",
+      "components": [
+        "Card"
+      ],
+      "trigger": "hover (interactive cards only)",
+      "tokens": {
+        "duration": {
+          "ref": "component.card.hover-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "component.card.hover-lift",
+          "standard": "4px",
+          "reduced": "0px",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While hovering",
+        "durationMs": 100,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Raise -4 px and swap shadow Elevation/md."
+      },
+      "reducedAlternative": "Shadow change only.",
+      "react": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "table-row",
+      "name": "Table rows",
+      "tier": "productive",
+      "components": [
+        "Table"
+      ],
+      "trigger": "hover",
+      "tokens": {
+        "duration": {
+          "ref": "component.table.row-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.state-easing",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While hovering",
+        "durationMs": 100,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Row background Default → Hover."
+      },
+      "reducedAlternative": "Changes apply instantly.",
+      "react": "src/styles/motion.css (CSS)"
+    },
+    {
+      "id": "chart-draw",
+      "name": "Chart entrance",
+      "tier": "expressive",
+      "components": [
+        "BarChart",
+        "LineChart"
+      ],
+      "trigger": "mount, data change",
+      "tokens": {
+        "duration": {
+          "ref": "component.chart.draw-duration",
+          "standard": "450ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.easing.decelerate",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "stagger": {
+          "ref": "component.chart.stagger",
+          "standard": "40ms",
+          "reduced": "0ms",
+          "type": "duration"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "After delay",
+        "durationMs": 450,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Bars grow from baseline with 40 ms stagger."
+      },
+      "reducedAlternative": "Final state is rendered immediately.",
+      "react": "src/components/Chart.tsx (Motion)"
+    },
+    {
+      "id": "sidebar-collapse",
+      "name": "Sidebar and navigation",
+      "tier": "productive",
+      "components": [
+        "Sidebar"
+      ],
+      "trigger": "collapse, expand",
+      "tokens": {
+        "duration": {
+          "ref": "component.sidebar.duration",
+          "standard": "200ms",
+          "reduced": "0.01ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.easing.standard",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "On click",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Expanded → Collapsed variants."
+      },
+      "reducedAlternative": "Width changes instantly.",
+      "react": "src/components/Sidebar.tsx (CSS width transition; documented layout exception)"
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "tier": "productive",
+      "components": [
+        "CommandPalette"
+      ],
+      "trigger": "open, filter",
+      "tokens": {
+        "duration": {
+          "ref": "component.command-palette.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "exitDuration": {
+          "ref": "component.command-palette.exit-duration",
+          "standard": "100ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "stagger": {
+          "ref": "component.command-palette.item-stagger",
+          "standard": "20ms",
+          "reduced": "0ms",
+          "type": "duration"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "MOVE_IN",
+        "trigger": "On key press",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Key: ⌘K. Overlay from top."
+      },
+      "reducedAlternative": "Opacity only; results reorder instantly.",
+      "react": "src/components/CommandPalette.tsx (native dialog + Motion list)"
+    },
+    {
+      "id": "theme-transition",
+      "name": "Theme transition",
+      "tier": "expressive",
+      "components": [
+        "Theme switcher"
+      ],
+      "trigger": "theme change",
+      "tokens": {
+        "duration": {
+          "ref": "motion.duration.slow",
+          "standard": "300ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.easing.standard",
+          "standard": "cubic-bezier(0.2, 0, 0, 1)",
+          "reduced": "cubic-bezier(0.2, 0, 0, 1)",
+          "type": "cubicBezier"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "DISSOLVE",
+        "trigger": "On click",
+        "durationMs": 300,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        },
+        "notes": "Dissolve between Light and Dark mode frames."
+      },
+      "reducedAlternative": "Theme switches instantly.",
+      "react": "src/motion/theme.ts (View Transitions API, no-op fallback)"
+    },
+    {
+      "id": "drag-reorder",
+      "name": "Drag to reorder",
+      "tier": "productive",
+      "components": [
+        "SortableList"
+      ],
+      "trigger": "drag, keyboard move",
+      "tokens": {
+        "spring": {
+          "ref": "motion.spring.default",
+          "standard": {
+            "stiffness": "300",
+            "damping": "30",
+            "mass": "1"
+          },
+          "reduced": "JS: handled by MotionConfig reducedMotion",
+          "type": "group"
+        },
+        "scale": {
+          "ref": "motion.scale.hover",
+          "standard": "1.02",
+          "reduced": "1",
+          "type": "number"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "SMART_ANIMATE",
+        "trigger": "While dragging",
+        "durationMs": null,
+        "easing": {
+          "type": "CUSTOM_SPRING",
+          "token": "motion.spring.default"
+        },
+        "notes": "Smart Animate list items; use 'Drag' trigger."
+      },
+      "reducedAlternative": "Items follow the pointer; siblings jump.",
+      "react": "src/components/SortableList.tsx (Motion Reorder, lazy-loaded)"
+    },
+    {
+      "id": "status-feedback",
+      "name": "Success and error feedback",
+      "tier": "productive",
+      "components": [
+        "TextField error",
+        "Select error",
+        "Toast"
+      ],
+      "trigger": "outcome",
+      "tokens": {
+        "duration": {
+          "ref": "motion.semantic.enter-duration",
+          "standard": "200ms",
+          "reduced": "100ms",
+          "type": "duration"
+        },
+        "easing": {
+          "ref": "motion.semantic.enter-easing",
+          "standard": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "reduced": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+          "type": "cubicBezier"
+        },
+        "offset": {
+          "ref": "motion.distance.xs",
+          "standard": "4px",
+          "reduced": "0px",
+          "type": "dimension"
+        }
+      },
+      "figmaPrototype": {
+        "transition": "DISSOLVE",
+        "trigger": "After delay",
+        "durationMs": 200,
+        "easing": {
+          "type": "CUSTOM_CUBIC_BEZIER",
+          "points": [
+            0.05,
+            0.7,
+            0.1,
+            1
+          ]
+        },
+        "notes": "Success and error use the same transition; no shake or bounce."
+      },
+      "reducedAlternative": "Opacity only.",
+      "react": "src/styles/motion.css (CSS)"
+    }
+  ]
+}
