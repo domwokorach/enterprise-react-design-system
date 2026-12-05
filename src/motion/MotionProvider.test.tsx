@@ -32,13 +32,21 @@ describe('motion tokens and presets', () => {
 describe('MotionProvider', () => {
   it('follows the operating-system preference by default', () => {
     mockMatchMedia((q) => q.includes('prefers-reduced-motion'));
-    render(<MotionProvider><Probe /></MotionProvider>);
+    render(
+      <MotionProvider>
+        <Probe />
+      </MotionProvider>,
+    );
     expect(screen.getByTestId('state')).toHaveTextContent('reduced');
   });
 
   it('lets the application override the system setting and be interrupted back', async () => {
     mockMatchMedia((q) => q.includes('prefers-reduced-motion'));
-    render(<MotionProvider><Probe /></MotionProvider>);
+    render(
+      <MotionProvider>
+        <Probe />
+      </MotionProvider>,
+    );
     await userEvent.click(screen.getByText('full'));
     expect(screen.getByTestId('state')).toHaveTextContent('full');
     await userEvent.click(screen.getByText('reduce'));
@@ -47,10 +55,16 @@ describe('MotionProvider', () => {
 
   it('pauses and resumes continuous animation', async () => {
     mockMatchMedia();
-    render(<MotionProvider><Probe /></MotionProvider>);
+    render(
+      <MotionProvider>
+        <Probe />
+      </MotionProvider>,
+    );
     await userEvent.click(screen.getByText('pause'));
     expect(screen.getByTestId('paused')).toHaveTextContent('true');
-    await act(async () => { await userEvent.click(screen.getByText('pause')); });
+    await act(async () => {
+      await userEvent.click(screen.getByText('pause'));
+    });
     expect(screen.getByTestId('paused')).toHaveTextContent('false');
   });
 
@@ -58,12 +72,20 @@ describe('MotionProvider', () => {
     let listener: ((e: { matches: boolean }) => void) | undefined;
     let reduce = false;
     vi.stubGlobal('matchMedia', (query: string) => ({
-      get matches() { return reduce && query.includes('reduce'); },
+      get matches() {
+        return reduce && query.includes('reduce');
+      },
       media: query,
-      addEventListener: (_: string, l: (e: { matches: boolean }) => void) => { listener = l; },
+      addEventListener: (_: string, l: (e: { matches: boolean }) => void) => {
+        listener = l;
+      },
       removeEventListener: () => {},
     }));
-    render(<MotionProvider><Probe /></MotionProvider>);
+    render(
+      <MotionProvider>
+        <Probe />
+      </MotionProvider>,
+    );
     expect(screen.getByTestId('state')).toHaveTextContent('full');
     reduce = true;
     act(() => listener?.({ matches: true }));

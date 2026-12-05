@@ -14,8 +14,9 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/tokens.ts', 'src/**/*.d.ts', 'src/**/*.test.{ts,tsx}', 'src/**/*.stories.tsx'],
-      reporter: ['text-summary', 'html', 'json-summary'],
+      reporter: ['text-summary', 'html', 'json-summary', 'json'],
       reportsDirectory: 'coverage',
+      thresholds: { statements: 90, lines: 90, functions: 90, branches: 85 },
     },
     projects: [
       {

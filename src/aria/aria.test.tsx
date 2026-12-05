@@ -19,7 +19,11 @@ describe('ComboBox', () => {
     await userEvent.click(input);
     await userEvent.keyboard('unit');
     const list = await screen.findByRole('listbox');
-    expect(within(list).getAllByRole('option').map((o) => o.textContent)).toEqual(['United Kingdom', 'United States']);
+    expect(
+      within(list)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual(['United Kingdom', 'United States']);
     await userEvent.keyboard('{ArrowDown}{ArrowDown}{Enter}');
     expect(onChange).toHaveBeenLastCalledWith('us');
     expect(input).toHaveValue('United States');
@@ -75,7 +79,12 @@ describe('DatePicker and Calendar', () => {
   });
 
   it('has no axe violations (calendar and field)', async () => {
-    const { container } = render(<><Calendar label="Booking" defaultValue="2026-03-14" /><DatePicker label="Start date" /></>);
+    const { container } = render(
+      <>
+        <Calendar label="Booking" defaultValue="2026-03-14" />
+        <DatePicker label="Start date" />
+      </>,
+    );
     await expectNoAxeViolations(container);
   });
 });

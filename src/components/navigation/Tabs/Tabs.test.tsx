@@ -45,7 +45,10 @@ describe('Tabs accessibility (axe-core, jsdom)', () => {
   it('has no violations for tabs', async () => {
     const { container } = render(
       <Tabs defaultValue="a">
-        <TabList aria-label="Sections"><Tab value="a">Alpha</Tab><Tab value="b">Beta</Tab></TabList>
+        <TabList aria-label="Sections">
+          <Tab value="a">Alpha</Tab>
+          <Tab value="b">Beta</Tab>
+        </TabList>
         <TabPanel value="a">A</TabPanel>
         <TabPanel value="b">B</TabPanel>
       </Tabs>,
