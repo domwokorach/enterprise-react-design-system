@@ -39,7 +39,8 @@ export interface TableProps<T> {
   className?: string;
 }
 
-const compare = (a: string | number, b: string | number) => (typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }));
+const compare = (a: string | number, b: string | number) =>
+  typeof a === 'number' && typeof b === 'number' ? a - b : String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
 
 /** Data table with semantic markup, optional sorting (announced), and a keyboard-scrollable region when it overflows. */
 export function Table<T>({ caption, captionHidden, columns, rows, getRowKey, dense, striped, sort, defaultSort = null, onSortChange, emptyMessage = 'No data to display.', className }: TableProps<T>) {
@@ -80,7 +81,9 @@ export function Table<T>({ caption, captionHidden, columns, rows, getRowKey, den
     <div className={cx('eds-table-wrap', className)}>
       <div ref={scroller} className="eds-table-scroll" {...(scrolls ? { role: 'region', tabIndex: 0, 'aria-labelledby': captionId } : {})}>
         <table className={cx('eds-table', dense && 'eds-table--dense', striped && 'eds-table--striped')}>
-          <caption id={captionId} className={cx('eds-table-caption', captionHidden && 'eds-sr-only')}>{caption}</caption>
+          <caption id={captionId} className={cx('eds-table-caption', captionHidden && 'eds-sr-only')}>
+            {caption}
+          </caption>
           <thead>
             <tr>
               {columns.map((col) => {
@@ -102,14 +105,26 @@ export function Table<T>({ caption, captionHidden, columns, rows, getRowKey, den
           </thead>
           <tbody>
             {sorted.length === 0 ? (
-              <tr><td colSpan={columns.length} className="eds-table-empty">{emptyMessage}</td></tr>
+              <tr>
+                <td colSpan={columns.length} className="eds-table-empty">
+                  {emptyMessage}
+                </td>
+              </tr>
             ) : (
               sorted.map((row, i) => (
                 <tr key={getRowKey(row, i)}>
                   {columns.map((col) => {
                     const content = col.cell ? col.cell(row) : String((row as Record<string, unknown>)[col.key] ?? '');
                     const cls = col.align ? `eds-align-${col.align}` : undefined;
-                    return col.rowHeader ? <th key={col.key} scope="row" className={cls}>{content}</th> : <td key={col.key} className={cls}>{content}</td>;
+                    return col.rowHeader ? (
+                      <th key={col.key} scope="row" className={cls}>
+                        {content}
+                      </th>
+                    ) : (
+                      <td key={col.key} className={cls}>
+                        {content}
+                      </td>
+                    );
                   })}
                 </tr>
               ))
@@ -117,7 +132,9 @@ export function Table<T>({ caption, captionHidden, columns, rows, getRowKey, den
           </tbody>
         </table>
       </div>
-      <div className="eds-sr-only" role="status" aria-live="polite">{status}</div>
+      <div className="eds-sr-only" role="status" aria-live="polite">
+        {status}
+      </div>
     </div>
   );
 }

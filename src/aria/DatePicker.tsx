@@ -1,4 +1,20 @@
-import { Button as RacButton, Calendar as RacCalendar, CalendarCell, CalendarGrid, DateInput, DatePicker as RacDatePicker, DateSegment, Dialog, FieldError, Group, Heading, Label, Popover, Text, type DateValue } from 'react-aria-components';
+import {
+  Button as RacButton,
+  Calendar as RacCalendar,
+  CalendarCell,
+  CalendarGrid,
+  DateInput,
+  DatePicker as RacDatePicker,
+  DateSegment,
+  Dialog,
+  FieldError,
+  Group,
+  Heading,
+  Label,
+  Popover,
+  Text,
+  type DateValue,
+} from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
 import { cx } from '@/utils/cx';
 import { Icon } from '@/icons/Icon';
@@ -11,9 +27,13 @@ function CalendarBody() {
   return (
     <>
       <div className="eds-calendar-header">
-        <RacButton slot="previous" className="eds-calendar-nav" aria-label="Previous month"><Icon name="chevron-left" /></RacButton>
+        <RacButton slot="previous" className="eds-calendar-nav" aria-label="Previous month">
+          <Icon name="chevron-left" />
+        </RacButton>
         <Heading className="eds-calendar-heading" />
-        <RacButton slot="next" className="eds-calendar-nav" aria-label="Next month"><Icon name="chevron-right" /></RacButton>
+        <RacButton slot="next" className="eds-calendar-nav" aria-label="Next month">
+          <Icon name="chevron-right" />
+        </RacButton>
       </div>
       <CalendarGrid className="eds-calendar-grid">{(date) => <CalendarCell date={date} className="eds-calendar-cell" />}</CalendarGrid>
     </>
@@ -81,13 +101,23 @@ export function DatePicker({ label, helperText, error, value, defaultValue, onCh
       <Group className="eds-control eds-datepicker-group">
         <DateInput className="eds-date-input">{(segment) => <DateSegment segment={segment} className="eds-date-segment" />}</DateInput>
         <RacButton className="eds-datepicker-button" aria-label={`Open ${label} calendar`}>
-          <svg className="eds-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4" /></svg>
+          <svg className="eds-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M4 5h16v16H4zM4 10h16M8 3v4m8-4v4" />
+          </svg>
         </RacButton>
       </Group>
-      {helperText && <Text slot="description" className="eds-field-help">{helperText}</Text>}
+      {helperText && (
+        <Text slot="description" className="eds-field-help">
+          {helperText}
+        </Text>
+      )}
       <FieldError className="eds-field-error">{error}</FieldError>
       <Popover className="eds-aria-popover" offset={4}>
-        <Dialog className="eds-calendar-dialog"><RacCalendar className="eds-calendar"><CalendarBody /></RacCalendar></Dialog>
+        <Dialog className="eds-calendar-dialog">
+          <RacCalendar className="eds-calendar">
+            <CalendarBody />
+          </RacCalendar>
+        </Dialog>
       </Popover>
     </RacDatePicker>
   );

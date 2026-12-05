@@ -23,7 +23,11 @@ export function ModalFrame({ title, titleId, description, descriptionId, childre
         {onClose && <IconButton icon="close" label={closeLabel} onClick={onClose} />}
       </header>
       <div className="eds-modal-body">
-        {description && <p id={descriptionId} className="eds-modal-description">{description}</p>}
+        {description && (
+          <p id={descriptionId} className="eds-modal-description">
+            {description}
+          </p>
+        )}
         {children}
       </div>
       {footer && <footer className="eds-modal-footer">{footer}</footer>}
@@ -73,7 +77,9 @@ export function Modal({ open, title, description, children, footer, onClose, siz
         e.preventDefault();
         onClose();
       }}
-      onMouseDown={(e) => { downOnBackdrop.current = e.target === e.currentTarget; }}
+      onMouseDown={(e) => {
+        downOnBackdrop.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
         if (closeOnBackdrop && downOnBackdrop.current && e.target === e.currentTarget) onClose();
         downOnBackdrop.current = false;

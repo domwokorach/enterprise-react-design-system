@@ -40,7 +40,8 @@ const hasReduced = (token) => reducedOf(token) !== undefined;
 /** Raw (possibly aliased) value of a token for a mode: light, dark or reduced (reduced-motion). */
 const compactOf = (token) => token.$extensions?.[MODE_KEY]?.compact;
 const hasCompact = (token) => compactOf(token) !== undefined;
-const rawFor = (token, mode) => (mode === 'dark' && hasDark(token) ? darkOf(token) : mode === 'reduced' && hasReduced(token) ? reducedOf(token) : mode === 'compact' && hasCompact(token) ? compactOf(token) : token.$value);
+const rawFor = (token, mode) =>
+  mode === 'dark' && hasDark(token) ? darkOf(token) : mode === 'reduced' && hasReduced(token) ? reducedOf(token) : mode === 'compact' && hasCompact(token) ? compactOf(token) : token.$value;
 
 // ---------- formatting ----------
 const channel = (n) => Math.round(n * 255);
@@ -65,14 +66,23 @@ function resolveValue(path, mode, seen = new Set()) {
 
 function literal(type, value) {
   switch (type) {
-    case 'color': return fmtColor(value);
-    case 'dimension': case 'duration': return px(value);
-    case 'number': return String(value);
-    case 'fontFamily': return fmtFamily(value);
-    case 'cubicBezier': return `cubic-bezier(${value.join(', ')})`;
-    case 'shadow': return (Array.isArray(value) ? value : [value]).map((s) => `${px(s.offsetX)} ${px(s.offsetY)} ${px(s.blur)} ${px(s.spread)} ${fmtColor(s.color)}`).join(', ');
-    case 'typography': return `${value.fontWeight} ${value.fontSize.value}${value.fontSize.unit}/${value.lineHeight} ${fmtFamily(value.fontFamily)}`;
-    default: throw new Error(`Unsupported type: ${type}`);
+    case 'color':
+      return fmtColor(value);
+    case 'dimension':
+    case 'duration':
+      return px(value);
+    case 'number':
+      return String(value);
+    case 'fontFamily':
+      return fmtFamily(value);
+    case 'cubicBezier':
+      return `cubic-bezier(${value.join(', ')})`;
+    case 'shadow':
+      return (Array.isArray(value) ? value : [value]).map((s) => `${px(s.offsetX)} ${px(s.offsetY)} ${px(s.blur)} ${px(s.spread)} ${fmtColor(s.color)}`).join(', ');
+    case 'typography':
+      return `${value.fontWeight} ${value.fontSize.value}${value.fontSize.unit}/${value.lineHeight} ${fmtFamily(value.fontFamily)}`;
+    default:
+      throw new Error(`Unsupported type: ${type}`);
   }
 }
 const literalOf = (path, mode) => literal(flat.get(path).$type, resolveValue(path, mode));
@@ -81,7 +91,12 @@ const literalOf = (path, mode) => literal(flat.get(path).$type, resolveValue(pat
 const typeOfAliasTarget = (v) => flat.get(aliasTarget(v))?.$type;
 for (const [path, token] of flat) {
   if (!TYPES.has(token.$type)) fail(`${path}: unsupported $type "${token.$type}"`);
-  const values = [['light', token.$value], ...(hasDark(token) ? [['dark', darkOf(token)]] : []), ...(hasReduced(token) ? [['reduced', reducedOf(token)]] : []), ...(hasCompact(token) ? [['compact', compactOf(token)]] : [])];
+  const values = [
+    ['light', token.$value],
+    ...(hasDark(token) ? [['dark', darkOf(token)]] : []),
+    ...(hasReduced(token) ? [['reduced', reducedOf(token)]] : []),
+    ...(hasCompact(token) ? [['compact', compactOf(token)]] : []),
+  ];
   for (const [mode, v] of values) {
     if (isAlias(v)) {
       if (!flat.has(aliasTarget(v))) fail(`${path} (${mode}): alias to unknown token ${v}`);
@@ -97,14 +112,24 @@ for (const [path, token] of flat) {
 }
 if (errors.length === 0) {
   for (const path of flat.keys()) {
-    try { resolveValue(path, 'light'); resolveValue(path, 'dark'); resolveValue(path, 'reduced'); resolveValue(path, 'compact'); } catch (e) { fail(e.message); }
+    try {
+      resolveValue(path, 'light');
+      resolveValue(path, 'dark');
+      resolveValue(path, 'reduced');
+      resolveValue(path, 'compact');
+    } catch (e) {
+      fail(e.message);
+    }
   }
 }
 
 // retained original tokens
 for (const [path, expected] of Object.entries(baseline.tokens)) {
   const token = flat.get(path);
-  if (!token) { fail(`Baseline token removed: ${path}`); continue; }
+  if (!token) {
+    fail(`Baseline token removed: ${path}`);
+    continue;
+  }
   if (token.$type !== expected.type) fail(`Baseline token retyped: ${path}`);
   else if (errors.length === 0) {
     const r = resolveValue(path, 'light');
@@ -118,7 +143,10 @@ const lum = ({ components: c }) => {
   const [r, g, b] = c.map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
 const S = 'color.semantic.';
 const tones = ['info', 'positive', 'negative', 'warning'];
 const pairs = [
@@ -213,8 +241,13 @@ for (const [id, brand] of Object.entries(brandsSrc)) {
       if (r < min) fail(`Brand ${id} (${mode}): ${label} is ${r.toFixed(2)}:1, needs ${min}:1`);
     }
   }
-  const decls = (v) => Object.entries(v).map(([k, hex]) => `  ${PREFIX}color-semantic-${k}: ${hexRgb(hex)};`).join('\n');
-  brandCss.push(`[data-brand='${id}'] {\n${decls(brand.light)}\n}\n[data-brand='${id}'][data-theme='dark'] {\n${decls(brand.dark)}\n}\n@media (prefers-color-scheme: dark) {\n  [data-brand='${id}']:not([data-theme]) {\n${decls(brand.dark).replace(/^/gm, '  ')}\n  }\n}`);
+  const decls = (v) =>
+    Object.entries(v)
+      .map(([k, hex]) => `  ${PREFIX}color-semantic-${k}: ${hexRgb(hex)};`)
+      .join('\n');
+  brandCss.push(
+    `[data-brand='${id}'] {\n${decls(brand.light)}\n}\n[data-brand='${id}'][data-theme='dark'] {\n${decls(brand.dark)}\n}\n@media (prefers-color-scheme: dark) {\n  [data-brand='${id}']:not([data-theme]) {\n${decls(brand.dark).replace(/^/gm, '  ')}\n  }\n}`,
+  );
 }
 if (errors.length) {
   console.error(errors.map((e) => `  ✗ ${e}`).join('\n'));
@@ -328,13 +361,24 @@ const figmaToken = (path, mode) => {
   const token = flat.get(path);
   const raw = mode === 'dark' && hasDark(token) ? darkOf(token) : token.$value;
   const desc = token.$description ? { $description: token.$description } : {};
-  if (isAlias(raw)) return { $type: token.$type === 'dimension' || token.$type === 'duration' ? 'number' : token.$type === 'fontFamily' || token.$type === 'cubicBezier' ? 'string' : token.$type, $value: raw, ...desc };
+  if (isAlias(raw))
+    return {
+      $type: token.$type === 'dimension' || token.$type === 'duration' ? 'number' : token.$type === 'fontFamily' || token.$type === 'cubicBezier' ? 'string' : token.$type,
+      $value: raw,
+      ...desc,
+    };
   switch (token.$type) {
-    case 'color': return { $type: 'color', $value: raw, ...desc };
-    case 'dimension': case 'duration': return { $type: 'number', $value: raw.value, ...desc };
-    case 'number': return { $type: 'number', $value: raw, ...desc };
-    case 'fontFamily': return { $type: 'string', $value: fmtFamily(raw), ...desc };
-    case 'cubicBezier': return { $type: 'string', $value: literal('cubicBezier', raw), ...desc };
+    case 'color':
+      return { $type: 'color', $value: raw, ...desc };
+    case 'dimension':
+    case 'duration':
+      return { $type: 'number', $value: raw.value, ...desc };
+    case 'number':
+      return { $type: 'number', $value: raw, ...desc };
+    case 'fontFamily':
+      return { $type: 'string', $value: fmtFamily(raw), ...desc };
+    case 'cubicBezier':
+      return { $type: 'string', $value: literal('cubicBezier', raw), ...desc };
   }
 };
 const figmaTree = (mode) => {
@@ -377,11 +421,17 @@ const restValue = (path, mode) => {
   const raw = rawFor(token, mode);
   if (isAlias(raw)) return { type: 'VARIABLE_ALIAS', id: `var:${aliasTarget(raw)}` };
   switch (token.$type) {
-    case 'color': return { r: raw.components[0], g: raw.components[1], b: raw.components[2], a: raw.alpha };
-    case 'dimension': case 'duration': return raw.value;
-    case 'number': return raw;
-    case 'fontFamily': return fmtFamily(raw);
-    case 'cubicBezier': return literal('cubicBezier', raw);
+    case 'color':
+      return { r: raw.components[0], g: raw.components[1], b: raw.components[2], a: raw.alpha };
+    case 'dimension':
+    case 'duration':
+      return raw.value;
+    case 'number':
+      return raw;
+    case 'fontFamily':
+      return fmtFamily(raw);
+    case 'cubicBezier':
+      return literal('cubicBezier', raw);
   }
 };
 const rest = {
@@ -389,8 +439,13 @@ const rest = {
   variableCollections: collections.map((c) => ({ action: 'CREATE', id: c.id, name: c.name, initialModeId: `${c.id}:${c.modes[0]}` })),
   variableModes: collections.flatMap((c) => c.modes.map((m, i) => ({ action: i === 0 ? 'UPDATE' : 'CREATE', id: `${c.id}:${m}`, name: m, variableCollectionId: c.id }))),
   variables: variablePaths.map((p) => ({
-    action: 'CREATE', id: `var:${p}`, name: p.replaceAll('.', '/'), variableCollectionId: collections.find((c) => c.tier === figmaTier(p)).id,
-    resolvedType: resolvedType(flat.get(p).$type), scopes: scopesOf(p), hiddenFromPublishing: figmaTier(p) === 'primitive',
+    action: 'CREATE',
+    id: `var:${p}`,
+    name: p.replaceAll('.', '/'),
+    variableCollectionId: collections.find((c) => c.tier === figmaTier(p)).id,
+    resolvedType: resolvedType(flat.get(p).$type),
+    scopes: scopesOf(p),
+    hiddenFromPublishing: figmaTier(p) === 'primitive',
     ...(flat.get(p).$description ? { description: flat.get(p).$description } : {}),
     codeSyntax: { WEB: `var(${cssName(p)})` },
   })),
@@ -402,14 +457,35 @@ const rest = {
 
 // Text and effect styles (Figma styles cannot be variables).
 const num = (path) => resolveValue(path, 'light');
-const textStyles = [...flat.keys()].filter((p) => p.startsWith('type.')).map((p) => {
-  const v = resolveValue(p, 'light');
-  return { name: `Typography/${flat.get(p).$description}`, token: p, fontFamily: fmtFamily(v.fontFamily), fontSize: v.fontSize.value, fontWeight: v.fontWeight, lineHeightMultiplier: v.lineHeight, lineHeightPx: Math.round(v.fontSize.value * v.lineHeight * 100) / 100 };
-});
-const effectStyles = [...flat.keys()].filter((p) => p.startsWith('shadow.')).map((p) => {
-  const mk = (mode) => { const s = resolveValue(p, mode); return { type: 'DROP_SHADOW', offset: { x: s.offsetX.value, y: s.offsetY.value }, radius: s.blur.value, spread: s.spread.value, color: { r: s.color.components[0], g: s.color.components[1], b: s.color.components[2], a: s.color.alpha } }; };
-  return { name: `Elevation/${p.split('.')[1]}`, token: p, light: mk('light'), dark: mk('dark') };
-});
+const textStyles = [...flat.keys()]
+  .filter((p) => p.startsWith('type.'))
+  .map((p) => {
+    const v = resolveValue(p, 'light');
+    return {
+      name: `Typography/${flat.get(p).$description}`,
+      token: p,
+      fontFamily: fmtFamily(v.fontFamily),
+      fontSize: v.fontSize.value,
+      fontWeight: v.fontWeight,
+      lineHeightMultiplier: v.lineHeight,
+      lineHeightPx: Math.round(v.fontSize.value * v.lineHeight * 100) / 100,
+    };
+  });
+const effectStyles = [...flat.keys()]
+  .filter((p) => p.startsWith('shadow.'))
+  .map((p) => {
+    const mk = (mode) => {
+      const s = resolveValue(p, mode);
+      return {
+        type: 'DROP_SHADOW',
+        offset: { x: s.offsetX.value, y: s.offsetY.value },
+        radius: s.blur.value,
+        spread: s.spread.value,
+        color: { r: s.color.components[0], g: s.color.components[1], b: s.color.components[2], a: s.color.alpha },
+      };
+    };
+    return { name: `Elevation/${p.split('.')[1]}`, token: p, light: mk('light'), dark: mk('dark') };
+  });
 void num;
 
 const stylesJson = { $comment: 'Generated from tokens/design.tokens.json. Create these as Figma text and effect styles.', textStyles, effectStyles };
@@ -455,7 +531,15 @@ export const reducedMotionTokens = ${compact(JSON.stringify(motionTree('reduced'
 
 export type MotionTokens = typeof motionTokens;
 `;
-const motionCssNames = motionPaths.map((p) => ({ path: p, cssVar: cssName(p), standard: literalOf(p, 'light'), reduced: literalOf(p, 'reduced'), type: flat.get(p).$type, ...(isAlias(flat.get(p).$value) ? { alias: aliasTarget(flat.get(p).$value) } : {}), ...(flat.get(p).$description ? { description: flat.get(p).$description } : {}) }));
+const motionCssNames = motionPaths.map((p) => ({
+  path: p,
+  cssVar: cssName(p),
+  standard: literalOf(p, 'light'),
+  reduced: literalOf(p, 'reduced'),
+  type: flat.get(p).$type,
+  ...(isAlias(flat.get(p).$value) ? { alias: aliasTarget(flat.get(p).$value) } : {}),
+  ...(flat.get(p).$description ? { description: flat.get(p).$description } : {}),
+}));
 const motionJson = {
   $description: 'Generated motion tokens (W3C DTCG subset). `tokens` mirror the canonical source; `resolved` lists CSS values per mode.',
   tokens: Object.fromEntries(motionPaths.map((p) => [p, flat.get(p)])),
@@ -479,7 +563,10 @@ for (const pat of patternsSrc.patterns) {
     if (ms > 300) patternErrors.push(`${pat.id}: productive duration is ${ms} ms (max 300)`);
   }
 }
-if (patternErrors.length) { console.error(patternErrors.map((e) => `  ✗ ${e}`).join('\n')); process.exit(1); }
+if (patternErrors.length) {
+  console.error(patternErrors.map((e) => `  ✗ ${e}`).join('\n'));
+  process.exit(1);
+}
 
 const describeRef = (ref) => {
   if (flat.has(ref)) {
@@ -494,7 +581,11 @@ const specs = patternsSrc.patterns.map((pat) => {
   const dur = pat.tokens.duration ? describeRef(pat.tokens.duration) : null;
   const ease = pat.tokens.easing ? FIGMA_EASING(pat.tokens.easing) : null;
   return {
-    id: pat.id, name: pat.name, tier: pat.tier, components: pat.components, trigger: pat.trigger,
+    id: pat.id,
+    name: pat.name,
+    tier: pat.tier,
+    components: pat.components,
+    trigger: pat.trigger,
     tokens: Object.fromEntries(Object.entries(pat.tokens).map(([k, ref]) => [k, describeRef(ref)])),
     figmaPrototype: {
       transition: pat.figma.transition,
@@ -508,7 +599,8 @@ const specs = patternsSrc.patterns.map((pat) => {
   };
 });
 const figmaMotion = {
-  $comment: 'Generated from tokens/design.tokens.json and tokens/motion-patterns.json. Prototype transition settings for Figma; the Motion variable collection (Standard / Reduced modes) is in variables.rest.json. Figma variables cannot hold cubic-bezier or spring objects, so easing and spring values are documented here and stored as STRING variables.',
+  $comment:
+    'Generated from tokens/design.tokens.json and tokens/motion-patterns.json. Prototype transition settings for Figma; the Motion variable collection (Standard / Reduced modes) is in variables.rest.json. Figma variables cannot hold cubic-bezier or spring objects, so easing and spring values are documented here and stored as STRING variables.',
   figmaLimits: [
     'Variables: duration, distance, scale, rotation and opacity map to FLOAT variables; cubic-bezier is stored as a STRING (CSS syntax).',
     'Prototype transitions cannot bind to variables: copy durationMs and easing points from this file.',
@@ -528,20 +620,48 @@ const motionDoc = `# Motion tokens
 
 ${motionCssNames.length} motion tokens. **Standard** is the default; **Reduced** applies under \`prefers-reduced-motion: reduce\` (unless \`data-motion="full"\`) or \`data-motion="reduced"\`.
 
-${[...new Set(motionCssNames.map((t) => groupOf(t.path)))].map((g) => `## ${g}\n\n${mdTable(['Token', 'CSS variable', 'Standard', 'Reduced', 'Notes'], motionCssNames.filter((t) => groupOf(t.path) === g).map((t) => [`\`${t.path}\``, `\`${t.cssVar}\``, `\`${t.standard}\``, t.standard === t.reduced ? 'same' : `\`${t.reduced}\``, t.alias ? `alias of \`${t.alias}\`` : t.description ?? '']))}`).join('\n\n')}
+${[...new Set(motionCssNames.map((t) => groupOf(t.path)))]
+  .map(
+    (g) =>
+      `## ${g}\n\n${mdTable(
+        ['Token', 'CSS variable', 'Standard', 'Reduced', 'Notes'],
+        motionCssNames
+          .filter((t) => groupOf(t.path) === g)
+          .map((t) => [`\`${t.path}\``, `\`${t.cssVar}\``, `\`${t.standard}\``, t.standard === t.reduced ? 'same' : `\`${t.reduced}\``, t.alias ? `alias of \`${t.alias}\`` : (t.description ?? '')]),
+      )}`,
+  )
+  .join('\n\n')}
 
 ## Patterns
 
-${mdTable(['Pattern', 'Tier', 'Components', 'Reduced alternative'], patternsSrc.patterns.map((x) => [x.name, x.tier, x.components.join(', '), x.reduced]))}
+${mdTable(
+  ['Pattern', 'Tier', 'Components', 'Reduced alternative'],
+  patternsSrc.patterns.map((x) => [x.name, x.tier, x.components.join(', '), x.reduced]),
+)}
 
 ## Discouraged
 
-${mdTable(['Pattern', 'Why', 'Instead'], patternsSrc.discouraged.map((x) => [x.pattern, x.why, x.instead]))}
+${mdTable(
+  ['Pattern', 'Why', 'Instead'],
+  patternsSrc.discouraged.map((x) => [x.pattern, x.why, x.instead]),
+)}
 `;
 void flatNames;
 const storyData = `// Generated from tokens/design.tokens.json and tokens/motion-patterns.json; do not edit.
 export interface MotionTokenRow { path: string; cssVar: string; type: string; standard: string; reduced: string; alias?: string; description?: string }
-export const motionTokenRows: MotionTokenRow[] = ${JSON.stringify(motionCssNames.map(({ path, cssVar, type, standard, reduced, alias, description }) => ({ path, cssVar, type, standard, reduced, ...(alias ? { alias } : {}), ...(description ? { description } : {}) })), null, 2)};
+export const motionTokenRows: MotionTokenRow[] = ${JSON.stringify(
+  motionCssNames.map(({ path, cssVar, type, standard, reduced, alias, description }) => ({
+    path,
+    cssVar,
+    type,
+    standard,
+    reduced,
+    ...(alias ? { alias } : {}),
+    ...(description ? { description } : {}),
+  })),
+  null,
+  2,
+)};
 export interface MotionPatternRow { id: string; name: string; tier: 'productive' | 'expressive'; components: string[]; trigger: string; communicates: string; properties: string[]; tokens: Record<string, string>; reduced: string; implementation: string; figma: { transition: string; trigger: string; notes: string } }
 export const motionPatterns: MotionPatternRow[] = ${JSON.stringify(patternsSrc.patterns, null, 2)};
 export const discouragedPatterns: { pattern: string; why: string; instead: string }[] = ${JSON.stringify(patternsSrc.discouraged, null, 2)};
@@ -559,7 +679,11 @@ const artifacts = {
   'figma/motion-specs.json': json(figmaMotion),
   'docs/motion-tokens.md': motionDoc,
   'stories/motion/motion-data.generated.ts': storyData,
-  'docs/contrast-report.json': json({ $comment: 'Generated by npm run tokens: WCAG contrast of semantic token pairs, and of every brand in light and dark.', pairs: contrastReport, brands: brandRows }),
+  'docs/contrast-report.json': json({
+    $comment: 'Generated by npm run tokens: WCAG contrast of semantic token pairs, and of every brand in light and dark.',
+    pairs: contrastReport,
+    brands: brandRows,
+  }),
 };
 
 let stale = 0;
@@ -567,13 +691,25 @@ for (const [file, content] of Object.entries(artifacts)) {
   const url = new URL(file, root);
   if (CHECK) {
     let current = null;
-    try { current = await readFile(url, 'utf8'); } catch { /* missing */ }
-    if (current !== content) { console.error(`  ✗ Stale generated file: ${file}`); stale++; }
+    try {
+      current = await readFile(url, 'utf8');
+    } catch {
+      /* missing */
+    }
+    if (current !== content) {
+      console.error(`  ✗ Stale generated file: ${file}`);
+      stale++;
+    }
   } else {
     await mkdir(new URL('./', url), { recursive: true });
     await writeFile(url, content);
   }
 }
-if (stale) { console.error('\nRun `npm run tokens` and commit the result.'); process.exit(1); }
+if (stale) {
+  console.error('\nRun `npm run tokens` and commit the result.');
+  process.exit(1);
+}
 const min = Math.min(...contrastReport.map((r) => r.ratio - r.min));
-console.log(`Validated ${flat.size} tokens (${Object.keys(baseline.tokens).length} baseline retained); ${contrastReport.length} contrast checks passed; ${Object.keys(artifacts).length} outputs ${CHECK ? 'up to date' : 'generated'}.${min < 0.3 ? ' (some pairs pass narrowly)' : ''}`);
+console.log(
+  `Validated ${flat.size} tokens (${Object.keys(baseline.tokens).length} baseline retained); ${contrastReport.length} contrast checks passed; ${Object.keys(artifacts).length} outputs ${CHECK ? 'up to date' : 'generated'}.${min < 0.3 ? ' (some pairs pass narrowly)' : ''}`,
+);

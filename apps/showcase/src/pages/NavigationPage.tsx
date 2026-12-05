@@ -28,28 +28,56 @@ export function NavigationPage() {
           <Sidebar label="Application" items={items} collapsed={collapsed} onCollapsedChange={setCollapsed} header="Acme" />
           <div className="demo-sidebar-content">
             <h3 style={{ marginTop: 0 }}>{label}</h3>
-            <p>Tab reaches the toggle and each link once. Enter activates. The current page is exposed with <code>aria-current=&quot;page&quot;</code>.</p>
+            <p>
+              Tab reaches the toggle and each link once. Enter activates. The current page is exposed with <code>aria-current=&quot;page&quot;</code>.
+            </p>
           </div>
         </div>
       </Section>
       <Section title="Tabs" description="Left and Right move between tabs, Home and End jump. The indicator slides.">
         <Tabs defaultValue="activity">
-          <TabList aria-label="Project sections"><Tab value="activity">Activity</Tab><Tab value="files">Files</Tab><Tab value="members">Members</Tab><Tab value="settings">Settings</Tab></TabList>
-          <TabPanel value="activity">Recent activity.</TabPanel><TabPanel value="files">Shared files.</TabPanel><TabPanel value="members">Members and roles.</TabPanel><TabPanel value="settings">Project settings.</TabPanel>
+          <TabList aria-label="Project sections">
+            <Tab value="activity">Activity</Tab>
+            <Tab value="files">Files</Tab>
+            <Tab value="members">Members</Tab>
+            <Tab value="settings">Settings</Tab>
+          </TabList>
+          <TabPanel value="activity">Recent activity.</TabPanel>
+          <TabPanel value="files">Shared files.</TabPanel>
+          <TabPanel value="members">Members and roles.</TabPanel>
+          <TabPanel value="settings">Project settings.</TabPanel>
         </Tabs>
       </Section>
       <Section title="Menus" description="Menu button (popup) and an always-visible action list.">
         <div className="demo-grid-2">
-          <Dropdown items={[{ id: 'a', label: 'Rename', icon: 'edit' }, { id: 'b', label: 'Move', icon: 'move' }, { id: 'c', label: 'Archive', icon: 'archive', separatorBefore: true }]}>Project actions</Dropdown>
-          <ActionMenu heading="View" items={[{ label: 'List', icon: 'document', selected: true, onSelect: () => undefined }, { label: 'Board', icon: 'clipboard', onSelect: () => undefined }]} />
+          <Dropdown
+            items={[
+              { id: 'a', label: 'Rename', icon: 'edit' },
+              { id: 'b', label: 'Move', icon: 'move' },
+              { id: 'c', label: 'Archive', icon: 'archive', separatorBefore: true },
+            ]}
+          >
+            Project actions
+          </Dropdown>
+          <ActionMenu
+            heading="View"
+            items={[
+              { label: 'List', icon: 'document', selected: true, onSelect: () => undefined },
+              { label: 'Board', icon: 'clipboard', onSelect: () => undefined },
+            ]}
+          />
         </div>
       </Section>
       <Section title="Pagination">
         <Pagination page={page} pageCount={12} onPageChange={setPage} />
       </Section>
       <Section title="Command palette" description="Cmd/Ctrl+K opens it from any page of the portal.">
-        <Button icon="search" onClick={() => setPalette(true)}>Search commands</Button>
-        <p role="status" className="demo-note">{last && `Ran: ${last}`}</p>
+        <Button icon="search" onClick={() => setPalette(true)}>
+          Search commands
+        </Button>
+        <p role="status" className="demo-note">
+          {last && `Ran: ${last}`}
+        </p>
         <CommandPalette open={palette} onClose={() => setPalette(false)} commands={demoCommands(setLast)} />
       </Section>
     </>

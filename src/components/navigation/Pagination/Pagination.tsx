@@ -42,7 +42,9 @@ export function Pagination({ page, pageCount, onPageChange, siblingCount = 1, la
         {pageItems(page, pageCount, siblingCount).map((item, i) => (
           <li key={item === 'gap' ? `gap-${i}` : item}>
             {item === 'gap' ? (
-              <span className="eds-page-gap" aria-hidden="true">…</span>
+              <span className="eds-page-gap" aria-hidden="true">
+                …
+              </span>
             ) : (
               <button type="button" className="eds-page" aria-label={`Page ${item}`} aria-current={item === page ? 'page' : undefined} onClick={() => go(item)}>
                 {item}

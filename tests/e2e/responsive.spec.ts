@@ -31,7 +31,7 @@ test('mobile: navigation collapses behind a button and works', async ({ page }) 
 
 test('desktop: sidebar is visible and marks the current page', async ({ page }) => {
   await open(page, '/colors');
-  const link = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Colors' });
+  const link = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Colours' });
   await expect(link).toHaveAttribute('aria-current', 'page');
 });
 
@@ -51,7 +51,8 @@ test('interactive targets are at least 24x24 CSS px (WCAG 2.5.8)', async ({ page
       const style = getComputedStyle(el);
       if (r.width === 0 || style.visibility === 'hidden') return;
       const inline = el.tagName === 'A' && style.display === 'inline';
-      if (!inline && (r.width < 24 || r.height < 24) && !(el as HTMLInputElement).type?.match(/checkbox|radio/)) bad.push(`${el.tagName}.${el.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
+      if (!inline && (r.width < 24 || r.height < 24) && !(el as HTMLInputElement).type?.match(/checkbox|radio/))
+        bad.push(`${el.tagName}.${el.className} ${Math.round(r.width)}x${Math.round(r.height)}`);
     });
     return bad;
   });

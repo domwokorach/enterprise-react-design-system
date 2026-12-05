@@ -3,7 +3,7 @@
     "parser": "react",
     "include": ["figma/code-connect/**/*.figma.tsx"],
     "importPaths": {
-      "src/index.ts": "@your-org/enterprise-react-design-system"
+      "src/index.ts": "@domwokorach/enterprise-react-design-system"
     }
   }
 }

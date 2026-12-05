@@ -5,7 +5,11 @@ import { Button, IconButton } from './index.js';
 
 describe('Button', () => {
   it('renders variant and size classes and defaults to type=button', () => {
-    render(<Button variant="primary" size="lg">Save</Button>);
+    render(
+      <Button variant="primary" size="lg">
+        Save
+      </Button>,
+    );
     const b = screen.getByRole('button', { name: 'Save' });
     expect(b).toHaveClass('eds-button', 'eds-button--primary', 'eds-button--lg');
     expect(b).toHaveAttribute('type', 'button');
@@ -13,7 +17,11 @@ describe('Button', () => {
 
   it('ignores clicks and exposes aria-busy while loading', async () => {
     const onClick = vi.fn();
-    render(<Button loading onClick={onClick}>Save</Button>);
+    render(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    );
     const b = screen.getByRole('button');
     expect(b).toHaveAttribute('aria-busy', 'true');
     await userEvent.click(b);

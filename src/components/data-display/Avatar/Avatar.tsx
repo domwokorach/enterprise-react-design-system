@@ -16,7 +16,14 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chil
 
 export function Avatar({ name, initials, icon, src, tone = 'neutral', size = 'md', className, ...rest }: AvatarProps) {
   const [failed, setFailed] = useState(false);
-  const text = initials ?? name.split(/\s+/).slice(0, 2).map((n) => n.charAt(0)).join('').toUpperCase();
+  const text =
+    initials ??
+    name
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((n) => n.charAt(0))
+      .join('')
+      .toUpperCase();
   return (
     <span {...rest} role="img" aria-label={name} className={cx('eds-avatar', `eds-avatar--${tone}`, `eds-avatar--${size}`, className)}>
       {src && !failed ? <img src={src} alt="" onError={() => setFailed(true)} /> : icon ? <Icon name={icon} size={size === 'lg' ? 20 : 16} /> : <span aria-hidden="true">{text}</span>}

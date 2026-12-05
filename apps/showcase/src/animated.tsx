@@ -1,7 +1,23 @@
 import { useEffect, useState } from 'react';
 import {
-  Accordion, AccordionItem, AnimatedIcon, BarChart, Button, CircularProgress, CommandPalette, Drawer, LineChart, Popover, Progress, Sidebar, SortableList,
-  TextField, useToast, type Command, type SortableItem, type SidebarItem,
+  Accordion,
+  AccordionItem,
+  AnimatedIcon,
+  BarChart,
+  Button,
+  CircularProgress,
+  CommandPalette,
+  Drawer,
+  LineChart,
+  Popover,
+  Progress,
+  Sidebar,
+  SortableList,
+  TextField,
+  useToast,
+  type Command,
+  type SortableItem,
+  type SidebarItem,
 } from '@/index';
 
 const row = (children: React.ReactNode) => <div className="demo-row">{children}</div>;
@@ -24,14 +40,30 @@ export function AnimatedIconDemo() {
 }
 
 const faq = [
-  { value: 'tokens', title: 'Where do motion values come from?', body: 'Every duration, easing, spring, distance and scale comes from tokens/design.tokens.json. Edit it, run npm run tokens, and CSS, TypeScript, JSON and Figma specs update together.' },
-  { value: 'reduced', title: 'What changes with reduced motion?', body: 'Distances collapse to zero, scales to one, stagger to zero and long durations are capped at 100 ms, so content cross-fades instead of travelling.' },
-  { value: 'perf', title: 'How is performance protected?', body: 'Components animate opacity and transform; the Motion feature bundle loads on demand; budgets are enforced by npm run verify:motion.' },
+  {
+    value: 'tokens',
+    title: 'Where do motion values come from?',
+    body: 'Every duration, easing, spring, distance and scale comes from tokens/design.tokens.json. Edit it, run npm run tokens, and CSS, TypeScript, JSON and Figma specs update together.',
+  },
+  {
+    value: 'reduced',
+    title: 'What changes with reduced motion?',
+    body: 'Distances collapse to zero, scales to one, stagger to zero and long durations are capped at 100 ms, so content cross-fades instead of travelling.',
+  },
+  {
+    value: 'perf',
+    title: 'How is performance protected?',
+    body: 'Components animate opacity and transform; the Motion feature bundle loads on demand; budgets are enforced by npm run verify:motion.',
+  },
 ];
 export function AccordionDemo({ multiple = false }: { multiple?: boolean }) {
   return (
     <Accordion type={multiple ? 'multiple' : 'single'} defaultValue={['tokens']}>
-      {faq.map((f) => <AccordionItem key={f.value} value={f.value} title={f.title}>{f.body}</AccordionItem>)}
+      {faq.map((f) => (
+        <AccordionItem key={f.value} value={f.value} title={f.title}>
+          {f.body}
+        </AccordionItem>
+      ))}
     </Accordion>
   );
 }
@@ -41,7 +73,17 @@ export function ProgressDemo() {
   const [running, setRunning] = useState(false);
   useEffect(() => {
     if (!running) return;
-    const t = setInterval(() => setValue((v) => { if (v >= 100) { setRunning(false); return 100; } return Math.min(v + 8, 100); }), 500);
+    const t = setInterval(
+      () =>
+        setValue((v) => {
+          if (v >= 100) {
+            setRunning(false);
+            return 100;
+          }
+          return Math.min(v + 8, 100);
+        }),
+      500,
+    );
     return () => clearInterval(t);
   }, [running]);
   return (
@@ -50,8 +92,24 @@ export function ProgressDemo() {
       <Progress label="Syncing workspace" tone="positive" />
       <div className="demo-row">
         <CircularProgress label="Storage used" value={value} />
-        <Button onClick={() => { setValue(0); setRunning(true); }} disabled={running}>{running ? 'Uploading…' : 'Start upload'}</Button>
-        <Button variant="ghost" onClick={() => { setRunning(false); setValue(35); }}>Reset</Button>
+        <Button
+          onClick={() => {
+            setValue(0);
+            setRunning(true);
+          }}
+          disabled={running}
+        >
+          {running ? 'Uploading…' : 'Start upload'}
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            setRunning(false);
+            setValue(35);
+          }}
+        >
+          Reset
+        </Button>
       </div>
     </div>
   );
@@ -64,7 +122,9 @@ export function ToastDemo() {
       <Button onClick={() => toast({ tone: 'positive', title: 'Changes saved', description: 'Your workspace settings were updated.' })}>Success</Button>
       <Button onClick={() => toast({ tone: 'negative', title: 'Upload failed', description: 'report.pdf is larger than 25 MB.' })}>Error</Button>
       <Button onClick={() => toast({ tone: 'info', title: 'Message archived', action: { label: 'Undo', onSelect: () => toast({ tone: 'neutral', title: 'Archive undone' }) } })}>With action</Button>
-      <Button variant="ghost" onClick={() => dismiss()}>Clear all</Button>
+      <Button variant="ghost" onClick={() => dismiss()}>
+        Clear all
+      </Button>
     </>,
   );
 }
@@ -76,12 +136,43 @@ export function DrawerDemo() {
     <>
       {row(
         <>
-          <Button onClick={() => { setSide('end'); setOpen(true); }}>Open from end</Button>
-          <Button onClick={() => { setSide('start'); setOpen(true); }}>Open from start</Button>
+          <Button
+            onClick={() => {
+              setSide('end');
+              setOpen(true);
+            }}
+          >
+            Open from end
+          </Button>
+          <Button
+            onClick={() => {
+              setSide('start');
+              setOpen(true);
+            }}
+          >
+            Open from start
+          </Button>
         </>,
       )}
-      <Drawer open={open} side={side} title="Filters" description="Narrow the member list." onClose={() => setOpen(false)} footer={<><Button onClick={() => setOpen(false)}>Cancel</Button><Button variant="primary" onClick={() => setOpen(false)}>Apply</Button></>}>
-        <div className="demo-stack"><TextField label="Name contains" /><TextField label="Team" /></div>
+      <Drawer
+        open={open}
+        side={side}
+        title="Filters"
+        description="Narrow the member list."
+        onClose={() => setOpen(false)}
+        footer={
+          <>
+            <Button onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="primary" onClick={() => setOpen(false)}>
+              Apply
+            </Button>
+          </>
+        }
+      >
+        <div className="demo-stack">
+          <TextField label="Name contains" />
+          <TextField label="Team" />
+        </div>
       </Drawer>
     </>
   );
@@ -91,7 +182,12 @@ export function PopoverDemo() {
   return row(
     <>
       <Popover trigger="Share" title="Share this report" triggerIcon="mail">
-        <div className="demo-stack"><TextField label="Email address" type="email" /><Button variant="primary" size="sm">Send invite</Button></div>
+        <div className="demo-stack">
+          <TextField label="Email address" type="email" />
+          <Button variant="primary" size="sm">
+            Send invite
+          </Button>
+        </div>
       </Popover>
       <Popover trigger="More info" title="About motion tokens" align="end" variant="ghost">
         <p style={{ margin: 0 }}>Motion tokens are authored once and generated for CSS, TypeScript, JSON and Figma.</p>
@@ -114,8 +210,14 @@ export function CommandDemo() {
   const [last, setLast] = useState('');
   return (
     <>
-      {row(<Button onClick={() => setOpen(true)} icon="search">Open command palette</Button>)}
-      <p role="status" className="demo-note">{last ? `Ran: ${last}` : 'Nothing run yet. Press Cmd/Ctrl+K anywhere in the portal.'}</p>
+      {row(
+        <Button onClick={() => setOpen(true)} icon="search">
+          Open command palette
+        </Button>,
+      )}
+      <p role="status" className="demo-note">
+        {last ? `Ran: ${last}` : 'Nothing run yet. Press Cmd/Ctrl+K anywhere in the portal.'}
+      </p>
       <CommandPalette open={open} onClose={() => setOpen(false)} commands={demoCommands(setLast)} />
     </>
   );
@@ -132,7 +234,11 @@ export function SidebarDemo() {
   return (
     <div className="demo-sidebar-frame">
       <Sidebar label="Example navigation" items={navItems(current, setCurrent)} header="Workspace" />
-      <div className="demo-sidebar-content"><p role="status" style={{ margin: 0 }}>Current page: <strong>{navItems(current, setCurrent).find((i) => i.current)?.label}</strong></p></div>
+      <div className="demo-sidebar-content">
+        <p role="status" style={{ margin: 0 }}>
+          Current page: <strong>{navItems(current, setCurrent).find((i) => i.current)?.label}</strong>
+        </p>
+      </div>
     </div>
   );
 }
@@ -142,13 +248,28 @@ export const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
 export function ChartsDemo() {
   const [data, setData] = useState(seed);
   const [other, setOther] = useState([20, 34, 28, 40, 52, 47]);
-  const shuffle = () => { setData(seed.map((v) => Math.max(10, Math.round(v + (Math.random() - 0.5) * 40)))); setOther((o) => o.map((v) => Math.max(5, Math.round(v + (Math.random() - 0.5) * 24)))); };
+  const shuffle = () => {
+    setData(seed.map((v) => Math.max(10, Math.round(v + (Math.random() - 0.5) * 40))));
+    setOther((o) => o.map((v) => Math.max(5, Math.round(v + (Math.random() - 0.5) * 24))));
+  };
   return (
     <div className="demo-stack">
       {row(<Button onClick={shuffle}>Randomise data</Button>)}
       <div className="demo-grid-2">
-        <BarChart title="Monthly active users (thousands)" description="Bars grow from the baseline; the data table has no animation." data={data.map((value, i) => ({ label: months[i] ?? '', value }))} />
-        <LineChart title="Revenue by plan (£k)" labels={months} series={[{ name: 'Team', data }, { name: 'Enterprise', data: other }]} valueFormat={(n) => `£${n}k`} />
+        <BarChart
+          title="Monthly active users (thousands)"
+          description="Bars grow from the baseline; the data table has no animation."
+          data={data.map((value, i) => ({ label: months[i] ?? '', value }))}
+        />
+        <LineChart
+          title="Revenue by plan (£k)"
+          labels={months}
+          series={[
+            { name: 'Team', data },
+            { name: 'Enterprise', data: other },
+          ]}
+          valueFormat={(n) => `£${n}k`}
+        />
       </div>
     </div>
   );

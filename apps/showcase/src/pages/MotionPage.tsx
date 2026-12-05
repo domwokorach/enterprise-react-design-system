@@ -32,19 +32,55 @@ export function MotionPage() {
   const replay = () => setRunKey((k) => k + 1);
   return (
     <>
-      <PageHeader title="Motion playground" description="Tune duration, easing, spring, distance, scale, opacity, rotation and stagger, replay the result and copy the code. Defaults are the motion tokens." />
+      <PageHeader
+        title="Motion playground"
+        description="Tune duration, easing, spring, distance, scale, opacity, rotation and stagger, replay the result and copy the code. Defaults are the motion tokens."
+      />
       <div className="lab-layout">
-        <form className="lab-controls" aria-label="Animation controls" onSubmit={(e) => { e.preventDefault(); replay(); }}>
+        <form
+          className="lab-controls"
+          aria-label="Animation controls"
+          onSubmit={(e) => {
+            e.preventDefault();
+            replay();
+          }}
+        >
           <fieldset>
             <legend>Preset</legend>
-            <div className="demo-row">{presets.map((p) => <Button key={p.name} size="sm" onClick={() => { setLab((s) => ({ ...s, ...p.state })); replay(); }}>{p.name}</Button>)}</div>
+            <div className="demo-row">
+              {presets.map((p) => (
+                <Button
+                  key={p.name}
+                  size="sm"
+                  onClick={() => {
+                    setLab((s) => ({ ...s, ...p.state }));
+                    replay();
+                  }}
+                >
+                  {p.name}
+                </Button>
+              ))}
+            </div>
           </fieldset>
-          <Select label="Type" options={[{ value: 'tween', label: 'Tween (duration and easing)' }, { value: 'spring', label: 'Spring (physics)' }]} value={lab.mode} onChange={(e) => set('mode', e.target.value as LabState['mode'])} />
+          <Select
+            label="Type"
+            options={[
+              { value: 'tween', label: 'Tween (duration and easing)' },
+              { value: 'spring', label: 'Spring (physics)' },
+            ]}
+            value={lab.mode}
+            onChange={(e) => set('mode', e.target.value as LabState['mode'])}
+          />
           {lab.mode === 'tween' ? (
             <fieldset>
               <legend>Timing</legend>
               <RangeField label="Duration" value={lab.duration} min={0} max={1500} step={10} unit=" ms" onChange={(v) => set('duration', v)} />
-              <Select label="Easing" options={easings.map((e) => ({ value: e, label: `${e}  [${t.easing[e].join(', ')}]` }))} value={lab.easing} onChange={(e) => set('easing', e.target.value as EasingName)} />
+              <Select
+                label="Easing"
+                options={easings.map((e) => ({ value: e, label: `${e}  [${t.easing[e].join(', ')}]` }))}
+                value={lab.easing}
+                onChange={(e) => set('easing', e.target.value as EasingName)}
+              />
             </fieldset>
           ) : (
             <fieldset>
@@ -68,11 +104,29 @@ export function MotionPage() {
             <RangeField label="Translate Y" value={lab.y} min={-120} max={120} unit=" px" onChange={(v) => set('y', v)} />
             <RangeField label="Rotation" value={lab.rotate} min={-360} max={360} unit="°" onChange={(v) => set('rotate', v)} />
           </fieldset>
-          <Checkbox label="Reduced motion" description="Application-level preference: transforms are skipped, opacity still animates." checked={reduced} onChange={(e) => setPreference(e.target.checked ? 'reduced' : 'full')} />
-          {preference !== 'system' && <Button variant="ghost" size="sm" onClick={() => setPreference('system')}>Follow system setting</Button>}
+          <Checkbox
+            label="Reduced motion"
+            description="Application-level preference: transforms are skipped, opacity still animates."
+            checked={reduced}
+            onChange={(e) => setPreference(e.target.checked ? 'reduced' : 'full')}
+          />
+          {preference !== 'system' && (
+            <Button variant="ghost" size="sm" onClick={() => setPreference('system')}>
+              Follow system setting
+            </Button>
+          )}
           <div className="demo-row">
-            <Button variant="primary" type="submit" icon="arrow-up">Replay</Button>
-            <Button onClick={() => { setLab(defaultLab); replay(); }}>Reset</Button>
+            <Button variant="primary" type="submit" icon="arrow-up">
+              Replay
+            </Button>
+            <Button
+              onClick={() => {
+                setLab(defaultLab);
+                replay();
+              }}
+            >
+              Reset
+            </Button>
           </div>
         </form>
         <div className="lab-output">
@@ -80,18 +134,36 @@ export function MotionPage() {
           <MotionCurve state={lab} />
           <section aria-labelledby="lab-code">
             <div className="code-head">
-              <h2 id="lab-code" className="demo-section-title">Code</h2>
-              <Button size="sm" icon="copy" onClick={async () => { setCopied((await copyText(code)) ? 'Copied' : 'Copy failed'); }}>Copy</Button>
+              <h2 id="lab-code" className="demo-section-title">
+                Code
+              </h2>
+              <Button
+                size="sm"
+                icon="copy"
+                onClick={async () => {
+                  setCopied((await copyText(code)) ? 'Copied' : 'Copy failed');
+                }}
+              >
+                Copy
+              </Button>
             </div>
             {/* Scrollable region: focusable so keyboard users can scroll it. */}
             {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
-            <pre className="code-block" tabIndex={0} aria-label="Generated code"><code>{code}</code></pre>
-            <p role="status" className="demo-note">{copied}</p>
+            <pre className="code-block" tabIndex={0} aria-label="Generated code">
+              <code>{code}</code>
+            </pre>
+            <p role="status" className="demo-note">
+              {copied}
+            </p>
           </section>
         </div>
       </div>
-      <Section title="Motion tokens" id="motion-token-reference" description="Generated from the canonical token file. Reduced values apply with prefers-reduced-motion or data-motion=&quot;reduced&quot;.">
-        <p className="result-count"><Badge tone="info" variant="soft">{motionTokenRows.length} tokens</Badge></p>
+      <Section title="Motion tokens" id="motion-token-reference" description='Generated from the canonical token file. Reduced values apply with prefers-reduced-motion or data-motion="reduced".'>
+        <p className="result-count">
+          <Badge tone="info" variant="soft">
+            {motionTokenRows.length} tokens
+          </Badge>
+        </p>
         <Table caption="Motion tokens" captionHidden columns={columns} rows={motionTokenRows} getRowKey={(r) => r.path} dense />
       </Section>
     </>

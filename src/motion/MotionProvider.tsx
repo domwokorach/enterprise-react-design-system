@@ -68,12 +68,19 @@ export function MotionProvider({ children, defaultPreference = 'system', persist
   const os = useSystemReduced();
   const reduced = preference === 'reduced' || (preference === 'system' && os);
 
-  const setPreference = useCallback((next: MotionPreference) => {
-    setPreferenceState(next);
-    if (persist) {
-      try { localStorage.setItem(STORAGE_KEY, next); } catch { /* storage unavailable */ }
-    }
-  }, [persist]);
+  const setPreference = useCallback(
+    (next: MotionPreference) => {
+      setPreferenceState(next);
+      if (persist) {
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch {
+          /* storage unavailable */
+        }
+      }
+    },
+    [persist],
+  );
 
   useEffect(() => {
     if (!syncDocument) return;
@@ -99,15 +106,22 @@ export function MotionProvider({ children, defaultPreference = 'system', persist
   return (
     <Ctx.Provider value={value}>
       <MotionConfig reducedMotion={preference === 'system' ? 'user' : preference === 'reduced' ? 'always' : 'never'}>
-        <LazyMotion features={loadFeatures} strict>{children}</LazyMotion>
+        <LazyMotion features={loadFeatures} strict>
+          {children}
+        </LazyMotion>
       </MotionConfig>
     </Ctx.Provider>
   );
 }
 
 const fallback = (reduced: boolean): MotionContextValue => ({
-  preference: 'system', setPreference: () => undefined, reduced, paused: false, setPaused: () => undefined,
-  presets: reduced ? reducedPresets : standardPresets, tokens: reduced ? reducedMotionTokens : motionTokens,
+  preference: 'system',
+  setPreference: () => undefined,
+  reduced,
+  paused: false,
+  setPaused: () => undefined,
+  presets: reduced ? reducedPresets : standardPresets,
+  tokens: reduced ? reducedMotionTokens : motionTokens,
 });
 
 /** Motion settings. Outside a MotionProvider it follows the operating-system preference and cannot be changed. */

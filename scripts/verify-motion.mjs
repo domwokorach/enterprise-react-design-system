@@ -41,8 +41,14 @@ await page.evaluate(() => document.fonts.ready);
 const measure = async (name, action) => {
   await page.evaluate(() => {
     window.__m = { frames: [], long: 0, peak: 0, active: true };
-    const po = new PerformanceObserver((l) => { window.__m.long += l.getEntries().length; });
-    try { po.observe({ entryTypes: ['longtask'] }); } catch { /* unsupported */ }
+    const po = new PerformanceObserver((l) => {
+      window.__m.long += l.getEntries().length;
+    });
+    try {
+      po.observe({ entryTypes: ['longtask'] });
+    } catch {
+      /* unsupported */
+    }
     window.__po = po;
     let last = 0;
     const tick = (t) => {
@@ -55,10 +61,23 @@ const measure = async (name, action) => {
   });
   await action();
   await page.waitForTimeout(700);
-  const r = await page.evaluate(() => { window.__m.active = false; window.__po.disconnect(); return window.__m; });
+  const r = await page.evaluate(() => {
+    window.__m.active = false;
+    window.__po.disconnect();
+    return window.__m;
+  });
   const f = [...r.frames].sort((a, b) => a - b);
   const q = (p) => Math.round((f[Math.min(f.length - 1, Math.floor(f.length * p))] ?? 0) * 10) / 10;
-  const out = { scenario: name, frames: f.length, p50FrameMs: q(0.5), p95FrameMs: q(0.95), maxFrameMs: q(1), framesOver20ms: f.filter((x) => x > 20).length, longTasks: r.long, peakConcurrentAnimations: r.peak };
+  const out = {
+    scenario: name,
+    frames: f.length,
+    p50FrameMs: q(0.5),
+    p95FrameMs: q(0.95),
+    maxFrameMs: q(1),
+    framesOver20ms: f.filter((x) => x > 20).length,
+    longTasks: r.long,
+    peakConcurrentAnimations: r.peak,
+  };
   if (out.p95FrameMs > budgets.runtime.p95FrameMs) failures.push(`${name}: p95 frame ${out.p95FrameMs} ms > ${budgets.runtime.p95FrameMs} ms`);
   if (out.longTasks > budgets.runtime.maxLongTasks) failures.push(`${name}: ${out.longTasks} long tasks > ${budgets.runtime.maxLongTasks}`);
   if (out.peakConcurrentAnimations > budgets.runtime.maxConcurrentAnimations) failures.push(`${name}: ${out.peakConcurrentAnimations} concurrent CSS animations`);
@@ -67,21 +86,77 @@ const measure = async (name, action) => {
 
 const click = (name, exact = true) => page.getByRole('button', { name, exact }).click();
 const scenarios = [];
-scenarios.push(await measure('modal open and close', async () => { await click('Open modal'); await page.waitForTimeout(400); await page.keyboard.press('Escape'); }));
-scenarios.push(await measure('drawer open and close', async () => { await click('Open from end'); await page.waitForTimeout(400); await page.keyboard.press('Escape'); }));
-scenarios.push(await measure('dropdown menu', async () => { await click('Actions'); await page.waitForTimeout(300); await page.keyboard.press('Escape'); }));
-scenarios.push(await measure('accordion toggles (3)', async () => { for (const n of ['Where do motion values come from?', 'What changes with reduced motion?', 'How is performance protected?']) { await click(n); await page.waitForTimeout(120); } }));
-scenarios.push(await measure('toast burst (4)', async () => { for (let i = 0; i < 4; i++) { await click('Success'); await page.waitForTimeout(80); } await click('Clear all'); }));
-scenarios.push(await measure('chart data update', async () => { await click('Randomise data'); }));
-scenarios.push(await measure('sidebar collapse', async () => { await page.getByRole('button', { name: 'Collapse sidebar' }).first().click(); await page.waitForTimeout(300); await page.getByRole('button', { name: 'Expand sidebar' }).first().click(); }));
-scenarios.push(await measure('command palette', async () => { await page.keyboard.press('Control+k'); await page.keyboard.type('set', { delay: 40 }); await page.keyboard.press('Escape'); }));
+scenarios.push(
+  await measure('modal open and close', async () => {
+    await click('Open modal');
+    await page.waitForTimeout(400);
+    await page.keyboard.press('Escape');
+  }),
+);
+scenarios.push(
+  await measure('drawer open and close', async () => {
+    await click('Open from end');
+    await page.waitForTimeout(400);
+    await page.keyboard.press('Escape');
+  }),
+);
+scenarios.push(
+  await measure('dropdown menu', async () => {
+    await click('Actions');
+    await page.waitForTimeout(300);
+    await page.keyboard.press('Escape');
+  }),
+);
+scenarios.push(
+  await measure('accordion toggles (3)', async () => {
+    for (const n of ['Where do motion values come from?', 'What changes with reduced motion?', 'How is performance protected?']) {
+      await click(n);
+      await page.waitForTimeout(120);
+    }
+  }),
+);
+scenarios.push(
+  await measure('toast burst (4)', async () => {
+    for (let i = 0; i < 4; i++) {
+      await click('Success');
+      await page.waitForTimeout(80);
+    }
+    await click('Clear all');
+  }),
+);
+scenarios.push(
+  await measure('chart data update', async () => {
+    await click('Randomise data');
+  }),
+);
+scenarios.push(
+  await measure('sidebar collapse', async () => {
+    await page.getByRole('button', { name: 'Collapse sidebar' }).first().click();
+    await page.waitForTimeout(300);
+    await page.getByRole('button', { name: 'Expand sidebar' }).first().click();
+  }),
+);
+scenarios.push(
+  await measure('command palette', async () => {
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('set', { delay: 40 });
+    await page.keyboard.press('Escape');
+  }),
+);
 
 await browser.close();
 server.kill();
 
 const report = {
   generated: new Date().toISOString(),
-  environment: { node: process.version, platform: `${os.platform()} ${os.release()}`, cpu: os.cpus()[0]?.model, cores: os.cpus().length, browser: 'Chromium (Playwright, headless)', note: 'Desktop headless Chromium only. No mobile hardware was measured. Frame intervals under headless rAF are throttled to display refresh and are indicative only.' },
+  environment: {
+    node: process.version,
+    platform: `${os.platform()} ${os.release()}`,
+    cpu: os.cpus()[0]?.model,
+    cores: os.cpus().length,
+    browser: 'Chromium (Playwright, headless)',
+    note: 'Desktop headless Chromium only. No mobile hardware was measured. Frame intervals under headless rAF are throttled to display refresh and are indicative only.',
+  },
   bundleBudgets: budgets.bundle,
   bundle,
   assets: sizes,
@@ -92,5 +167,8 @@ const report = {
 await writeFile(new URL('docs/motion-performance-report.json', root), JSON.stringify(report, null, 2) + '\n');
 console.table(scenarios);
 console.log(bundle);
-if (failures.length) { console.error(failures.map((f) => `  ✗ ${f}`).join('\n')); process.exit(1); }
+if (failures.length) {
+  console.error(failures.map((f) => `  ✗ ${f}`).join('\n'));
+  process.exit(1);
+}
 console.log('Motion budgets met.');

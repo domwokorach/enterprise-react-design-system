@@ -41,7 +41,9 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(function Switch
       >
         <span className="eds-switch-thumb" aria-hidden="true" />
       </button>
-      <label htmlFor={switchId} className={cx('eds-switch-label', hideLabel && 'eds-sr-only', disabled && 'eds-switch-label--disabled')}>{label}</label>
+      <label htmlFor={switchId} className={cx('eds-switch-label', hideLabel && 'eds-sr-only', disabled && 'eds-switch-label--disabled')}>
+        {label}
+      </label>
     </span>
   );
 });

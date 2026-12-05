@@ -29,6 +29,10 @@ jobs:
         run: npm run tokens:sd
       - run: npm run typecheck
       - run: npm run lint
+      - name: Formatting (Prettier)
+        run: npm run format:check
+      - name: Install Playwright Chromium (Vitest Storybook browser project)
+        run: npx playwright install --with-deps chromium
       - name: Unit and component tests (Vitest, jsdom, axe-core) with coverage
         run: npm run test:unit:coverage
       - uses: actions/upload-artifact@v7
@@ -38,6 +42,8 @@ jobs:
           path: coverage
           retention-days: 14
       - run: npm run build
+      - name: Brand assets resolve under local, GitHub Pages and root base paths
+        run: npm run verify:brand
       - name: Release validation (version, changelog)
         run: npm run release:check
       - name: Pack and verify in a clean consumer app
@@ -54,6 +60,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-artifact@v7
         if: always()
@@ -80,6 +88,8 @@ jobs:
             echo "::error::Missing Linux visual baselines. Run the 'Visual baselines' workflow, review the artifact, commit the images, and re-run."
             exit 1
           fi
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - run: npm run test:visual
       - uses: actions/upload-artifact@v7
         if: failure()

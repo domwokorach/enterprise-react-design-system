@@ -18,7 +18,9 @@ export interface ToastOptions {
   action?: { label: string; onSelect: () => void };
 }
 
-interface ToastItem extends ToastOptions { id: number }
+interface ToastItem extends ToastOptions {
+  id: number;
+}
 
 interface ToastContext {
   toast: (options: ToastOptions) => number;
@@ -71,21 +73,28 @@ export function ToastProvider({ children, label = 'Notifications' }: ToastProvid
   return (
     <Ctx.Provider value={value}>
       {children}
-      {typeof document !== 'undefined' && createPortal(
-        <MotionScope>
-          {/* Plain live regions (no role) so they do not add extra status/alert landmarks to the page. */}
-          <div className="eds-sr-only" aria-live="polite" aria-atomic="true">{polite}</div>
-          <div className="eds-sr-only" aria-live="assertive" aria-atomic="true">{assertive}</div>
-          <section aria-label={label} className="eds-toast-region">
-            <ol className="eds-toast-list">
-              <AnimatePresence mode="popLayout" initial={false}>
-                {items.map((item) => <ToastCard key={item.id} item={item} onDismiss={() => dismiss(item.id)} />)}
-              </AnimatePresence>
-            </ol>
-          </section>
-        </MotionScope>,
-        document.body,
-      )}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <MotionScope>
+            {/* Plain live regions (no role) so they do not add extra status/alert landmarks to the page. */}
+            <div className="eds-sr-only" aria-live="polite" aria-atomic="true">
+              {polite}
+            </div>
+            <div className="eds-sr-only" aria-live="assertive" aria-atomic="true">
+              {assertive}
+            </div>
+            <section aria-label={label} className="eds-toast-region">
+              <ol className="eds-toast-list">
+                <AnimatePresence mode="popLayout" initial={false}>
+                  {items.map((item) => (
+                    <ToastCard key={item.id} item={item} onDismiss={() => dismiss(item.id)} />
+                  ))}
+                </AnimatePresence>
+              </ol>
+            </section>
+          </MotionScope>,
+          document.body,
+        )}
     </Ctx.Provider>
   );
 }
@@ -116,10 +125,15 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: () => void
     holds.current = Math.max(0, holds.current - 1);
     if (holds.current === 0) run();
   };
-  useEffect(() => { run(); return () => clearTimeout(timer.current); }, [run]);
+  useEffect(() => {
+    run();
+    return () => clearTimeout(timer.current);
+  }, [run]);
 
   const offset = motionTokens.component.toast.enterOffset;
-  const onKeyDown = (e: KeyboardEvent) => { if (e.key === 'Escape') onDismiss(); };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') onDismiss();
+  };
   return (
     <m.li
       layout="position"
@@ -139,7 +153,16 @@ function ToastCard({ item, onDismiss }: { item: ToastItem; onDismiss: () => void
         {item.description && <span className="eds-toast-description">{item.description}</span>}
       </div>
       {item.action && (
-        <button type="button" className="eds-toast-action" onClick={() => { item.action?.onSelect(); onDismiss(); }}>{item.action.label}</button>
+        <button
+          type="button"
+          className="eds-toast-action"
+          onClick={() => {
+            item.action?.onSelect();
+            onDismiss();
+          }}
+        >
+          {item.action.label}
+        </button>
       )}
       <IconButton icon="close" label="Dismiss notification" size="sm" onClick={onDismiss} />
     </m.li>

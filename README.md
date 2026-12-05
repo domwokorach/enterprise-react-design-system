@@ -14,13 +14,13 @@ Accessible, token-driven React components (WCAG 2.2 AA target) with Storybook, F
 ## Install and use
 
 ```bash
-npm install @your-org/enterprise-react-design-system   # replace the placeholder scope before publishing
+npm install @domwokorach/enterprise-react-design-system   # replace the placeholder scope before publishing
 ```
 
 ```tsx
-import '@your-org/enterprise-react-design-system/styles.css';
-import { Button, TextField, Modal } from '@your-org/enterprise-react-design-system';
-import { tokens, cssVar } from '@your-org/enterprise-react-design-system/tokens';
+import '@domwokorach/enterprise-react-design-system/styles.css';
+import { Button, TextField, Modal } from '@domwokorach/enterprise-react-design-system';
+import { tokens, cssVar } from '@domwokorach/enterprise-react-design-system/tokens';
 ```
 
 Peer dependencies: React 18.2+ or 19. Theme: set `data-theme="light" | "dark"` on `<html>` (or any element); omit it to follow `prefers-color-scheme`.
@@ -30,7 +30,7 @@ Peer dependencies: React 18.2+ or 19. Theme: set `data-theme="light" | "dark"` o
 Motion values are design tokens (`motion.*`, with *reduced* values), generated to CSS, TypeScript (`motionTokens`), JSON (`dist/motion.json`) and Figma specs. CSS handles lightweight interactions; [Motion for React](https://motion.dev) (lazy-loaded) handles exits, height, layout and drag.
 
 ```tsx
-import { MotionProvider, ToastProvider, motionTokens, useMotion } from '@your-org/enterprise-react-design-system';
+import { MotionProvider, ToastProvider, motionTokens, useMotion } from '@domwokorach/enterprise-react-design-system';
 
 <MotionProvider>   {/* optional: app-level preference, pause control, lazy features */}
   <ToastProvider><App /></ToastProvider>
@@ -42,9 +42,9 @@ Reduced motion follows `prefers-reduced-motion`, `MotionProvider` (`system | red
 ## Optional entry points
 
 ```tsx
-import { ComboBox, DatePicker, Calendar } from '@your-org/enterprise-react-design-system/aria'; // needs react-aria-components + @internationalized/date
-import { ShimmerButton, Marquee, NumberTicker } from '@your-org/enterprise-react-design-system/effects';
-import '@your-org/enterprise-react-design-system/effects.css';
+import { ComboBox, DatePicker, Calendar } from '@domwokorach/enterprise-react-design-system/aria'; // needs react-aria-components + @internationalized/date
+import { ShimmerButton, Marquee, NumberTicker } from '@domwokorach/enterprise-react-design-system/effects';
+import '@domwokorach/enterprise-react-design-system/effects.css';
 ```
 
 Both are outside the core bundle and styles. See [dependency inventory](docs/dependency-inventory.md).
@@ -70,9 +70,24 @@ Requires Node 22 (`.nvmrc`).
 | `npm test` | Interaction, keyboard, responsive, theme, token and axe tests |
 | `npm run test:visual` | Visual regression against reviewed baselines |
 | `npm run test:stories` | axe over every Storybook story (build Storybook first) |
+| `npm run verify:brand` | Build under several base paths and verify favicon, manifest and logo URLs |
 | `npm run verify:motion` | Bundle budgets and animation frame measurements (writes `docs/motion-performance-report.json`) |
 | `npm run docs:api` | Regenerate the portal's component API docs from TypeScript |
 | `npm pack` / `npm run verify:package` | Tarball / install it in a clean consumer app |
+
+## Brand
+
+The official logo is the `BrandLogo` component (`src/components/navigation/BrandLogo`). It is the only place the artwork is rendered.
+
+```tsx
+import { BrandLogo } from '@/components/navigation/BrandLogo';
+
+<BrandLogo />                      {/* full logo, follows the active theme, links to #/ */}
+<BrandLogo collapsed />            {/* symbol only, for a collapsed sidebar */}
+<BrandLogo size="sm" theme="dark" />
+```
+
+Files live in `apps/showcase/public/brand/` (the Vite root's public folder, also served by Storybook through `staticDirs`). Reference them with `%BASE_URL%` in HTML and `import.meta.env.BASE_URL` in code, never with a root-absolute `/brand/...`, so they work under `./`, a GitHub Pages sub-path and Vercel. `npm run verify:brand` builds under three base paths and checks every reference. See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md#brand-assets) for the rules.
 
 ## Repository map
 
@@ -87,6 +102,7 @@ tests/                      Playwright     .github/workflows/  CI, release, base
 ## Documentation
 
 - Motion: [architecture and decisions](docs/motion-architecture.md) · [governance](docs/motion-governance.md) · [tokens](docs/motion-tokens.md) · [performance](docs/motion-performance-report.json) · [Figma motion](figma/motion.md)
+- [Design system rules and brand assets](DESIGN-SYSTEM.md) · [Guidance for AI agents](AGENTS.md)
 - [Tokens](docs/tokens.md) · [Accessibility](docs/accessibility.md) · [Accessibility audit](docs/accessibility-audit.md) · [Visual regression report](docs/visual-regression-report.md)
 - [Figma workflow](figma/README.md) · [Component mapping](figma/component-map.md)
 - [Installation and deployment](docs/installation-deployment.md) · [Release process](docs/release.md) · [Known limitations](docs/known-limitations.md) · [Changelog](CHANGELOG.md)

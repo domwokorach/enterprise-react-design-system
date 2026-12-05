@@ -24,7 +24,10 @@ test('system theme follows prefers-color-scheme', async ({ page }) => {
   await expect.poll(() => bg(page)).not.toBe(dark);
 });
 
-for (const [theme, source] of [['light', tokens], ['dark', darkTokens]] as const) {
+for (const [theme, source] of [
+  ['light', tokens],
+  ['dark', darkTokens],
+] as const) {
   test(`CSS variables match generated token values (${theme})`, async ({ page }) => {
     await open(page, '/', theme);
     const names = ['action', 'text', 'surface', 'border', 'focus', 'negative-text', 'info-bg', 'overlay'] as const;
@@ -41,7 +44,11 @@ for (const [theme, source] of [['light', tokens], ['dark', darkTokens]] as const
     }, names);
     const toRgb = (hex: string) => {
       const m = /^#(..)(..)(..)$/.exec(hex);
-      if (m) return `rgb(${m.slice(1).map((h) => parseInt(h, 16)).join(', ')})`;
+      if (m)
+        return `rgb(${m
+          .slice(1)
+          .map((h) => parseInt(h, 16))
+          .join(', ')})`;
       const a = /^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/.exec(hex)!;
       return `rgba(${a[1]}, ${a[2]}, ${a[3]}, ${a[4]})`;
     };
@@ -52,7 +59,11 @@ for (const [theme, source] of [['light', tokens], ['dark', darkTokens]] as const
 test('reduced motion: spinner pulses instead of rotating, skeleton stops shimmering', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await open(page, '/components');
-  const anim = (sel: string) => page.locator(sel).first().evaluate((el) => getComputedStyle(el).animationName);
+  const anim = (sel: string) =>
+    page
+      .locator(sel)
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName);
   expect(await anim('#component-spinner .eds-spinner-ring')).toBe('eds-spin');
   expect(await anim('#component-skeleton .eds-skeleton')).toBe('eds-shimmer');
   await page.emulateMedia({ reducedMotion: 'reduce' });

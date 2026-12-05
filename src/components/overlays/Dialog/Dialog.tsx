@@ -31,8 +31,12 @@ export function Dialog({ open, title, description, confirmLabel = 'Confirm', can
       initialFocusRef={tone === 'danger' ? cancelRef : confirmRef}
       footer={
         <>
-          <Button ref={cancelRef} onClick={onCancel}>{cancelLabel}</Button>
-          <Button ref={confirmRef} variant={tone === 'danger' ? 'danger' : 'primary'} loading={loading} onClick={onConfirm}>{confirmLabel}</Button>
+          <Button ref={cancelRef} onClick={onCancel}>
+            {cancelLabel}
+          </Button>
+          <Button ref={confirmRef} variant={tone === 'danger' ? 'danger' : 'primary'} loading={loading} onClick={onConfirm}>
+            {confirmLabel}
+          </Button>
         </>
       }
     />
