@@ -1,0 +1,20 @@
+name: Generate candidate visual baselines
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run test:visual:update
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-baselines
+          path: tests/__screenshots__/

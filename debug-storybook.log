@@ -1,0 +1,91 @@
+[15:41:20.360] [INFO] Storybook upgrade - v11.0.2
+[15:41:20.362] [INFO] detect-projects-spinner-start: Detecting projects...
+[15:41:20.363] [DEBUG] Finding Storybook projects...
+[15:41:20.382] [DEBUG] Found 1 Storybook projects
+[15:41:20.384] [INFO] detect-projects-spinner: Detecting projects: 1 projects
+[15:41:20.384] [DEBUG] Getting Storybook data...
+[15:41:20.384] [DEBUG] Getting Storybook info...
+[15:41:20.389] [DEBUG] Getting stories paths...
+[15:41:20.400] [DEBUG] Getting package manager...
+[15:41:20.849] [DEBUG] Getting package.json info for /Users/dominicolanya/Developer/enterprise-react-design-system/package.json...
+[15:41:20.849] [DEBUG] Getting Storybook version...
+[15:41:20.849] [DEBUG] Detecting CSF factory usage...
+[15:41:20.868] [DEBUG] /.storybook - Validating before version... 8.6.14
+[15:41:20.868] [DEBUG] /.storybook - Validating upgrade compatibility...
+[15:41:20.869] [DEBUG] /.storybook - Fetching NPM version information...
+[15:41:20.869] [DEBUG] Getting CLI versions from NPM for storybook...
+[15:41:20.869] [DEBUG] Executing command: npm info storybook version
+[15:41:20.875] [DEBUG] Getting CLI versions from NPM for storybook@next...
+[15:41:20.875] [DEBUG] Executing command: npm info storybook@next version
+[15:41:21.474] [DEBUG] /.storybook - Evaluating blockers...
+[15:41:21.489] [DEBUG] Getting installed version for @storybook/preset-create-react-app...
+[15:41:21.489] [DEBUG] Getting installed version for @storybook/experimental-addon-test...
+[15:41:21.489] [DEBUG] Getting installed version for @storybook/test-runner...
+[15:41:21.489] [DEBUG] Executing command: npm ls --json --depth=99
+[15:41:21.492] [DEBUG] Executing command: npm ls --json --depth=99
+[15:41:21.493] [DEBUG] Executing command: npm ls --json --depth=99
+[15:41:21.496] [DEBUG] Using cached package.json for /Users/dominicolanya/Developer/enterprise-react-design-system/package.json...
+[15:41:21.502] [DEBUG] Using cached package.json for /Users/dominicolanya/Developer/enterprise-react-design-system/package.json...
+[15:41:21.502] [DEBUG] Getting installed version for @storybook/addon-vitest...
+[15:41:21.502] [DEBUG] Getting installed version for @storybook/sveltekit...
+[15:41:21.502] [DEBUG] Using cached package.json for /Users/dominicolanya/Developer/enterprise-react-design-system/package.json...
+[15:41:21.503] [DEBUG] Executing command: npm ls --json --depth=99
+[15:41:21.508] [DEBUG] Executing command: npm ls --json --depth=99
+[15:41:22.055] [DEBUG] No installations found for @storybook/experimental-addon-test
+[15:41:22.062] [DEBUG] No installations found for @storybook/sveltekit
+[15:41:22.063] [DEBUG] No installations found for @storybook/addon-vitest
+[15:41:22.063] [DEBUG] No installations found for @storybook/test-runner
+[15:41:22.088] [DEBUG] No installations found for @storybook/preset-create-react-app
+[15:41:22.088] [INFO] detect-projects-spinner-stop: 1 project detected
+[15:41:22.088] [DEBUG] Found 1 valid projects and 0 error projects
+[15:41:22.088] [INFO] Upgrading from 8.6.14 to 11.0.2
+[15:41:22.090] [ERROR] Blockers detected
+
+Storybook has found potential blockers that need to be resolved before upgrading:
+
+Vite 6.3 or newer required
+
+Support for Vite < 6.3.0 has been removed.
+You are currently using Vite 5.4.21.
+Please see the migration guide for more information:
+
+Affected projects: /.storybook
+
+More information: https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#vite-requires-vite-63-or-higher
+
+TypeScript 5.9 or newer required
+
+Storybook 11 requires TypeScript 5.9 or newer. You are currently using TypeScript 5.7.3.
+Upgrade TypeScript first, then run your project's type check.
+Please see the migration guide for more information:
+
+Affected projects: /.storybook
+
+More information: https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#typescript-59-or-newer
+
+Unsupported peer dependency versions
+
+The installed versions of these peer dependencies are outside the range Storybook supports:
+
+- @storybook/react@11.0.2 requires typescript@^5.9.0 || ^6.0.0 || ^7.0.0, but 5.7.3 is installed
+- @storybook/react-vite@11.0.2 requires vite@^6.3.0 || ^7.0.0 || ^8.0.0, but 5.4.21 is installed
+
+Upgrade these dependencies to a version in the required range first, then upgrade Storybook.
+
+Affected projects: /.storybook
+
+Major Version Gap Detected
+
+Your Storybook version (v8.6.14) is more than one major version behind the target release (v11.0.2). Please upgrade one major version at a time.
+
+You can upgrade to version 9 by running:
+npx storybook@9 upgrade
+
+Affected projects: /.storybook
+
+More information: https://storybook.js.org/docs/9/migration-guide?ref=upgrade
+
+---
+
+After addressing this, you can try running the upgrade command again. You can also rerun the upgrade command with the --force flag to skip the blocker check and to proceed with the upgrade.
+[15:41:22.092] [INFO] Storybook collects completely anonymous usage telemetry. We use it to shape Storybook's roadmap and prioritize features. You can learn more, including how to opt out, at https://storybook.js.org/telemetry

@@ -1,0 +1,40 @@
+name: Design system CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npm run tokens:check
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm run build-storybook
+      - run: npm test
+      - name: Require approved visual baselines
+        run: |
+          for name in desktop mobile modal; do
+            test -f "tests/__screenshots__/chromium/gallery.spec.ts/$name.png" || { echo "Missing $name baseline; run the baseline workflow and review the artifact."; exit 1; }
+          done
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook
+          path: storybook-static/
