@@ -18,15 +18,25 @@
     "types": [
       "node",
       "vite/client"
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@tests/*": [
+        "./tests/*"
+      ],
+      "@stories/*": [
+        "./stories/*"
+      ]
+    }
   },
   "include": [
     "src",
-    "demo",
+    "apps",
     "stories",
     ".storybook",
     "tests",
-    "*.ts",
-    "unit"
+    "*.ts"
   ]
 }

@@ -1,6 +1,6 @@
 import { ComboBox as RacComboBox, FieldError, Input, Label, ListBox, ListBoxItem, Popover, Text, Button as RacButton, type Key } from 'react-aria-components';
-import { cx } from '../internal/utils.js';
-import { Icon } from '../components/Icon.js';
+import { cx } from '@/utils/cx';
+import { Icon } from '@/icons/Icon';
 
 export interface ComboBoxOption {
   id: string;

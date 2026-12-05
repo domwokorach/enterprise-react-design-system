@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Button, motionTokens, useMotion } from '../../src';
-import { MotionCurve, MotionPreview, defaultLab, labCode, type EasingName, type LabState } from '../../demo/motion/MotionLab';
+import { Button, motionTokens, useMotion } from '@/index';
+import { MotionCurve, MotionPreview, defaultLab, labCode, type EasingName, type LabState } from '../../apps/showcase/src/motion/MotionLab';
 
 type Args = LabState & { reducedMotion: boolean };
 

@@ -18,7 +18,7 @@ export default defineConfig({
     deviceScaleFactor: 1,
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 } }],
-  snapshotPathTemplate: '{testDir}/__screenshots__/{projectName}/{testFilePath}/{arg}-{platform}{ext}',
+  snapshotPathTemplate: '{testDir}/screenshots/{projectName}/{testFilePath}/{arg}-{platform}{ext}',
   expect: { toHaveScreenshot: { animations: 'disabled', maxDiffPixelRatio: 0.001 } },
   webServer: {
     command: 'npm run dev -- --port 4173 --strictPort --bypass-lock',

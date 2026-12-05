@@ -4,7 +4,7 @@
 
 ## What exists
 
-28 candidate baselines in `tests/__screenshots__/chromium/visual.spec.ts/` named `<scenario>-<platform>.png`:
+28 candidate baselines in `tests/screenshots/chromium/visual/visual.spec.ts/` named `<scenario>-<platform>.png`:
 
 - All 9 routes at desktop × light and dark (18)
 - Gallery at mobile × light and dark, Overview at tablet × light and dark (4)

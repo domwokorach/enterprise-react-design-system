@@ -1,7 +1,7 @@
 import { Button as RacButton, Calendar as RacCalendar, CalendarCell, CalendarGrid, DateInput, DatePicker as RacDatePicker, DateSegment, Dialog, FieldError, Group, Heading, Label, Popover, Text, type DateValue } from 'react-aria-components';
 import { parseDate } from '@internationalized/date';
-import { cx } from '../internal/utils.js';
-import { Icon } from '../components/Icon.js';
+import { cx } from '@/utils/cx';
+import { Icon } from '@/icons/Icon';
 
 /** ISO date string (`2026-03-14`) or `null`. The public API uses strings so consumers need no date library. */
 type IsoDate = string | null;

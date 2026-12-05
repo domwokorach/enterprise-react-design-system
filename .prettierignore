@@ -1,0 +1,27 @@
+# Generated, vendored or hand-formatted files
+dist
+showcase-dist
+storybook-static
+coverage
+playwright-report
+test-results
+release
+node_modules
+package-lock.json
+tokens/generated
+tokens/design.tokens.json
+tokens/baseline.lock.json
+tokens/motion-patterns.json
+src/tokens.ts
+src/tokens.css
+src/motion/motion.tokens.json
+demo/api.generated.ts
+figma/*.json
+docs/*.json
+reports
+sandbox
+tests/screenshots
+# Dense one-rule-per-line stylesheets are maintained by hand
+*.css
+*.webp
+CHANGELOG.md

@@ -4,8 +4,8 @@
 // no third-party source or assets are bundled. Every effect has a static reduced-motion alternative.
 import { animate } from 'motion/react';
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type HTMLAttributes, type PointerEvent, type ReactNode } from 'react';
-import { cx } from '../internal/utils.js';
-import { useMotion } from '../motion/index.js';
+import { cx } from '@/utils/cx';
+import { useMotion } from '@/motion';
 
 /** Button with a light sweep. Static (no sweep) when motion is reduced or paused. */
 export function ShimmerButton({ className, children, type = 'button', ...rest }: ButtonHTMLAttributes<HTMLButtonElement>) {

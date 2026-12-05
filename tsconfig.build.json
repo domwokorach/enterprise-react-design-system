@@ -13,6 +13,11 @@
     "src/**/*.tsx"
   ],
   "exclude": [
-    "**/*.stories.*"
-  ]
+    "**/*.stories.*",
+    "**/*.test.*"
+  ],
+  "tsc-alias": {
+    "resolveFullPaths": true,
+    "verbose": false
+  }
 }

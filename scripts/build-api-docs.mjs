@@ -1,4 +1,4 @@
-// Generates demo/api.generated.ts from the TypeScript source: one entry per exported component with its own props
+// Generates apps/showcase/src/api.generated.ts from the TypeScript source: one entry per exported component with its own props
 // (inherited DOM attributes are summarised, not listed), JSDoc descriptions and destructuring defaults.
 //   node scripts/build-api-docs.mjs          write
 //   node scripts/build-api-docs.mjs --check  fail if stale
@@ -58,10 +58,10 @@ export interface ApiProp { name: string; type: string; required: boolean; descri
 export interface ApiDoc { name: string; description: string; inheritsNativeAttributes: boolean; props: ApiProp[] }
 export const apiDocs: ApiDoc[] = ${JSON.stringify(docs, null, 2)};
 `;
-const file = new URL('demo/api.generated.ts', root);
+const file = new URL('apps/showcase/src/api.generated.ts', root);
 if (CHECK) {
   let current = '';
   try { current = await readFile(file, 'utf8'); } catch { /* missing */ }
-  if (current !== out) { console.error('  ✗ Stale demo/api.generated.ts. Run `npm run docs:api`.'); process.exit(1); }
+  if (current !== out) { console.error('  ✗ Stale apps/showcase/src/api.generated.ts. Run `npm run docs:api`.'); process.exit(1); }
 } else await writeFile(file, out);
 console.log(`API docs for ${docs.length} components${CHECK ? ' up to date' : ' generated'}.`);

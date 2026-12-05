@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { AccordionDemo, AnimatedIconDemo, ChartsDemo, CommandDemo, DrawerDemo, PopoverDemo, ProgressDemo, SidebarDemo, SortableDemo, ToastDemo } from '../../demo/animated';
+import { AccordionDemo, AnimatedIconDemo, ChartsDemo, CommandDemo, DrawerDemo, PopoverDemo, ProgressDemo, SidebarDemo, SortableDemo, ToastDemo } from '../../apps/showcase/src/animated';
 
 const meta: Meta = {
   title: 'Motion Design/Animated components',

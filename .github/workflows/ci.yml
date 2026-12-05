@@ -74,7 +74,7 @@ jobs:
       - run: npm ci
       - name: Require reviewed Linux baselines
         run: |
-          count=$(ls tests/__screenshots__/chromium/visual.spec.ts/*-linux.png 2>/dev/null | wc -l)
+          count=$(ls tests/screenshots/chromium/visual/visual.spec.ts/*-linux.png 2>/dev/null | wc -l)
           echo "Linux baselines: $count"
           if [ "$count" -lt 28 ]; then
             echo "::error::Missing Linux visual baselines. Run the 'Visual baselines' workflow, review the artifact, commit the images, and re-run."

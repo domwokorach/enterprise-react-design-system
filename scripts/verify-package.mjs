@@ -1,7 +1,7 @@
 // Packs the library and verifies the tarball in a separate, freshly installed React + TypeScript + Vite app.
 //   node scripts/verify-package.mjs [path/to/package.tgz]
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -114,4 +114,5 @@ for (const s of ['eds-button--primary', 'aria-invalid="true"', 'role="tablist"']
 try { run('node', ['ssr.mjs'], app); check('server-side rendering works from the packaged ESM', true); } catch { check('server-side rendering works from the packaged ESM', false); }
 
 const failed = checks.filter((c) => !c.ok).length;
-console.log(`\n${failed ? `${failed} check(s) FAILED` : 'All package checks passed'}. Work dir: ${work}`);
+console.log(`\n${failed ? `${failed} check(s) FAILED` : 'All package checks passed'}.${failed || process.env.KEEP_WORKDIR ? ` Work dir kept: ${work}` : ''}`);
+if (!failed && !process.env.KEEP_WORKDIR) rmSync(work, { recursive: true, force: true });
