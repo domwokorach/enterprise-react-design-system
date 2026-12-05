@@ -31,6 +31,8 @@ jobs:
       - run: npm run lint
       - name: Unit and component tests (Vitest, jsdom, axe-core) with coverage
         run: npm run test:unit:coverage
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -54,6 +56,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - run: npm test
       - uses: actions/upload-artifact@v7
         if: always()
@@ -80,6 +84,8 @@ jobs:
             echo "::error::Missing Linux visual baselines. Run the 'Visual baselines' workflow, review the artifact, commit the images, and re-run."
             exit 1
           fi
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - run: npm run test:visual
       - uses: actions/upload-artifact@v7
         if: failure()
