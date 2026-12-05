@@ -8,7 +8,7 @@ async function freezeAt(page: Page, progress: number) {
     for (const a of document.getAnimations()) {
       const t = a.effect?.getComputedTiming();
       a.pause();
-      a.currentTime = (Number(t?.delay ?? 0)) + Number(t?.duration ?? 0) * p;
+      a.currentTime = Number(t?.delay ?? 0) + Number(t?.duration ?? 0) * p;
     }
   }, progress);
 }
@@ -60,7 +60,11 @@ test.describe('entrance and exit', () => {
     const mid = await dialog.evaluate((el) => Number(getComputedStyle(el).opacity));
     expect(mid).toBeGreaterThan(0);
     expect(mid).toBeLessThan(1);
-    await page.evaluate(() => document.getAnimations().forEach((a) => { if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish(); }));
+    await page.evaluate(() =>
+      document.getAnimations().forEach((a) => {
+        if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish();
+      }),
+    );
     expect(await dialog.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
     await page.getByRole('button', { name: 'Done' }).click();
     await expect(page.locator('dialog.eds-modal .eds-modal-header')).toHaveCount(0, { timeout: 2000 });
@@ -127,7 +131,10 @@ test.describe('interaction states', () => {
     const sw = page.getByRole('switch', { name: 'Weekly digest' });
     await sw.click();
     await expect(sw).toHaveAttribute('aria-checked', 'true');
-    const anim = await page.locator('#a-choices .eds-checkbox').first().evaluate((el) => getComputedStyle(el, '::after').animationName);
+    const anim = await page
+      .locator('#a-choices .eds-checkbox')
+      .first()
+      .evaluate((el) => getComputedStyle(el, '::after').animationName);
     expect(['eds-check-in', 'none']).toContain(anim);
   });
 
@@ -210,7 +217,11 @@ test.describe('keyboard during transitions', () => {
 
   test('command palette: Cmd/Ctrl+K opens, arrows move, Enter runs, Escape restores focus', async ({ page }) => {
     await open(page, '/animated');
-    await page.getByRole('button', { name: 'Open Modal' }).first().focus().catch(() => undefined);
+    await page
+      .getByRole('button', { name: 'Open Modal' })
+      .first()
+      .focus()
+      .catch(() => undefined);
     await page.keyboard.press('Control+k');
     const input = page.getByRole('combobox', { name: 'Command palette' });
     await expect(input).toBeFocused();
@@ -258,7 +269,12 @@ test.describe('reduced motion behaviour', () => {
     await open(page, '/patterns');
     await page.getByRole('switch', { name: 'Pause continuous animations' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-motion-paused', '');
-    expect(await page.locator('.eds-spinner-ring').first().evaluate((el) => getComputedStyle(el).animationPlayState)).toBe('paused');
+    expect(
+      await page
+        .locator('.eds-spinner-ring')
+        .first()
+        .evaluate((el) => getComputedStyle(el).animationPlayState),
+    ).toBe('paused');
   });
 
   test('chart renders final state immediately and keeps the data table alternative', async ({ page }) => {
@@ -279,11 +295,17 @@ test.describe('cleanup and responsiveness', () => {
     await page.getByRole('button', { name: 'Clear all' }).click();
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text());
+    });
     await page.goto('/#/tokens');
     await expect(page.locator('#page-title')).toHaveText('Token inspector');
     await page.waitForTimeout(400);
-    expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && !(a.effect as KeyframeEffect | null)?.target?.closest?.('.eds-spinner-ring, .eds-skeleton')).length)).toBe(0);
+    expect(
+      await page.evaluate(
+        () => document.getAnimations().filter((a) => a.playState === 'running' && !(a.effect as KeyframeEffect | null)?.target?.closest?.('.eds-spinner-ring, .eds-skeleton')).length,
+      ),
+    ).toBe(0);
     expect(errors).toEqual([]);
   });
 
@@ -301,8 +323,10 @@ test.describe('cleanup and responsiveness', () => {
   test('every portal route loads without console errors', async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { // Motion's dev-only notice about forcing reduced motion is expected on /patterns (a forced-reduced preview sits beside the live one).
-      if (['error', 'warning'].includes(m.type()) && !m.text().includes('reduced-motion-disabled')) errors.push(`${page.url()} ${m.text()}`); });
+    page.on('console', (m) => {
+      // Motion's dev-only notice about forcing reduced motion is expected on /patterns (a forced-reduced preview sits beside the live one).
+      if (['error', 'warning'].includes(m.type()) && !m.text().includes('reduced-motion-disabled')) errors.push(`${page.url()} ${m.text()}`);
+    });
     for (const r of ['/animated', '/motion', '/data', '/navigation', '/theming', '/templates', '/patterns', '/api']) {
       await open(page, r);
       await page.waitForTimeout(150);
@@ -317,8 +341,24 @@ test.describe('playground', () => {
     await open(page, '/motion');
     await page.getByRole('button', { name: 'Spring: bouncy' }).click();
     await page.getByRole('button', { name: 'Replay' }).click();
-    await expect.poll(() => page.getByTestId('lab-box').first().evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
-    await expect.poll(() => page.getByTestId('lab-box').first().evaluate((el) => getComputedStyle(el).transform), { timeout: 5000 }).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+    await expect
+      .poll(() =>
+        page
+          .getByTestId('lab-box')
+          .first()
+          .evaluate((el) => getComputedStyle(el).opacity),
+      )
+      .toBe('1');
+    await expect
+      .poll(
+        () =>
+          page
+            .getByTestId('lab-box')
+            .first()
+            .evaluate((el) => getComputedStyle(el).transform),
+        { timeout: 5000 },
+      )
+      .toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
     await expect(page.locator('figcaption', { hasText: /Spring settles in about/ })).toBeVisible();
   });
 });
@@ -339,7 +379,11 @@ test.describe('theming', () => {
 
 test.describe('visual regression: stable animation states @visual', () => {
   test.use({ contextOptions: { reducedMotion: 'no-preference' } });
-  for (const [name, progress] of [['initial', 0], ['intermediate', 0.5], ['final', 1]] as const) {
+  for (const [name, progress] of [
+    ['initial', 0],
+    ['intermediate', 0.5],
+    ['final', 1],
+  ] as const) {
     test(`modal ${name}`, async ({ page }) => {
       await page.setViewportSize({ width: 900, height: 600 });
       await open(page, '/animated');

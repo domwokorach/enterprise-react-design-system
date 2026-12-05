@@ -34,15 +34,21 @@ export function SortableList({ items, onReorder, label }: SortableListProps) {
   return (
     <>
       <Suspense
-        fallback={(
+        fallback={
           <ol aria-label={label} className="eds-sortable">
-            {items.map((item, i) => <li key={item.id} className="eds-sortable-item"><SortableRow item={item} index={i} count={items.length} onMove={move} /></li>)}
+            {items.map((item, i) => (
+              <li key={item.id} className="eds-sortable-item">
+                <SortableRow item={item} index={i} count={items.length} onMove={move} />
+              </li>
+            ))}
           </ol>
-        )}
+        }
       >
         <SortableDrag items={items} label={label} onDrag={drag} onMove={move} />
       </Suspense>
-      <div role="status" className="eds-sr-only">{message}</div>
+      <div role="status" className="eds-sr-only">
+        {message}
+      </div>
     </>
   );
 }

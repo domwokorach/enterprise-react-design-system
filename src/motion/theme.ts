@@ -5,8 +5,7 @@
  */
 export function transitionTheme(update: () => void): Promise<void> {
   const root = document.documentElement;
-  const reduced = root.getAttribute('data-motion') === 'reduced'
-    || (root.getAttribute('data-motion') !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduced = root.getAttribute('data-motion') === 'reduced' || (root.getAttribute('data-motion') !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const start = (document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } }).startViewTransition;
   if (reduced || typeof start !== 'function') {
     update();

@@ -44,9 +44,18 @@ for (const [name, symbol] of byName) {
   let inherits = false;
   for (const prop of checker.getPropertiesOfType(type)) {
     const decl = prop.declarations?.[0];
-    if (!decl || !decl.getSourceFile().fileName.startsWith(srcDir)) { inherits = true; continue; }
+    if (!decl || !decl.getSourceFile().fileName.startsWith(srcDir)) {
+      inherits = true;
+      continue;
+    }
     const t = checker.typeToString(checker.getTypeOfSymbolAtLocation(prop, decl), undefined, ts.TypeFormatFlags.NoTruncation);
-    props.push({ name: prop.name, type: t.length > 90 ? t.slice(0, 87) + '…' : t, required: !(prop.flags & ts.SymbolFlags.Optional), description: doc(prop), ...(defaults[prop.name] ? { default: defaults[prop.name] } : {}) });
+    props.push({
+      name: prop.name,
+      type: t.length > 90 ? t.slice(0, 87) + '…' : t,
+      required: !(prop.flags & ts.SymbolFlags.Optional),
+      description: doc(prop),
+      ...(defaults[prop.name] ? { default: defaults[prop.name] } : {}),
+    });
   }
   const real2 = symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
   docs.push({ name, description: doc(real2), inheritsNativeAttributes: inherits, props: props.sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name)) });
@@ -61,7 +70,14 @@ export const apiDocs: ApiDoc[] = ${JSON.stringify(docs, null, 2)};
 const file = new URL('apps/showcase/src/api.generated.ts', root);
 if (CHECK) {
   let current = '';
-  try { current = await readFile(file, 'utf8'); } catch { /* missing */ }
-  if (current !== out) { console.error('  ✗ Stale apps/showcase/src/api.generated.ts. Run `npm run docs:api`.'); process.exit(1); }
+  try {
+    current = await readFile(file, 'utf8');
+  } catch {
+    /* missing */
+  }
+  if (current !== out) {
+    console.error('  ✗ Stale apps/showcase/src/api.generated.ts. Run `npm run docs:api`.');
+    process.exit(1);
+  }
 } else await writeFile(file, out);
 console.log(`API docs for ${docs.length} components${CHECK ? ' up to date' : ' generated'}.`);

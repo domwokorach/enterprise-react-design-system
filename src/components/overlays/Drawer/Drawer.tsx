@@ -31,8 +31,13 @@ export function Drawer({ open, title, description, children, footer, onClose, si
       aria-describedby={description ? descriptionId : undefined}
       className={cx('eds-drawer', `eds-drawer--${side}`, className)}
       onTransitionEnd={onTransitionEnd}
-      onCancel={(e) => { e.preventDefault(); onClose(); }}
-      onMouseDown={(e) => { downOnBackdrop.current = e.target === e.currentTarget; }}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onMouseDown={(e) => {
+        downOnBackdrop.current = e.target === e.currentTarget;
+      }}
       onClick={(e) => {
         if (closeOnBackdrop && downOnBackdrop.current && e.target === e.currentTarget) onClose();
         downOnBackdrop.current = false;
@@ -40,7 +45,9 @@ export function Drawer({ open, title, description, children, footer, onClose, si
     >
       {present && (
         <div className="eds-drawer-panel">
-          <ModalFrame title={title} titleId={titleId} description={description} descriptionId={descriptionId} footer={footer} onClose={onClose} closeLabel="Close panel">{children}</ModalFrame>
+          <ModalFrame title={title} titleId={titleId} description={description} descriptionId={descriptionId} footer={footer} onClose={onClose} closeLabel="Close panel">
+            {children}
+          </ModalFrame>
         </div>
       )}
     </dialog>

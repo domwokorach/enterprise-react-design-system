@@ -27,9 +27,15 @@ export interface MarqueeProps extends HTMLAttributes<HTMLDivElement> {
 /** Endless horizontal scroll. Reduced motion shows the items as a wrapping static list (WCAG 2.2.2). */
 export function Marquee({ duration = 30, reverse, pauseOnHover = true, className, children, style, ...rest }: MarqueeProps) {
   return (
-    <div {...rest} className={cx('eds-fx-marquee', pauseOnHover && 'eds-fx-marquee--pause', reverse && 'eds-fx-marquee--reverse', className)} style={{ '--eds-fx-marquee-duration': `${duration}s`, ...style } as CSSProperties}>
+    <div
+      {...rest}
+      className={cx('eds-fx-marquee', pauseOnHover && 'eds-fx-marquee--pause', reverse && 'eds-fx-marquee--reverse', className)}
+      style={{ '--eds-fx-marquee-duration': `${duration}s`, ...style } as CSSProperties}
+    >
       <div className="eds-fx-marquee-track">{children}</div>
-      <div className="eds-fx-marquee-track" aria-hidden="true">{children}</div>
+      <div className="eds-fx-marquee-track" aria-hidden="true">
+        {children}
+      </div>
     </div>
   );
 }
@@ -50,7 +56,10 @@ export function NumberTicker({ value, from = 0, duration = 1.2, locale, format, 
   const fmt = (n: number) => new Intl.NumberFormat(locale, format).format(n);
   const [shown, setShown] = useState(() => fmt(reduced ? value : from));
   useEffect(() => {
-    if (reduced || paused) { setShown(fmt(value)); return; }
+    if (reduced || paused) {
+      setShown(fmt(value));
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     let controls: { stop: () => void } | undefined;
@@ -60,7 +69,10 @@ export function NumberTicker({ value, from = 0, duration = 1.2, locale, format, 
       controls = animate(from, value, { duration, ease: [0.2, 0, 0, 1], onUpdate: (n) => setShown(fmt(n)), onComplete: () => setShown(fmt(value)) });
     });
     io.observe(el);
-    return () => { io.disconnect(); controls?.stop(); };
+    return () => {
+      io.disconnect();
+      controls?.stop();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, from, duration, reduced, paused, locale]);
   return (
@@ -78,12 +90,20 @@ export function SpotlightCard({ className, children, onPointerMove, ...rest }: H
     e.currentTarget.style.setProperty('--eds-fx-x', `${e.clientX - r.left}px`);
     e.currentTarget.style.setProperty('--eds-fx-y', `${e.clientY - r.top}px`);
   };
-  return <div {...rest} className={cx('eds-fx-spotlight', className)} onPointerMove={move}>{children}</div>;
+  return (
+    <div {...rest} className={cx('eds-fx-spotlight', className)} onPointerMove={move}>
+      {children}
+    </div>
+  );
 }
 
 /** Animated gradient border on any rounded container (a rotating conic gradient; static when reduced). */
 export function AnimatedBorder({ className, children, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...rest} className={cx('eds-fx-border', className)}><div className="eds-fx-border-inner">{children}</div></div>;
+  return (
+    <div {...rest} className={cx('eds-fx-border', className)}>
+      <div className="eds-fx-border-inner">{children}</div>
+    </div>
+  );
 }
 
 /** Accent gradient text that slowly drifts; static when reduced. */

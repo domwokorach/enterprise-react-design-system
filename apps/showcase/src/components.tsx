@@ -6,8 +6,14 @@ export function PageHeader({ title, description, actions }: { title: string; des
   return (
     <div className="page-header">
       <div>
-        <h1 id="page-title" tabIndex={-1} className="page-title">{title}</h1>
-        {description && <Typography variant="body-lg" tone="muted" className="page-description">{description}</Typography>}
+        <h1 id="page-title" tabIndex={-1} className="page-title">
+          {title}
+        </h1>
+        {description && (
+          <Typography variant="body-lg" tone="muted" className="page-description">
+            {description}
+          </Typography>
+        )}
       </div>
       {actions}
     </div>
@@ -18,7 +24,9 @@ export function Section({ title, id, description, children }: { title: string; i
   const headingId = id ? `${id}-heading` : undefined;
   return (
     <section id={id} aria-labelledby={headingId} className="demo-section">
-      <h2 id={headingId} className="demo-section-title">{title}</h2>
+      <h2 id={headingId} className="demo-section-title">
+        {title}
+      </h2>
       {description && <p className="demo-section-desc">{description}</p>}
       {children}
     </section>

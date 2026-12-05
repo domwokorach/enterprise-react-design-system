@@ -52,13 +52,25 @@ export function App() {
   const { toast } = useToast();
   const [palette, setPalette] = useState(false);
   useCommandShortcut(() => setPalette(true));
-  const commands = useMemo<Command[]>(() => [
-    ...routes.map((r) => ({ id: `go-${r.path}`, label: r.label, group: 'Go to', icon: r.icon, keywords: [r.description], onSelect: () => { window.location.hash = r.path; } })),
-    { id: 'theme-light', label: 'Use light theme', group: 'Theme', icon: 'sun' as const, onSelect: () => setPreference('light') },
-    { id: 'theme-dark', label: 'Use dark theme', group: 'Theme', icon: 'moon' as const, onSelect: () => setPreference('dark') },
-    { id: 'theme-system', label: 'Follow system theme', group: 'Theme', icon: 'settings' as const, onSelect: () => setPreference('system') },
-    { id: 'toast', label: 'Show a sample notification', group: 'Demo', icon: 'bell' as const, onSelect: () => toast({ tone: 'info', title: 'Hello from the command palette' }) },
-  ], [setPreference, toast]);
+  const commands = useMemo<Command[]>(
+    () => [
+      ...routes.map((r) => ({
+        id: `go-${r.path}`,
+        label: r.label,
+        group: 'Go to',
+        icon: r.icon,
+        keywords: [r.description],
+        onSelect: () => {
+          window.location.hash = r.path;
+        },
+      })),
+      { id: 'theme-light', label: 'Use light theme', group: 'Theme', icon: 'sun' as const, onSelect: () => setPreference('light') },
+      { id: 'theme-dark', label: 'Use dark theme', group: 'Theme', icon: 'moon' as const, onSelect: () => setPreference('dark') },
+      { id: 'theme-system', label: 'Follow system theme', group: 'Theme', icon: 'settings' as const, onSelect: () => setPreference('system') },
+      { id: 'toast', label: 'Show a sample notification', group: 'Demo', icon: 'bell' as const, onSelect: () => toast({ tone: 'info', title: 'Hello from the command palette' }) },
+    ],
+    [setPreference, toast],
+  );
   const [navOpen, setNavOpen] = useState(false);
   const prev = useRef<string | null>(null);
   const route = routes.find((r) => r.path === path);
@@ -75,15 +87,33 @@ export function App() {
 
   return (
     <div className="app">
-      <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to main content</a>
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
+        Skip to main content
+      </a>
       <header className="app-header">
         <IconButton className="app-menu-button" icon="menu" label="Navigation" aria-expanded={navOpen} aria-controls="app-nav" onClick={() => setNavOpen((o) => !o)} />
         <a className="app-brand" href="#/">
-          <span className="app-brand-mark" aria-hidden="true"><Icon name="sun" size={14} /></span>
+          <span className="app-brand-mark" aria-hidden="true">
+            <Icon name="sun" size={14} />
+          </span>
           Enterprise DS
         </a>
         <div className="app-header-spacer" />
-        <Button size="sm" variant="secondary" icon="search" onClick={() => setPalette(true)}  aria-keyshortcuts="Control+K Meta+K" className="app-search"><span className="app-search-text">Search<span className="eds-sr-only"> commands</span></span><kbd className="eds-kbd" aria-hidden="true">⌘K</kbd></Button>
+        <Button size="sm" variant="secondary" icon="search" onClick={() => setPalette(true)} aria-keyshortcuts="Control+K Meta+K" className="app-search">
+          <span className="app-search-text">
+            Search<span className="eds-sr-only"> commands</span>
+          </span>
+          <kbd className="eds-kbd" aria-hidden="true">
+            ⌘K
+          </kbd>
+        </Button>
         <Select label="Theme" hideLabel size="sm" options={themeOptions} value={preference} onChange={(e) => setPreference(e.target.value as ThemePreference)} className="app-theme" />
       </header>
       <nav id="app-nav" aria-label="Primary" className="app-nav" data-open={navOpen || undefined}>
@@ -99,10 +129,16 @@ export function App() {
         </ul>
       </nav>
       <main id="main" className="app-main" tabIndex={-1}>
-        {Page ? <Page /> : (
+        {Page ? (
+          <Page />
+        ) : (
           <>
-            <h1 id="page-title" tabIndex={-1} className="page-title">Page not found</h1>
-            <p><a href="#/">Return to the overview</a></p>
+            <h1 id="page-title" tabIndex={-1} className="page-title">
+              Page not found
+            </h1>
+            <p>
+              <a href="#/">Return to the overview</a>
+            </p>
           </>
         )}
       </main>

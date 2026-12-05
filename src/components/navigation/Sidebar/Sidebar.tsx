@@ -38,7 +38,14 @@ export function Sidebar({ label, items, collapsed, defaultCollapsed = false, onC
     <aside className={cx('eds-sidebar', isCollapsed && 'eds-sidebar--collapsed', className)} data-collapsed={isCollapsed || undefined}>
       <div className="eds-sidebar-top">
         {header && <div className="eds-sidebar-header">{header}</div>}
-        <button type="button" className="eds-sidebar-toggle" aria-expanded={!isCollapsed} aria-controls={listId} aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={() => setCollapsed(!isCollapsed)}>
+        <button
+          type="button"
+          className="eds-sidebar-toggle"
+          aria-expanded={!isCollapsed}
+          aria-controls={listId}
+          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          onClick={() => setCollapsed(!isCollapsed)}
+        >
           <Icon name={isCollapsed ? 'chevron-right' : 'chevron-left'} size={18} />
         </button>
       </div>
@@ -55,9 +62,13 @@ export function Sidebar({ label, items, collapsed, defaultCollapsed = false, onC
             return (
               <li key={item.id}>
                 {item.href ? (
-                  <a href={item.href} className="eds-sidebar-link" aria-current={item.current ? 'page' : undefined} title={isCollapsed ? item.label : undefined} onClick={item.onSelect}>{content}</a>
+                  <a href={item.href} className="eds-sidebar-link" aria-current={item.current ? 'page' : undefined} title={isCollapsed ? item.label : undefined} onClick={item.onSelect}>
+                    {content}
+                  </a>
                 ) : (
-                  <button type="button" className="eds-sidebar-link" aria-current={item.current ? 'page' : undefined} title={isCollapsed ? item.label : undefined} onClick={item.onSelect}>{content}</button>
+                  <button type="button" className="eds-sidebar-link" aria-current={item.current ? 'page' : undefined} title={isCollapsed ? item.label : undefined} onClick={item.onSelect}>
+                    {content}
+                  </button>
                 )}
               </li>
             );

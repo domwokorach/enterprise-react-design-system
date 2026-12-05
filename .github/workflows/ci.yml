@@ -29,6 +29,8 @@ jobs:
         run: npm run tokens:sd
       - run: npm run typecheck
       - run: npm run lint
+      - name: Formatting (Prettier)
+        run: npm run format:check
       - name: Install Playwright Chromium (Vitest Storybook browser project)
         run: npx playwright install --with-deps chromium
       - name: Unit and component tests (Vitest, jsdom, axe-core) with coverage

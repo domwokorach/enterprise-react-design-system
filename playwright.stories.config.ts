@@ -12,5 +12,12 @@ export default defineConfig({
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   // vite.config.ts roots Vite at apps/showcase, so `vite preview --outDir storybook-static` looked in the wrong place.
   // scripts/serve-static.mjs resolves the directory from the repository root and fails fast on an incomplete build.
-  webServer: { command: 'node scripts/serve-static.mjs storybook-static 6007', url: 'http://127.0.0.1:6007/iframe.html', timeout: 30_000, reuseExistingServer: !process.env.CI, stdout: 'pipe', stderr: 'pipe' },
+  webServer: {
+    command: 'node scripts/serve-static.mjs storybook-static 6007',
+    url: 'http://127.0.0.1:6007/iframe.html',
+    timeout: 30_000,
+    reuseExistingServer: !process.env.CI,
+    stdout: 'pipe',
+    stderr: 'pipe',
+  },
 });

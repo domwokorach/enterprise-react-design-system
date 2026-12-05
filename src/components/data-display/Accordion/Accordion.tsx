@@ -51,7 +51,9 @@ export function Accordion({ type = 'single', value, defaultValue = [], onValueCh
       <Ctx.Provider value={{ base, open, toggle, headingLevel }}>
         {/* The group only listens to bubbling keys from its trigger buttons. */}
         {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
-        <div className={cx('eds-accordion', className)} onKeyDown={onKeyDown}>{children}</div>
+        <div className={cx('eds-accordion', className)} onKeyDown={onKeyDown}>
+          {children}
+        </div>
       </Ctx.Provider>
     </MotionScope>
   );
@@ -73,7 +75,9 @@ export function AccordionItem({ value, title, children, disabled }: AccordionIte
   const Heading = `h${headingLevel}` as const;
   // `hidden` removes closed panels from the accessibility tree and tab order once the close animation has finished.
   const [hidden, setHidden] = useState(!open);
-  useEffect(() => { if (open) setHidden(false); }, [open]);
+  useEffect(() => {
+    if (open) setHidden(false);
+  }, [open]);
   const ease = presets.state.ease;
   const transition = reduced
     ? { height: { duration: 0 }, opacity: { duration: tokens.duration.fast, ease } }
@@ -95,7 +99,9 @@ export function AccordionItem({ value, title, children, disabled }: AccordionIte
         initial={false}
         animate={open ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
         transition={transition}
-        onAnimationComplete={() => { if (!open) setHidden(true); }}
+        onAnimationComplete={() => {
+          if (!open) setHidden(true);
+        }}
       >
         <div className="eds-accordion-content">{children}</div>
       </m.div>

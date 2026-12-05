@@ -30,12 +30,19 @@ export function Field({ label, helperText, error, hideLabel, fieldId, helpId, er
         {required && <span aria-hidden="true"> *</span>}
       </label>
       {children}
-      {helperText && <span id={helpId} className="eds-field-help">{helperText}</span>}
+      {helperText && (
+        <span id={helpId} className="eds-field-help">
+          {helperText}
+        </span>
+      )}
       <div aria-live="polite" className="eds-field-error-region">
         {error && (
           <span id={errorId} className="eds-field-error">
             <Icon name="alert-circle" size={14} />
-            <span><span className="eds-sr-only">Error: </span>{error}</span>
+            <span>
+              <span className="eds-sr-only">Error: </span>
+              {error}
+            </span>
           </span>
         )}
       </div>
@@ -54,7 +61,15 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   const ids = useFieldIds(id, { helperText, error, 'aria-describedby': describedBy });
   return (
     <Field {...ids} label={label} helperText={helperText} error={error} hideLabel={hideLabel} required={required} className={className}>
-      <input {...rest} id={ids.fieldId} ref={ref} required={required} className={cx('eds-control', `eds-control--${size}`)} aria-invalid={error ? true : rest['aria-invalid']} aria-describedby={ids.describedby} />
+      <input
+        {...rest}
+        id={ids.fieldId}
+        ref={ref}
+        required={required}
+        className={cx('eds-control', `eds-control--${size}`)}
+        aria-invalid={error ? true : rest['aria-invalid']}
+        aria-describedby={ids.describedby}
+      />
     </Field>
   );
 });

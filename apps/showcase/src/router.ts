@@ -28,7 +28,7 @@ export const routes: RouteDef[] = [
   { path: '/modals', label: 'Modals', icon: 'archive', description: 'Modal and confirmation dialog behaviour, focus management and keyboard use.' },
 ];
 
-const parse = () => (window.location.hash.replace(/^#/, '').split('?')[0] || '/');
+const parse = () => window.location.hash.replace(/^#/, '').split('?')[0] || '/';
 
 export function useHashRoute(): string {
   const [path, setPath] = useState(parse);

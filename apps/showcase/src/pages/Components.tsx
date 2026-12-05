@@ -23,7 +23,9 @@ export function ComponentsPage() {
         sessionStorage.removeItem('eds-focus-component');
         document.getElementById(`component-${id}`)?.scrollIntoView();
       }
-    } catch { /* ignore */ }
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   return (
@@ -31,9 +33,17 @@ export function ComponentsPage() {
       <PageHeader title="Components" description="Every component with live, keyboard-operable examples." />
       <div className="toolbar" role="search" aria-label="Components">
         <TextField label="Search components" type="search" placeholder="Name, keyword or category" value={query} onChange={(e) => setQuery(e.target.value)} className="toolbar-search" />
-        <Select label="Category" options={categories.map((c) => ({ value: c, label: c }))} value={category} onChange={(e) => setCategory(e.target.value as 'All' | Category)} className="toolbar-select" />
+        <Select
+          label="Category"
+          options={categories.map((c) => ({ value: c, label: c }))}
+          value={category}
+          onChange={(e) => setCategory(e.target.value as 'All' | Category)}
+          className="toolbar-select"
+        />
       </div>
-      <p role="status" className="result-count">{results.length} of {registry.length} components</p>
+      <p role="status" className="result-count">
+        {results.length} of {registry.length} components
+      </p>
       {results.length === 0 ? (
         <p className="empty-state">No components match “{query}”. Try a different keyword such as “menu” or “loading”.</p>
       ) : (
@@ -42,11 +52,17 @@ export function ComponentsPage() {
             <section key={id} id={`component-${id}`} aria-labelledby={`component-${id}-title`} className="component-card">
               <header>
                 <h2 id={`component-${id}-title`}>{name}</h2>
-                <Badge tone="info" variant="outline" size="sm">{cat}</Badge>
+                <Badge tone="info" variant="outline" size="sm">
+                  {cat}
+                </Badge>
               </header>
               <p className="component-desc">{description}</p>
-              <p className="component-exports">Exports: <code>{exports.join(', ')}</code></p>
-              <div className="component-demo"><Demo /></div>
+              <p className="component-exports">
+                Exports: <code>{exports.join(', ')}</code>
+              </p>
+              <div className="component-demo">
+                <Demo />
+              </div>
             </section>
           ))}
         </div>

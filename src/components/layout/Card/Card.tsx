@@ -27,8 +27,14 @@ export function CardHeader({ title, subtitle, headingLevel = 3, actions, classNa
   return (
     <div {...rest} className={cx('eds-card-header', className)}>
       <div className="eds-card-heading">
-        <Typography variant="heading-xl" as={`h${headingLevel}`}>{title}</Typography>
-        {subtitle && <Typography variant="body-sm" tone="muted">{subtitle}</Typography>}
+        <Typography variant="heading-xl" as={`h${headingLevel}`}>
+          {title}
+        </Typography>
+        {subtitle && (
+          <Typography variant="body-sm" tone="muted">
+            {subtitle}
+          </Typography>
+        )}
       </div>
       {actions && <div className="eds-card-actions">{actions}</div>}
     </div>

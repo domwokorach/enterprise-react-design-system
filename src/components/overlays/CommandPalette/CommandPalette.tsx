@@ -86,11 +86,22 @@ export function CommandPalette({ open, onClose, commands, label = 'Command palet
   };
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const n = results.length;
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIndex((i) => (n ? (i + 1) % n : 0)); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIndex((i) => (n ? (i - 1 + n) % n : 0)); }
-    else if (e.key === 'Home' && e.ctrlKey) { e.preventDefault(); setActiveIndex(0); }
-    else if (e.key === 'End' && e.ctrlKey) { e.preventDefault(); setActiveIndex(Math.max(n - 1, 0)); }
-    else if (e.key === 'Enter') { e.preventDefault(); run(active); }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((i) => (n ? (i + 1) % n : 0));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((i) => (n ? (i - 1 + n) % n : 0));
+    } else if (e.key === 'Home' && e.ctrlKey) {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === 'End' && e.ctrlKey) {
+      e.preventDefault();
+      setActiveIndex(Math.max(n - 1, 0));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      run(active);
+    }
   };
 
   const stagger = tokens.component.commandPalette.itemStagger;
@@ -104,9 +115,17 @@ export function CommandPalette({ open, onClose, commands, label = 'Command palet
         aria-label={label}
         className="eds-command"
         onTransitionEnd={onTransitionEnd}
-        onCancel={(e) => { e.preventDefault(); onClose(); }}
-        onMouseDown={(e) => { downOnBackdrop.current = e.target === e.currentTarget; }}
-        onClick={(e) => { if (downOnBackdrop.current && e.target === e.currentTarget) onClose(); downOnBackdrop.current = false; }}
+        onCancel={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
+        onMouseDown={(e) => {
+          downOnBackdrop.current = e.target === e.currentTarget;
+        }}
+        onClick={(e) => {
+          if (downOnBackdrop.current && e.target === e.currentTarget) onClose();
+          downOnBackdrop.current = false;
+        }}
       >
         {present && (
           <div className="eds-command-panel">
@@ -129,7 +148,9 @@ export function CommandPalette({ open, onClose, commands, label = 'Command palet
                 onKeyDown={onKeyDown}
                 className="eds-command-input"
               />
-              <kbd className="eds-kbd" aria-hidden="true">Esc</kbd>
+              <kbd className="eds-kbd" aria-hidden="true">
+                Esc
+              </kbd>
             </div>
             <ul id={listId} role="listbox" aria-label="Commands" className="eds-command-list">
               <AnimatePresence mode="popLayout" initial={false}>
@@ -150,14 +171,24 @@ export function CommandPalette({ open, onClose, commands, label = 'Command palet
                   >
                     {c.icon && <Icon name={c.icon} size={18} />}
                     <span className="eds-command-label">{c.label}</span>
-                    {c.group && <span className="eds-command-group" aria-hidden="true">{c.group}</span>}
-                    {c.shortcut && <kbd className="eds-kbd" aria-hidden="true">{c.shortcut}</kbd>}
+                    {c.group && (
+                      <span className="eds-command-group" aria-hidden="true">
+                        {c.group}
+                      </span>
+                    )}
+                    {c.shortcut && (
+                      <kbd className="eds-kbd" aria-hidden="true">
+                        {c.shortcut}
+                      </kbd>
+                    )}
                   </m.li>
                 ))}
               </AnimatePresence>
             </ul>
             {results.length === 0 && <p className="eds-command-empty">{emptyMessage}</p>}
-            <div role="status" className="eds-sr-only">{results.length === 0 ? 'No results' : `${results.length} ${results.length === 1 ? 'result' : 'results'}`}</div>
+            <div role="status" className="eds-sr-only">
+              {results.length === 0 ? 'No results' : `${results.length} ${results.length === 1 ? 'result' : 'results'}`}
+            </div>
           </div>
         )}
       </dialog>

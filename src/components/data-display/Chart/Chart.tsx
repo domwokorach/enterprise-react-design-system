@@ -4,7 +4,10 @@ import { cx } from '@/utils/cx';
 import { MotionScope, useMotion } from '@/motion/MotionProvider';
 import { Button } from '@/components/actions/Button';
 
-export interface ChartDatum { label: string; value: number }
+export interface ChartDatum {
+  label: string;
+  value: number;
+}
 
 const MARGIN = { top: 12, right: 12, bottom: 28, left: 44 };
 const SERIES_COLORS = ['var(--eds-color-semantic-action)', 'var(--eds-color-semantic-green-solid)', 'var(--eds-color-semantic-purple-solid)', 'var(--eds-color-semantic-negative-solid)'];
@@ -57,15 +60,25 @@ function ChartFrame({ title, description, height, className, headers, rows, lege
   return (
     <figure className={cx('eds-chart', className)} aria-labelledby={`${id}-title`}>
       <figcaption className="eds-chart-head">
-        <span id={`${id}-title`} className="eds-chart-title">{title}</span>
-        <Button size="sm" variant="ghost" aria-expanded={table} aria-controls={`${id}-table`} onClick={() => setTable(!table)}>{table ? 'Hide data table' : 'View as table'}</Button>
+        <span id={`${id}-title`} className="eds-chart-title">
+          {title}
+        </span>
+        <Button size="sm" variant="ghost" aria-expanded={table} aria-controls={`${id}-table`} onClick={() => setTable(!table)}>
+          {table ? 'Hide data table' : 'View as table'}
+        </Button>
       </figcaption>
-      {description && <p id={`${id}-desc`} className="eds-chart-description">{description}</p>}
+      {description && (
+        <p id={`${id}-desc`} className="eds-chart-description">
+          {description}
+        </p>
+      )}
       {legend && legend.length > 1 && (
         <ul className="eds-chart-legend" aria-label="Legend">
           {legend.map((l) => (
             <li key={l.name}>
-              <svg width="28" height="10" aria-hidden="true"><line x1="1" x2="27" y1="5" y2="5" stroke={l.color} strokeWidth="3" strokeDasharray={l.dash} strokeLinecap="round" /></svg>
+              <svg width="28" height="10" aria-hidden="true">
+                <line x1="1" x2="27" y1="5" y2="5" stroke={l.color} strokeWidth="3" strokeDasharray={l.dash} strokeLinecap="round" />
+              </svg>
               {l.name}
             </li>
           ))}
@@ -80,7 +93,9 @@ function ChartFrame({ title, description, height, className, headers, rows, lege
                 return (
                   <g key={t}>
                     <line className="eds-chart-grid" x1={0} x2={plotW} y1={y} y2={y} />
-                    <text className="eds-chart-tick" x={-8} y={y} textAnchor="end" dominantBaseline="middle">{format(t)}</text>
+                    <text className="eds-chart-tick" x={-8} y={y} textAnchor="end" dominantBaseline="middle">
+                      {format(t)}
+                    </text>
                   </g>
                 );
               })}
@@ -92,8 +107,30 @@ function ChartFrame({ title, description, height, className, headers, rows, lege
       <div id={`${id}-table`} hidden={!table} className="eds-chart-table">
         <table className="eds-table eds-table--dense">
           <caption className="eds-sr-only">{title}</caption>
-          <thead><tr>{headers.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-          <tbody>{rows.map((r) => <tr key={String(r[0])}>{r.map((c, i) => (i === 0 ? <th key={i} scope="row">{c}</th> : <td key={i}>{c}</td>))}</tr>)}</tbody>
+          <thead>
+            <tr>
+              {headers.map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={String(r[0])}>
+                {r.map((c, i) =>
+                  i === 0 ? (
+                    <th key={i} scope="row">
+                      {c}
+                    </th>
+                  ) : (
+                    <td key={i}>{c}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
         </table>
       </div>
     </figure>
@@ -117,8 +154,14 @@ export function BarChart({ data, title, description, height = 260, valueFormat =
   return (
     <MotionScope>
       <ChartFrame
-        title={title} description={description} height={height} className={className} format={valueFormat} yMax={yMax}
-        headers={['Category', 'Value']} rows={data.map((d) => [d.label, valueFormat(d.value)])}
+        title={title}
+        description={description}
+        height={height}
+        className={className}
+        format={valueFormat}
+        yMax={yMax}
+        headers={['Category', 'Value']}
+        rows={data.map((d) => [d.label, valueFormat(d.value)])}
         render={({ plotW, plotH, yMax: max }) => {
           const band = plotW / Math.max(data.length, 1);
           const bw = Math.min(band * 0.6, 56);
@@ -131,12 +174,17 @@ export function BarChart({ data, title, description, height = 260, valueFormat =
                 return (
                   <g key={d.label}>
                     <m.rect
-                      className="eds-chart-bar" x={x} width={bw} rx={3}
+                      className="eds-chart-bar"
+                      x={x}
+                      width={bw}
+                      rx={3}
                       initial={reduced ? false : { y: plotH, height: 0 }}
                       animate={{ y: plotH - h, height: h }}
                       transition={reduced ? { duration: 0 } : { duration: c.drawDuration, delay: i * c.stagger, ease: presets.enter.ease }}
                     />
-                    <text className="eds-chart-tick" x={band * i + band / 2} y={plotH + 18} textAnchor="middle">{d.label}</text>
+                    <text className="eds-chart-tick" x={band * i + band / 2} y={plotH + 18} textAnchor="middle">
+                      {d.label}
+                    </text>
                   </g>
                 );
               })}
@@ -148,7 +196,10 @@ export function BarChart({ data, title, description, height = 260, valueFormat =
   );
 }
 
-export interface LineSeries { name: string; data: number[] }
+export interface LineSeries {
+  name: string;
+  data: number[];
+}
 export interface LineChartProps {
   series: LineSeries[];
   /** One label per data point. */
@@ -169,21 +220,38 @@ export function LineChart({ series, labels, title, description, height = 260, va
   return (
     <MotionScope>
       <ChartFrame
-        title={title} description={description} height={height} className={className} format={valueFormat} yMax={yMax} legend={legend}
-        headers={['Period', ...series.map((s) => s.name)]} rows={labels.map((l, i) => [l, ...series.map((s) => valueFormat(s.data[i] ?? 0))])}
+        title={title}
+        description={description}
+        height={height}
+        className={className}
+        format={valueFormat}
+        yMax={yMax}
+        legend={legend}
+        headers={['Period', ...series.map((s) => s.name)]}
+        rows={labels.map((l, i) => [l, ...series.map((s) => valueFormat(s.data[i] ?? 0))])}
         render={({ plotW, plotH, yMax: max }) => {
           const n = Math.max(labels.length - 1, 1);
-          const pt = (v: number, i: number) => [ (plotW * i) / n, plotH - (v / max) * plotH ] as const;
+          const pt = (v: number, i: number) => [(plotW * i) / n, plotH - (v / max) * plotH] as const;
           return (
             <>
               <line className="eds-chart-axis" x1={0} x2={plotW} y1={plotH} y2={plotH} />
-              {labels.map((l, i) => <text key={l} className="eds-chart-tick" x={(plotW * i) / n} y={plotH + 18} textAnchor={i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'}>{l}</text>)}
+              {labels.map((l, i) => (
+                <text key={l} className="eds-chart-tick" x={(plotW * i) / n} y={plotH + 18} textAnchor={i === 0 ? 'start' : i === labels.length - 1 ? 'end' : 'middle'}>
+                  {l}
+                </text>
+              ))}
               {series.map((s, si) => {
                 const d = s.data.map((v, i) => `${i === 0 ? 'M' : 'L'}${pt(v, i).join(' ')}`).join(' ');
                 return (
                   <m.path
-                    key={s.name} className="eds-chart-line" fill="none" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round"
-                    stroke={SERIES_COLORS[si % SERIES_COLORS.length]} strokeDasharray={DASHES[si % DASHES.length]}
+                    key={s.name}
+                    className="eds-chart-line"
+                    fill="none"
+                    strokeWidth={2.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    stroke={SERIES_COLORS[si % SERIES_COLORS.length]}
+                    strokeDasharray={DASHES[si % DASHES.length]}
                     initial={reduced ? false : { pathLength: 0, d }}
                     animate={{ pathLength: 1, d }}
                     transition={reduced ? { duration: 0 } : { duration: c.drawDuration, delay: si * c.stagger, ease: presets.enter.ease }}
