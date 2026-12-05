@@ -41,7 +41,7 @@ export function TokensPage() {
 
   return (
     <>
-      <PageHeader title="Token inspector" description="Search every design token. Values are generated from tokens/design.tokens.json." />
+      <PageHeader title="Design tokens" description="Search every design token. Values are generated from tokens/design.tokens.json." />
       <div className="toolbar" role="search" aria-label="Tokens">
         <TextField label="Search tokens" type="search" placeholder="e.g. action, space-4, #006fba" value={query} onChange={(e) => setQuery(e.target.value)} className="toolbar-search" />
         <Select

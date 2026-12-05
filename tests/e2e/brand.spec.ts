@@ -112,7 +112,7 @@ test.describe('responsive navigation with the logo', () => {
     await page.getByRole('button', { name: 'Navigation' }).click();
     const nav = page.getByRole('navigation', { name: 'Primary' });
     await expect(nav).toBeVisible();
-    await nav.getByRole('link', { name: 'Colors' }).click();
+    await nav.getByRole('link', { name: 'Colours' }).click();
     await expect(page).toHaveURL(/#\/colors$/);
     await expect(nav).toBeHidden();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

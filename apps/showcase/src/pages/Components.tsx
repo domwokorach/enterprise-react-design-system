@@ -2,6 +2,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Badge, Select, TextField } from '@/index';
 import { PageHeader } from '../components';
 import { registry, type Category } from '../registry';
+import { ComponentDocs } from '../componentDocs';
 
 const categories: ('All' | Category)[] = ['All', 'Actions', 'Forms', 'Feedback', 'Display', 'Overlays', 'Navigation', 'Data'];
 
@@ -63,6 +64,7 @@ export function ComponentsPage() {
               <div className="component-demo">
                 <Demo />
               </div>
+              <ComponentDocs exports={exports} />
             </section>
           ))}
         </div>

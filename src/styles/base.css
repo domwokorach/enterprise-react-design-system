@@ -36,3 +36,13 @@
   :root:not([data-motion='full']) { scroll-behavior: auto; }
 }
 :root[data-motion='reduced'] { scroll-behavior: auto; }
+
+/* Semantic icon colours. The default (no tone class) is currentColor. */
+.eds-icon--text { color: var(--eds-color-semantic-text); }
+.eds-icon--muted { color: var(--eds-color-semantic-muted); }
+.eds-icon--subtle { color: var(--eds-color-semantic-subtle); }
+.eds-icon--action { color: var(--eds-color-semantic-action); }
+.eds-icon--info { color: var(--eds-color-semantic-info-text); }
+.eds-icon--positive { color: var(--eds-color-semantic-positive-text); }
+.eds-icon--negative { color: var(--eds-color-semantic-negative-text); }
+.eds-icon--warning { color: var(--eds-color-semantic-warning-text); }

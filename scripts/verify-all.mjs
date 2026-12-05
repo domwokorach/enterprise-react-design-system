@@ -5,6 +5,9 @@ import { spawnSync } from 'node:child_process';
 const checks = [
   ['tokens', 'npm run tokens:check'],
   ['style-dictionary', 'npm run tokens:sd'],
+  ['icons', 'npm run icons:check'],
+  ['exports', 'npm run audit:exports:check'],
+  ['cycles', 'npm run audit:cycles'],
   ['typecheck', 'npm run typecheck'],
   ['lint', 'npm run lint'],
   ['format', 'npm run format:check'],

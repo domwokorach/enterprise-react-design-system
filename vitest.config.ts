@@ -23,7 +23,7 @@ export default defineConfig({
         extends: true,
         test: {
           environment: 'jsdom',
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}', 'apps/**/*.test.{ts,tsx}'],
           setupFiles: ['tests/fixtures/vitest.setup.ts'],
           css: false,
           restoreMocks: true,

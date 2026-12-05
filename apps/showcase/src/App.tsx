@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, CommandPalette, Icon, IconButton, Select, useCommandShortcut, useToast, type Command } from '@/index';
 import { BrandLogo } from '@/components/navigation/BrandLogo';
-import { routes, useHashRoute } from './router';
+import { routeGroups, routes, useHashRoute } from './router';
 import { useTheme, type ThemePreference } from './theme';
 import { Dashboard } from './pages/Dashboard';
 import { Gallery } from './pages/Gallery';
@@ -20,6 +20,12 @@ import { ThemingPage } from './pages/ThemingPage';
 import { TemplatesPage } from './pages/TemplatesPage';
 import { PatternsPage } from './pages/PatternsPage';
 import { ApiPage } from './pages/ApiPage';
+import { FoundationsPage } from './pages/FoundationsPage';
+import { IconsPage } from './pages/IconsPage';
+import { AccessibilityPage } from './pages/AccessibilityPage';
+import { InstallationPage } from './pages/InstallationPage';
+import { QualityPage } from './pages/QualityPage';
+import { ChangelogPage } from './pages/ChangelogPage';
 
 const pages: Record<string, () => JSX.Element> = {
   '/': Dashboard,
@@ -39,6 +45,12 @@ const pages: Record<string, () => JSX.Element> = {
   '/templates': TemplatesPage,
   '/patterns': PatternsPage,
   '/api': ApiPage,
+  '/foundations': FoundationsPage,
+  '/icons': IconsPage,
+  '/accessibility': AccessibilityPage,
+  '/installation': InstallationPage,
+  '/quality': QualityPage,
+  '/changelog': ChangelogPage,
 };
 
 const themeOptions = [
@@ -132,16 +144,27 @@ export function App() {
         <div className="app-nav-brand">
           <BrandLogo className="app-nav-logo" collapsed={navCollapsed} />
         </div>
-        <ul id="app-nav-list">
-          {routes.map((r) => (
-            <li key={r.path}>
-              <a href={`#${r.path}`} aria-current={r.path === path ? 'page' : undefined} title={navCollapsed ? r.label : undefined}>
-                <Icon name={r.icon} />
-                <span className="app-nav-label">{r.label}</span>
-              </a>
-            </li>
+        <div id="app-nav-list">
+          {routeGroups.map((group) => (
+            <div key={group} className="app-nav-section" role="group" aria-labelledby={`nav-group-${group.replace(/\s+/g, '-')}`}>
+              <h2 id={`nav-group-${group.replace(/\s+/g, '-')}`} className="app-nav-group">
+                {group}
+              </h2>
+              <ul>
+                {routes
+                  .filter((r) => r.group === group)
+                  .map((r) => (
+                    <li key={r.path}>
+                      <a href={`#${r.path}`} aria-current={r.path === path ? 'page' : undefined} title={navCollapsed ? r.label : undefined}>
+                        <Icon name={r.icon} />
+                        <span className="app-nav-label">{r.label}</span>
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
         <button
           type="button"
           className="app-nav-toggle"

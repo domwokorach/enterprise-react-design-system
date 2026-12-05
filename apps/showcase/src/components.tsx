@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Typography } from '@/index';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Button, Typography } from '@/index';
 
 /** Shared page heading. The h1 receives focus after route changes. */
 export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
@@ -40,4 +40,36 @@ export async function copyText(text: string): Promise<boolean> {
   } catch {
     return false;
   }
+}
+
+/** A code sample with a copy action. The result is announced politely, and the button label reverts after a moment. */
+export function CodeBlock({ code, label = 'code', language = 'tsx' }: { code: string; label?: string; language?: string }) {
+  const [copied, setCopied] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const timer = useRef<ReturnType<typeof setTimeout>>();
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return (
+    <div className="code-sample">
+      <div className="code-sample-bar">
+        <span className="code-sample-lang">{language}</span>
+        <Button
+          size="sm"
+          variant="ghost"
+          icon={copied === 'copied' ? 'check' : 'copy'}
+          onClick={async () => {
+            setCopied((await copyText(code)) ? 'copied' : 'failed');
+            clearTimeout(timer.current);
+            timer.current = setTimeout(() => setCopied('idle'), 2000);
+          }}
+        >
+          {copied === 'copied' ? 'Copied' : copied === 'failed' ? 'Copy failed' : `Copy ${label}`}
+        </Button>
+      </div>
+      <pre className="code-block" aria-label={`${label} example`}>
+        <code>{code}</code>
+      </pre>
+      <span role="status" className="eds-sr-only">
+        {copied === 'copied' ? `Copied ${label}` : copied === 'failed' ? 'Copy failed. Select the code and copy it manually.' : ''}
+      </span>
+    </div>
+  );
 }

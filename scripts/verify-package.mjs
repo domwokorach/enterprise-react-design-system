@@ -24,8 +24,8 @@ if (!tarball) {
   tarball = join(work, info.filename);
   const files = info.files.map((f) => f.path);
   check(
-    'tarball contains only dist, README and CHANGELOG',
-    files.every((f) => /^(dist\/|README\.md|CHANGELOG\.md|package\.json)/.test(f)),
+    'tarball contains only dist, README, CHANGELOG and the icon licence notice',
+    files.every((f) => /^(dist\/|README\.md|CHANGELOG\.md|NOTICE-icons\.md|package\.json)/.test(f)) && files.includes('NOTICE-icons.md'),
     `${files.length} files, ${(info.size / 1024).toFixed(0)} kB`,
   );
   check('tarball has no source maps, tests or stories', !files.some((f) => /\.(map|spec\.ts)$|stories|tests\//.test(f)));
@@ -109,6 +109,14 @@ createRoot(document.getElementById('root')!).render(<Button>Only a button</Butto
 `,
 );
 writeFileSync(
+  join(app, 'src/icon-only.tsx'),
+  `
+import { createRoot } from 'react-dom/client';
+import { SearchIcon } from '${NAME}';
+createRoot(document.getElementById('root')!).render(<SearchIcon label="Search" size="lg" tone="muted" />);
+`,
+);
+writeFileSync(
   join(app, 'src/optional.tsx'),
   `
 import { createRoot } from 'react-dom/client';
@@ -130,6 +138,7 @@ for (const [file, entry] of [
   ['index.html', 'main'],
   ['button.html', 'button-only'],
   ['optional.html', 'optional'],
+  ['icon.html', 'icon-only'],
 ])
   writeFileSync(
     join(app, file),
@@ -138,7 +147,8 @@ for (const [file, entry] of [
 writeFileSync(
   join(app, 'vite.config.mjs'),
   `import react from '@vitejs/plugin-react';
-export default ({ mode }) => ({ plugins: [react()], build: { outDir: mode === 'button' ? 'dist-button' : mode === 'optional' ? 'dist-optional' : 'dist-full', rollupOptions: { input: mode === 'button' ? 'button.html' : mode === 'optional' ? 'optional.html' : 'index.html' } } });`,
+const pages = { button: ['dist-button', 'button.html'], optional: ['dist-optional', 'optional.html'], icon: ['dist-icon', 'icon.html'] };
+export default ({ mode }) => ({ plugins: [react()], build: { outDir: (pages[mode] ?? ['dist-full'])[0], rollupOptions: { input: (pages[mode] ?? [, 'index.html'])[1] } } });`,
 );
 
 console.log('Type-checking the consumer…');
@@ -153,6 +163,7 @@ console.log('Building the consumer…');
 run('npx', ['vite', 'build', '--logLevel', 'error'], app);
 run('npx', ['vite', 'build', '--mode', 'button', '--logLevel', 'error'], app);
 run('npx', ['vite', 'build', '--mode', 'optional', '--logLevel', 'error'], app);
+run('npx', ['vite', 'build', '--mode', 'icon', '--logLevel', 'error'], app);
 const read = (dir, ext) =>
   readdirSync(join(app, dir, 'assets'))
     .filter((f) => f.endsWith(ext))
@@ -176,18 +187,64 @@ check(
 );
 check('core bundle stays free of optional effects and React Aria', !fullJs.includes('eds-fx-') && !read('dist-full', '.css').includes('eds-fx-') && !buttonJs.includes('eds-combobox'));
 
+// A named icon import must carry only its own path, not the other icons.
+const installed = join(app, 'node_modules', NAME);
+const glyphSource = readFileSync(join(installed, 'dist/icons/glyphs.generated.js'), 'utf8');
+const glyphs = Object.fromEntries([...glyphSource.matchAll(/export const (\w+)Glyph = '([^']*)'/g)].map((m) => [m[1], m[2]]));
+const iconJs = read('dist-icon', '.js');
+check(
+  'tree-shaking: importing SearchIcon keeps its glyph and drops the other icons',
+  Object.keys(glyphs).length > 150 && iconJs.includes(glyphs.search) && !iconJs.includes(glyphs.trash) && !iconJs.includes(glyphs.shoppingCart) && !iconJs.includes(glyphs.shieldCheck),
+  `${Object.keys(glyphs).length} glyphs, bundle ${(iconJs.length / 1024).toFixed(0)} kB`,
+);
+
+console.log('Verifying the public API of the compiled package…');
+const inventory = readFileSync(join(root, 'apps/showcase/src/inventory.generated.ts'), 'utf8');
+const expected = JSON.parse(/publicExports: [^=]*= (\[.*\]);/.exec(inventory)[1])
+  .filter((e) => e.kind !== 'type')
+  .map((e) => e.name)
+  .sort();
+writeFileSync(join(app, 'api.mjs'), `import * as api from '${NAME}'; console.log(JSON.stringify(Object.keys(api).sort()));`);
+const actual = JSON.parse(run('node', ['api.mjs'], app, { quiet: true }));
+const missing = expected.filter((n) => !actual.includes(n));
+const extra = actual.filter((n) => !expected.includes(n));
+check(
+  'runtime exports of the root module match the audited public API',
+  missing.length === 0 && extra.length === 0,
+  `${actual.length} exports${missing.length ? `; missing: ${missing.slice(0, 5)}` : ''}${extra.length ? `; unexpected: ${extra.slice(0, 5)}` : ''}`,
+);
+
+const installedPkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
+const targets = [];
+const collect = (v) => (typeof v === 'string' ? targets.push(v) : v && Object.values(v).forEach(collect));
+collect(installedPkg.exports);
+const unresolved = targets.filter((t) => !t.includes('*') && !existsSync(join(installed, t)));
+check('every file named in package.json "exports" exists in the tarball', unresolved.length === 0, unresolved.length ? unresolved.join(', ') : `${targets.length} targets`);
+
+writeFileSync(
+  join(app, 'entries.mjs'),
+  `for (const e of ['', '/tokens', '/aria', '/effects']) { const m = await import('${NAME}' + e); if (Object.keys(m).length === 0) { console.error('empty entry ' + e); process.exit(1); } }`,
+);
+try {
+  run('node', ['entries.mjs'], app);
+  check('each JavaScript entry point (., ./tokens, ./aria, ./effects) resolves and exports something in Node ESM', true);
+} catch {
+  check('each JavaScript entry point (., ./tokens, ./aria, ./effects) resolves and exports something in Node ESM', false);
+}
+
 console.log('Rendering on the server (Node ESM)…');
 writeFileSync(
   join(app, 'ssr.mjs'),
   `
 import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
-import { Button, TextField, Tabs, TabList, Tab, TabPanel } from '${NAME}';
+import { Button, TextField, Tabs, TabList, Tab, TabPanel, Icon, SearchIcon } from '${NAME}';
 const html = renderToString(createElement('div', null,
+  createElement(Icon, { name: 'search', label: 'Find' }), createElement(SearchIcon, { tone: 'muted' }),
   createElement(Button, { variant: 'primary' }, 'Save'),
   createElement(TextField, { label: 'Email', error: 'Required' }),
   createElement(Tabs, { defaultValue: 'a' }, createElement(TabList, { 'aria-label': 'x' }, createElement(Tab, { value: 'a' }, 'A')), createElement(TabPanel, { value: 'a' }, 'p'))));
-for (const s of ['eds-button--primary', 'aria-invalid="true"', 'role="tablist"']) if (!html.includes(s)) { console.error('missing ' + s); process.exit(1); }
+for (const s of ['eds-button--primary', 'aria-invalid="true"', 'role="tablist"', 'aria-label="Find"', 'eds-icon--muted']) if (!html.includes(s)) { console.error('missing ' + s); process.exit(1); }
 `,
 );
 try {

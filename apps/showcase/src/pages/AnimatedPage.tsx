@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  Badge,
   Button,
   Card,
   CardBody,
@@ -22,6 +23,7 @@ import {
   IconButton,
   type TableColumn,
 } from '@/index';
+import { animatedCoverage, type AnimatedCoverage } from '../animatedCoverage';
 import { PageHeader, Section } from '../components';
 import { AccordionDemo, AnimatedIconDemo, ChartsDemo, CommandDemo, DrawerDemo, PopoverDemo, ProgressDemo, SidebarDemo, SortableDemo, ToastDemo } from '../animated';
 import { people, type Person } from '../registry';
@@ -87,6 +89,22 @@ const Block = ({ id, title, description, children }: { id: string; title: string
     {children}
   </Section>
 );
+
+const coverageColumns: TableColumn<AnimatedCoverage>[] = [
+  { key: 'requested', header: 'Component', rowHeader: true, sortable: true },
+  {
+    key: 'status',
+    header: 'Where it lives',
+    sortable: true,
+    cell: (c) => (
+      <Badge tone={c.status === 'core' ? 'positive' : c.status === 'effects' ? 'purple' : 'neutral'} variant="soft">
+        {c.status === 'core' ? 'Core' : c.status === 'effects' ? 'Optional effects' : 'Not provided'}
+      </Badge>
+    ),
+  },
+  { key: 'exports', header: 'Exports', cell: (c) => (c.exports.length ? c.exports.map((e) => <code key={e}>{e} </code>) : 'None') },
+  { key: 'note', header: 'Notes' },
+];
 
 export function AnimatedPage() {
   return (
@@ -197,6 +215,13 @@ export function AnimatedPage() {
       </Block>
       <Block id="a-dnd" title="Drag and drop" description="Drag the handle with a pointer, or use the Move buttons. The drag engine loads on demand.">
         <SortableDemo />
+      </Block>
+      <Block
+        id="a-coverage"
+        title="Animated component coverage"
+        description="Animation is built into the core components, so there is a single implementation of each. Optional decorative effects live in the isolated ./effects entry."
+      >
+        <Table caption="Animated components and their exports" captionHidden dense columns={coverageColumns} rows={animatedCoverage} getRowKey={(c) => c.requested} />
       </Block>
     </>
   );

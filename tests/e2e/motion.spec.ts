@@ -299,7 +299,7 @@ test.describe('cleanup and responsiveness', () => {
       if (m.type() === 'error') errors.push(m.text());
     });
     await page.goto('/#/tokens');
-    await expect(page.locator('#page-title')).toHaveText('Token inspector');
+    await expect(page.locator('#page-title')).toHaveText('Design tokens');
     await page.waitForTimeout(400);
     expect(
       await page.evaluate(

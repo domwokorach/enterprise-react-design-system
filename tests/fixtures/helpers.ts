@@ -18,6 +18,12 @@ export const routes = [
   '/templates',
   '/patterns',
   '/api',
+  '/foundations',
+  '/icons',
+  '/accessibility',
+  '/installation',
+  '/quality',
+  '/changelog',
 ] as const;
 export type Theme = 'light' | 'dark';
 export const themes: Theme[] = ['light', 'dark'];

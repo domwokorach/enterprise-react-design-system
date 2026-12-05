@@ -31,7 +31,7 @@ test('mobile: navigation collapses behind a button and works', async ({ page }) 
 
 test('desktop: sidebar is visible and marks the current page', async ({ page }) => {
   await open(page, '/colors');
-  const link = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Colors' });
+  const link = page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Colours' });
   await expect(link).toHaveAttribute('aria-current', 'page');
 });
 
