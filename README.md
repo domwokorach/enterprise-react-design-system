@@ -1,6 +1,12 @@
 # Enterprise React Design System
 <img width="1740" height="941" alt="Screenshot 2026-12-05 at 20 49 50" src="https://github.com/user-attachments/assets/5f05f5a6-054f-4065-943d-38b046affd7e" />
 
+Development release candidate.
+
+Production publication is subject to successful quality gates, approved visual baselines and final release authorisation.
+<img width="1735" height="987" alt="Screenshot 2026-12-05 at 20 49 22" src="https://github.com/user-attachments/assets/c646d61c-1ab9-4b06-8e1c-ebf1cf059468" />
+<img width="1742" height="972" alt="Screenshot 2026-12-05 at 20 48 23" src="https://github.com/user-attachments/assets/4d03f9d8-e769-466b-8ef5-4aa69fa95452" />
+
 Accessible, token-driven React components (WCAG 2.2 AA target) with Storybook, Figma-ready variables, Playwright visual regression and a guarded npm release pipeline. The visual direction follows `reference/source.webp`.
 
 > **Status:** 36 components, 309 design tokens (including motion), light and dark themes, density modes, three brands and a token-driven motion system. See [docs/known-limitations.md](docs/known-limitations.md) for what is *not* verified (no live Figma library, Linux visual baselines pending, manual assistive-technology testing outstanding).
