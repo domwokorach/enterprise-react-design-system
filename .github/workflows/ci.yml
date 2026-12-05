@@ -1,13 +1,40 @@
-name: Design system CI
+name: CI
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.51.1-noble
 jobs:
-  verify:
+  quality:
+    name: Tokens, types, lint, build, package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Validate tokens (schema, baseline retention, contrast, generated files up to date)
+        run: npm run tokens:check
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
+      - name: Release validation (version, changelog)
+        run: npm run release:check
+      - name: Pack and verify in a clean consumer app
+        run: npm run verify:package
+      - run: npm pack --dry-run
+  test:
+    name: Interaction, keyboard, responsive and accessibility tests
     runs-on: ubuntu-latest
     container: mcr.microsoft.com/playwright:v1.51.1-noble
     steps:
@@ -15,26 +42,57 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install dependencies
-        run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
-      - run: npm run tokens:check
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm run build-storybook
+          cache: npm
+      - run: npm ci
       - run: npm test
-      - name: Require approved visual baselines
-        run: |
-          for name in desktop mobile modal; do
-            test -f "tests/__screenshots__/chromium/gallery.spec.ts/$name.png" || { echo "Missing $name baseline; run the baseline workflow and review the artifact."; exit 1; }
-          done
-      - run: npm run test:visual
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: playwright-report
           path: playwright-report/
           if-no-files-found: ignore
+  visual:
+    name: Visual regression
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Require reviewed Linux baselines
+        run: |
+          count=$(ls tests/__screenshots__/chromium/visual.spec.ts/*-linux.png 2>/dev/null | wc -l)
+          echo "Linux baselines: $count"
+          if [ "$count" -lt 28 ]; then
+            echo "::error::Missing Linux visual baselines. Run the 'Visual baselines' workflow, review the artifact, commit the images, and re-run."
+            exit 1
+          fi
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-diffs
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+  storybook:
+    name: Storybook build and story accessibility
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build-storybook
+      - run: npm run test:stories
       - uses: actions/upload-artifact@v4
         with:
-          name: storybook
+          name: storybook-static
           path: storybook-static/

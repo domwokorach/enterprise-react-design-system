@@ -1,0 +1,7 @@
+body, .sb-show-main, .docs-story { background: var(--eds-color-semantic-surface); color: var(--eds-color-semantic-text); }
+.sb-show-main { font-family: var(--eds-font-family-sans); }
+.sb-do, .sb-dont { padding: 12px 16px; border-radius: 4px; border: 1px solid; margin: 8px 0; }
+.sb-do { border-color: var(--eds-color-semantic-positive-border); background: var(--eds-color-semantic-positive-bg); color: var(--eds-color-semantic-positive-text); }
+.sb-dont { border-color: var(--eds-color-semantic-negative-border); background: var(--eds-color-semantic-negative-bg); color: var(--eds-color-semantic-negative-text); }
+.sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.sb-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }

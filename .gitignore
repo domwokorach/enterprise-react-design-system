@@ -1,8 +1,11 @@
 node_modules/
 dist/
+showcase-dist/
 storybook-static/
 playwright-report/
 test-results/
 *.tgz
 .env*
 !.env.example
+debug-storybook.log
+.DS_Store

@@ -1,4 +1,6 @@
-name: Generate candidate visual baselines
+name: Visual baselines
+# Generates CANDIDATE Linux baselines in the same container CI uses. Nothing is committed automatically:
+# download the artifact, review every image, then commit the approved files.
 on:
   workflow_dispatch:
 permissions:
@@ -12,7 +14,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          cache: npm
+      - run: npm ci
       - run: npm run test:visual:update
       - uses: actions/upload-artifact@v4
         with:

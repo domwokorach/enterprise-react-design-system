@@ -1,2 +1,0 @@
-# Approved snapshots
-No golden screenshots are included: the supplied design image is a reference, not a rendered baseline. Run the manual **Generate candidate visual baselines** workflow, inspect the artifact and commit the `chromium/gallery.spec.ts/*.png` images here. CI and publishing deliberately fail until all three are present. Review each subsequent update; do not automatically overwrite approved snapshots in CI.

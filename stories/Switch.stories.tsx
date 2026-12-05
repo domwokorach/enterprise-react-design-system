@@ -1,7 +1,10 @@
-import {useState} from 'react';
-import type {Meta,StoryObj} from '@storybook/react';
-import {Switch} from '../src';
-const meta={title:'Components/Switch',component:Switch,tags:['autodocs'],args:{label:'Notifications',checked:false,onChange:()=>{}}} satisfies Meta<typeof Switch>;
-export default meta;type Story=StoryObj<typeof meta>;
-function Interactive(args:React.ComponentProps<typeof Switch>){const [checked,setChecked]=useState(args.checked);return <Switch {...args} checked={checked} onChange={v=>{setChecked(v);args.onChange(v)}}/>}
-export const Off:Story={render:args=><Interactive key={String(args.checked)} {...args}/>};export const On:Story={...Off,args:{checked:true}};export const Disabled:Story={args:{disabled:true}};
+import type { Meta, StoryObj } from '@storybook/react';
+import { Switch } from '../src';
+const meta = { title: 'Components/Switch', component: Switch, tags: ['autodocs'], args: { label: 'Email notifications' } } satisfies Meta<typeof Switch>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Off: Story = {};
+export const On: Story = { args: { defaultChecked: true } };
+export const Disabled: Story = { args: { disabled: true } };
+export const LabelAtStart: Story = { args: { labelPosition: 'start', fullWidth: true, defaultChecked: true } };
+export const Focus: Story = { parameters: { pseudo: { focusVisible: true } } };

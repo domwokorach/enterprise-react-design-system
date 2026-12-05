@@ -1,0 +1,51 @@
+.eds-button {
+  --_h: var(--eds-component-button-height-md);
+  --_px: var(--eds-component-button-padding-x-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--eds-component-button-gap);
+  min-height: var(--_h);
+  padding: 0 var(--_px);
+  border: 1px solid var(--eds-color-semantic-border);
+  border-radius: var(--eds-component-button-radius);
+  background: var(--eds-color-semantic-surface);
+  color: var(--eds-color-semantic-text);
+  font: inherit;
+  font-size: var(--eds-font-size-md);
+  line-height: var(--eds-font-line-height-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--eds-motion-duration-fast) var(--eds-motion-easing-standard), border-color var(--eds-motion-duration-fast) var(--eds-motion-easing-standard);
+}
+.eds-button--sm { --_h: var(--eds-component-button-height-sm); --_px: var(--eds-component-button-padding-x-sm); font-size: var(--eds-font-size-sm); }
+.eds-button--lg { --_h: var(--eds-component-button-height-lg); --_px: var(--eds-component-button-padding-x-lg); font-size: var(--eds-font-size-lg); }
+.eds-button--full { display: flex; width: 100%; }
+.eds-button--icon { width: var(--_h); padding: 0; }
+
+.eds-button--secondary:hover:not(:disabled) { background: var(--eds-color-semantic-hover); }
+.eds-button--secondary:active:not(:disabled) { background: var(--eds-color-semantic-surface-strong); }
+
+.eds-button--subtle { background: var(--eds-color-semantic-surface-strong); }
+.eds-button--subtle:hover:not(:disabled) { background: color-mix(in srgb, var(--eds-color-semantic-surface-strong), var(--eds-color-semantic-text) 8%); }
+.eds-button--subtle:active:not(:disabled) { background: color-mix(in srgb, var(--eds-color-semantic-surface-strong), var(--eds-color-semantic-text) 16%); }
+
+.eds-button--primary { background: var(--eds-color-semantic-action); border-color: var(--eds-color-semantic-action); color: var(--eds-color-semantic-on-action); }
+.eds-button--primary:hover:not(:disabled) { background: var(--eds-color-semantic-action-hover); border-color: var(--eds-color-semantic-action-hover); }
+.eds-button--primary:active:not(:disabled) { background: var(--eds-color-semantic-action-pressed); border-color: var(--eds-color-semantic-action-pressed); }
+
+.eds-button--danger { background: var(--eds-color-semantic-negative-solid); border-color: var(--eds-color-semantic-negative-solid); color: var(--eds-color-semantic-on-negative); }
+.eds-button--danger:hover:not(:disabled) { background: var(--eds-color-semantic-negative-solid-hover); border-color: var(--eds-color-semantic-negative-solid-hover); }
+
+.eds-button--ghost { background: transparent; border-color: transparent; }
+.eds-button--ghost:hover:not(:disabled) { background: color-mix(in srgb, currentColor calc(var(--eds-opacity-hover) * 100%), transparent); }
+.eds-button--ghost:active:not(:disabled) { background: color-mix(in srgb, currentColor calc(var(--eds-opacity-pressed) * 100%), transparent); }
+
+.eds-button:disabled { cursor: not-allowed; opacity: var(--eds-opacity-disabled); }
+.eds-button--loading { cursor: progress; }
+.eds-button .eds-spinner { color: inherit; }
+
+@media (forced-colors: active) {
+  .eds-button { border-color: ButtonText; }
+  .eds-button:disabled { border-color: GrayText; }
+}

@@ -1,0 +1,19 @@
+// Copy to figma/code-connect/Button.figma.tsx, replace FIGMA_COMPONENT_URL with the node URL of the
+// published Figma "Button" component set, then run `npx figma connect publish`.
+// Property names must match the Figma component properties documented in figma/components.json.
+import figma from '@figma/code-connect';
+import { Button } from '../../src';
+
+figma.connect(Button, 'FIGMA_COMPONENT_URL', {
+  props: {
+    children: figma.string('Label'),
+    variant: figma.enum('Variant', { Primary: 'primary', Secondary: 'secondary', Subtle: 'subtle', Danger: 'danger', Ghost: 'ghost' }),
+    size: figma.enum('Size', { Small: 'sm', Medium: 'md', Large: 'lg' }),
+    disabled: figma.enum('State', { Disabled: true }),
+    loading: figma.enum('State', { Loading: true }),
+    icon: figma.boolean('Icon', { true: figma.instance('Leading icon') }),
+  },
+  example: ({ children, variant, size, disabled, loading }) => (
+    <Button variant={variant} size={size} disabled={disabled} loading={loading}>{children}</Button>
+  ),
+});

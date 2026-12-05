@@ -1,0 +1,15 @@
+// Copy to figma/code-connect/TextField.figma.tsx and replace FIGMA_COMPONENT_URL.
+import figma from '@figma/code-connect';
+import { TextField } from '../../src';
+
+figma.connect(TextField, 'FIGMA_COMPONENT_URL', {
+  props: {
+    label: figma.string('Label'),
+    placeholder: figma.string('Placeholder'),
+    helperText: figma.boolean('Helper text', { true: figma.string('Helper'), false: undefined }),
+    error: figma.boolean('Invalid', { true: figma.string('Error message'), false: undefined }),
+    required: figma.boolean('Required'),
+    disabled: figma.enum('State', { Disabled: true }),
+  },
+  example: (props) => <TextField {...props} />,
+});

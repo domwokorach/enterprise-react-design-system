@@ -1,9 +1,12 @@
-# Release and visual governance
+# Release process
 
-1. Install dependencies on Node 22, commit `package-lock.json`, then use `npm ci` for reproducible installs. The archive does not include a generated lockfile because the npm registry was not reachable at creation time.
-2. Replace `@your-org/enterprise-react-design-system` with a scope you own. The default access is `restricted`; for a public package change `publishConfig.access` to `public` deliberately. Choose a license and ensure you have rights to all assets.
-3. Generate visual baseline candidates using the manual GitHub workflow (or the same Playwright container locally), review all images and commit them. Use the same Linux container/browser/fonts for comparison. A screenshot change is a design-review decision.
-4. Run `npm run tokens:check`, `npm run typecheck`, `npm run build`, `npm run build-storybook`, `npm test`, and `npm run test:visual`. Review accessibility manually. `npm pack --dry-run` lists published files.
-5. Update version and changelog; commit to main. Configure GitHub environment `npm-production` with required reviewers and an npm granular access token scoped to the package under secret `NPM_TOKEN`. Run the Publish workflow with the exact version. It requires a lockfile and reviewed baselines. Package publication is never automatic on push.
+Versioning follows [SemVer](https://semver.org/): breaking API/token-name changes → major; new components/props/tokens → minor; fixes → patch. While `0.x`, minors may include breaking changes (call them out in the changelog).
 
-For local publishing after the checks, authenticate with `npm login`, then `npm publish`. This archive does not publish anything or provision a registry account.
+1. Make sure `main` is green (all CI jobs, including visual regression with reviewed Linux baselines).
+2. Update `CHANGELOG.md`: move items from `[Unreleased]` to a new `## [x.y.z] — date` section.
+3. `npm version <patch|minor|major> --no-git-tag-version`, commit, open a PR, merge.
+4. Locally: `npm run tokens:check && npm run typecheck && npm run lint && npm run build && npm test && npm run test:visual && npm run verify:package && npm run release:check -- --publish`.
+5. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`. The *Release* workflow re-runs CI, then waits for approval of the `npm-production` environment, then publishes with provenance.
+6. Create release notes from the changelog section.
+
+**Publishing requires explicit approval and authenticated credentials, and has not been performed.** To publish by hand instead: `npm login`, then `npm publish --access public` (only after replacing the placeholder scope and licence). `npm run release:check -- --publish` refuses the placeholder scope.

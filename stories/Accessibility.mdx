@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Guidelines/Accessibility" />
+
+# Accessibility
+
+Target: **WCAG 2.2 AA**. This is a target, not a certification: automated tools find only part of the issues.
+
+- Open the **Accessibility** panel under any story to run axe-core on it.
+- Use the toolbar to switch **Theme** (light/dark) and **Viewport** (mobile, tablet, desktop) and re-run.
+- Every colour pair in the semantic tokens is contrast-checked in both themes by `npm run tokens:check`.
+- Focus is always visible (2px ring, ≥ 3:1). Interactive targets are at least 24×24 CSS px (WCAG 2.5.8).
+- Motion is reduced under `prefers-reduced-motion`.
+
+See `docs/accessibility.md` in the repository for the manual checklist.
+
+<div className="sb-do"><strong>Do</strong> – Give icon-only buttons a label with IconButton.</div>
+<div className="sb-dont"><strong>Don't</strong> – Use a bare <code>&lt;Icon /&gt;</code> as the only content of a clickable element.</div>

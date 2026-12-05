@@ -1,0 +1,12 @@
+// Copy to figma/code-connect/Badge.figma.tsx and replace FIGMA_COMPONENT_URL.
+import figma from '@figma/code-connect';
+import { Badge } from '../../src';
+
+figma.connect(Badge, 'FIGMA_COMPONENT_URL', {
+  props: {
+    children: figma.string('Label'),
+    tone: figma.enum('Tone', { Neutral: 'neutral', Info: 'info', Positive: 'positive', Negative: 'negative', Warning: 'warning', Purple: 'purple' }),
+    variant: figma.enum('Style', { Soft: 'soft', Solid: 'solid', Outline: 'outline' }),
+  },
+  example: ({ children, tone, variant }) => <Badge tone={tone} variant={variant}>{children}</Badge>,
+});

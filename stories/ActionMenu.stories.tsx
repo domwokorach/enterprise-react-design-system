@@ -1,7 +1,7 @@
-import {useState} from 'react';
-import type {Meta,StoryObj} from '@storybook/react';
-import {ActionMenu} from '../src';
-const meta={title:'Components/ActionMenu',component:ActionMenu,tags:['autodocs'],args:{heading:'Menu Heading',items:[{label:'Support',icon:'settings',onSelect:()=>{}},{label:'Edit',icon:'edit',disabled:true,onSelect:()=>{}},{label:'Sign',icon:'edit',onSelect:()=>{}}]}} satisfies Meta<typeof ActionMenu>;
-export default meta;type Story=StoryObj<typeof meta>;
-function Example(args:React.ComponentProps<typeof ActionMenu>){const [selected,setSelected]=useState('Sign');return <ActionMenu {...args} items={args.items.map(item=>({...item,selected:selected===item.label,onSelect:()=>{setSelected(item.label);item.onSelect()}}))}/>}
-export const Interactive:Story={render:args=><Example {...args}/>};
+import type { Meta, StoryObj } from '@storybook/react';
+import { ActionMenu } from '../src';
+const noop = () => undefined;
+const meta = { title: 'Components/ActionMenu', component: ActionMenu, tags: ['autodocs'], args: { heading: 'Menu Heading', items: [{ label: 'Logout', icon: 'logout', onSelect: noop }, { label: 'Support', icon: 'settings', onSelect: noop }, { label: 'Edit', icon: 'edit', disabled: true, separatorBefore: true, onSelect: noop }, { label: 'Move', icon: 'move', onSelect: noop }, { label: 'Sign', icon: 'edit', selected: true, onSelect: noop }, { label: 'Delete', icon: 'trash', onSelect: noop }] } } satisfies Meta<typeof ActionMenu>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default: Story = {};

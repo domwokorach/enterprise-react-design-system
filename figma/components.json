@@ -1,0 +1,604 @@
+{
+  "$comment": "Hand-maintained mapping from React components to Figma component properties. No Figma file or component IDs are recorded because no Figma library has been published from this repository.",
+  "figmaLibrary": null,
+  "components": [
+    {
+      "name": "Button",
+      "storybook": "Components/Button",
+      "reactExports": [
+        "Button",
+        "IconButton"
+      ],
+      "figmaVariantProperties": {
+        "Variant": [
+          "Primary",
+          "Secondary",
+          "Subtle",
+          "Danger",
+          "Ghost"
+        ],
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Pressed",
+          "Disabled",
+          "Loading"
+        ],
+        "Leading icon": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Horizontal, hug contents, centre/centre, gap component.button.gap, padding-x component.button.padding-x-*, min-height component.button.height-*",
+      "tokens": "component.button.*, color.semantic.action*, radius.sm"
+    },
+    {
+      "name": "Icon",
+      "storybook": "Components/Icon",
+      "reactExports": [
+        "Icon"
+      ],
+      "figmaVariantProperties": {
+        "Name": [
+          "one variant per icon name"
+        ],
+        "Size": [
+          "16",
+          "20",
+          "24"
+        ]
+      },
+      "autoLayout": "Fixed square, no padding; vector uses currentColor via fill variable",
+      "tokens": "color.semantic.text"
+    },
+    {
+      "name": "TextField",
+      "storybook": "Components/TextField",
+      "reactExports": [
+        "TextField"
+      ],
+      "figmaVariantProperties": {
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ],
+        "Invalid": [
+          "boolean"
+        ],
+        "Required": [
+          "boolean"
+        ],
+        "Helper text": [
+          "boolean"
+        ],
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      },
+      "autoLayout": "Vertical, fill container, gap component.field.gap; input row horizontal, padding-x component.field.padding-x, min-height component.field.height",
+      "tokens": "component.field.*, color.semantic.border, negative-*"
+    },
+    {
+      "name": "TextArea",
+      "storybook": "Components/TextArea",
+      "reactExports": [
+        "TextArea"
+      ],
+      "figmaVariantProperties": {
+        "State": [
+          "Default",
+          "Focus",
+          "Disabled"
+        ],
+        "Invalid": [
+          "boolean"
+        ],
+        "Required": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Vertical, fill container, gap component.field.gap",
+      "tokens": "component.field.*"
+    },
+    {
+      "name": "Checkbox",
+      "storybook": "Components/Checkbox",
+      "reactExports": [
+        "Checkbox"
+      ],
+      "figmaVariantProperties": {
+        "Checked": [
+          "Unchecked",
+          "Checked",
+          "Indeterminate"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ],
+        "Invalid": [
+          "boolean"
+        ],
+        "Description": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Horizontal, hug height, gap 10, top-aligned box",
+      "tokens": "component.checkbox.*, color.semantic.action"
+    },
+    {
+      "name": "RadioButton",
+      "storybook": "Components/RadioButton",
+      "reactExports": [
+        "RadioButton",
+        "RadioGroup"
+      ],
+      "figmaVariantProperties": {
+        "Checked": [
+          "boolean"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ],
+        "Description": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Horizontal, gap 10; RadioGroup is vertical (or horizontal) with gap 8",
+      "tokens": "component.checkbox.size, color.semantic.action"
+    },
+    {
+      "name": "Select",
+      "storybook": "Components/Select",
+      "reactExports": [
+        "Select"
+      ],
+      "figmaVariantProperties": {
+        "State": [
+          "Default",
+          "Focus",
+          "Disabled"
+        ],
+        "Invalid": [
+          "boolean"
+        ],
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      },
+      "autoLayout": "Same as TextField with trailing chevron icon",
+      "tokens": "component.field.*"
+    },
+    {
+      "name": "Switch",
+      "storybook": "Components/Switch",
+      "reactExports": [
+        "Switch"
+      ],
+      "figmaVariantProperties": {
+        "Checked": [
+          "boolean"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ],
+        "Label position": [
+          "End",
+          "Start"
+        ]
+      },
+      "autoLayout": "Horizontal, gap 10, centre aligned; track 38x24, thumb 18, padding 3",
+      "tokens": "component.switch.*, color.semantic.control-*"
+    },
+    {
+      "name": "Message",
+      "storybook": "Components/Message",
+      "reactExports": [
+        "Message"
+      ],
+      "figmaVariantProperties": {
+        "Tone": [
+          "Neutral",
+          "Info",
+          "Positive",
+          "Negative",
+          "Warning"
+        ]
+      },
+      "autoLayout": "Horizontal, fill container, gap 12, padding component.message.padding, top-aligned icon",
+      "tokens": "component.message.*, color.semantic.*-bg/-border/-text"
+    },
+    {
+      "name": "Alert",
+      "storybook": "Components/Alert",
+      "reactExports": [
+        "Alert"
+      ],
+      "figmaVariantProperties": {
+        "Tone": [
+          "Neutral",
+          "Info",
+          "Positive",
+          "Negative",
+          "Warning"
+        ],
+        "Dismissible": [
+          "boolean"
+        ],
+        "Actions": [
+          "boolean"
+        ],
+        "Title": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Horizontal, fill container, gap 12, padding 12/14, 4px start border",
+      "tokens": "color.semantic.*"
+    },
+    {
+      "name": "Avatar",
+      "storybook": "Components/Avatar",
+      "reactExports": [
+        "Avatar"
+      ],
+      "figmaVariantProperties": {
+        "Tone": [
+          "Neutral",
+          "Blue",
+          "Pale"
+        ],
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "Content": [
+          "Initials",
+          "Icon",
+          "Image"
+        ]
+      },
+      "autoLayout": "Fixed square, centre/centre, corner radius full",
+      "tokens": "component.avatar.size-*, radius.full"
+    },
+    {
+      "name": "Badge",
+      "storybook": "Components/Badge",
+      "reactExports": [
+        "Badge"
+      ],
+      "figmaVariantProperties": {
+        "Tone": [
+          "Neutral",
+          "Info",
+          "Positive",
+          "Negative",
+          "Warning",
+          "Purple"
+        ],
+        "Style": [
+          "Soft",
+          "Solid",
+          "Outline"
+        ],
+        "Size": [
+          "Small",
+          "Medium"
+        ]
+      },
+      "autoLayout": "Horizontal, hug contents, padding 2/8, radius full",
+      "tokens": "color.semantic.*"
+    },
+    {
+      "name": "Label",
+      "storybook": "Components/Label",
+      "reactExports": [
+        "Label"
+      ],
+      "figmaVariantProperties": {
+        "Tone": [
+          "Blue",
+          "Green",
+          "Purple"
+        ],
+        "Appearance": [
+          "Solid",
+          "Soft"
+        ],
+        "Dot": [
+          "Filled",
+          "Hollow"
+        ],
+        "Count": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Horizontal, hug contents, gap 8, padding 6/10",
+      "tokens": "color.semantic.*"
+    },
+    {
+      "name": "Surface",
+      "storybook": "Components/Surface",
+      "reactExports": [
+        "Surface"
+      ],
+      "figmaVariantProperties": {
+        "Subtle": [
+          "boolean"
+        ],
+        "Padding": [
+          "None",
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "Elevation": [
+          "Flat",
+          "Raised",
+          "Overlay"
+        ]
+      },
+      "autoLayout": "Vertical, fill container, padding by variant",
+      "tokens": "color.semantic.surface*, shadow.*"
+    },
+    {
+      "name": "Card",
+      "storybook": "Components/Card",
+      "reactExports": [
+        "Card",
+        "CardHeader",
+        "CardBody",
+        "CardFooter"
+      ],
+      "figmaVariantProperties": {
+        "Elevation": [
+          "Flat",
+          "Raised"
+        ],
+        "Footer": [
+          "boolean"
+        ],
+        "Actions": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Vertical, fill container, no gap; header/body/footer each horizontal or vertical with padding component.card.padding",
+      "tokens": "component.card.*"
+    },
+    {
+      "name": "Tooltip",
+      "storybook": "Components/Tooltip",
+      "reactExports": [
+        "Tooltip"
+      ],
+      "figmaVariantProperties": {
+        "Placement": [
+          "Top",
+          "Bottom",
+          "Left",
+          "Right"
+        ]
+      },
+      "autoLayout": "Vertical, hug contents, padding 6/8, max width component.tooltip.max-width",
+      "tokens": "color.semantic.tooltip-*"
+    },
+    {
+      "name": "ActionMenu",
+      "storybook": "Components/ActionMenu",
+      "reactExports": [
+        "ActionMenu"
+      ],
+      "figmaVariantProperties": {},
+      "autoLayout": "Vertical, fixed width component.menu.width, item min-height component.menu.item-height; item states Default/Hover/Selected/Disabled",
+      "tokens": "component.menu.*, shadow.md"
+    },
+    {
+      "name": "Dropdown",
+      "storybook": "Components/Dropdown",
+      "reactExports": [
+        "Dropdown"
+      ],
+      "figmaVariantProperties": {
+        "Open": [
+          "boolean"
+        ],
+        "Align": [
+          "Start",
+          "End"
+        ],
+        "Variant": [
+          "Secondary",
+          "Primary",
+          "Ghost"
+        ]
+      },
+      "autoLayout": "Trigger is a Button; menu reuses ActionMenu items, absolutely positioned 4px below trigger",
+      "tokens": "as Button + ActionMenu"
+    },
+    {
+      "name": "Modal",
+      "storybook": "Components/Modal",
+      "reactExports": [
+        "Modal",
+        "ModalFrame"
+      ],
+      "figmaVariantProperties": {
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "Description": [
+          "boolean"
+        ],
+        "Footer": [
+          "boolean"
+        ]
+      },
+      "autoLayout": "Vertical, fixed width component.modal.width; header horizontal space-between, body padding 16, footer horizontal end-aligned gap 8",
+      "tokens": "component.modal.*, shadow.lg, color.semantic.overlay"
+    },
+    {
+      "name": "Dialog",
+      "storybook": "Components/Dialog",
+      "reactExports": [
+        "Dialog"
+      ],
+      "figmaVariantProperties": {
+        "Tone": [
+          "Default",
+          "Danger"
+        ]
+      },
+      "autoLayout": "As Modal (small); two footer buttons",
+      "tokens": "as Modal"
+    },
+    {
+      "name": "Tabs",
+      "storybook": "Components/Tabs",
+      "reactExports": [
+        "Tabs",
+        "TabList",
+        "TabPanel",
+        "Tab"
+      ],
+      "figmaVariantProperties": {
+        "Selected": [
+          "boolean"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ]
+      },
+      "autoLayout": "TabList horizontal, gap 4, bottom border; Tab padding 8/16 min-height 40",
+      "tokens": "color.semantic.action, divider"
+    },
+    {
+      "name": "Table",
+      "storybook": "Components/Table",
+      "reactExports": [
+        "Table"
+      ],
+      "figmaVariantProperties": {
+        "Density": [
+          "Default",
+          "Dense"
+        ],
+        "Striped": [
+          "boolean"
+        ],
+        "Sorted column": [
+          "None",
+          "Ascending",
+          "Descending"
+        ]
+      },
+      "autoLayout": "Vertical table; rows horizontal fill; cell padding component.table.*",
+      "tokens": "component.table.*"
+    },
+    {
+      "name": "Typography",
+      "storybook": "Components/Typography",
+      "reactExports": [
+        "Typography"
+      ],
+      "figmaVariantProperties": {
+        "Variant": [
+          "Display",
+          "Heading 4xl",
+          "Heading 3xl",
+          "Heading 2xl",
+          "Heading xl",
+          "Body lg",
+          "Body md",
+          "Body sm",
+          "Caption"
+        ],
+        "Tone": [
+          "Default",
+          "Muted",
+          "Info",
+          "Positive",
+          "Negative",
+          "Warning"
+        ]
+      },
+      "autoLayout": "Text layer using the Typography/* text style (figma/styles.json)",
+      "tokens": "type.*"
+    },
+    {
+      "name": "Spinner",
+      "storybook": "Components/Spinner",
+      "reactExports": [
+        "Spinner"
+      ],
+      "figmaVariantProperties": {
+        "Size": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      },
+      "autoLayout": "Fixed square, arc stroke uses action fill",
+      "tokens": "color.semantic.action"
+    },
+    {
+      "name": "Skeleton",
+      "storybook": "Components/Skeleton",
+      "reactExports": [
+        "Skeleton"
+      ],
+      "figmaVariantProperties": {
+        "Variant": [
+          "Text",
+          "Rect",
+          "Circle"
+        ]
+      },
+      "autoLayout": "Fill container or fixed size",
+      "tokens": "color.semantic.skeleton"
+    },
+    {
+      "name": "Pagination",
+      "storybook": "Components/Pagination",
+      "reactExports": [
+        "Pagination"
+      ],
+      "figmaVariantProperties": {
+        "Current": [
+          "boolean"
+        ],
+        "State": [
+          "Default",
+          "Hover",
+          "Focus",
+          "Disabled"
+        ]
+      },
+      "autoLayout": "Horizontal, gap 4; page button min 34x34",
+      "tokens": "component.button.height-md"
+    }
+  ]
+}

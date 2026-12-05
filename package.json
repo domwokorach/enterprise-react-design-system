@@ -1,26 +1,43 @@
 {
   "name": "@your-org/enterprise-react-design-system",
-  "version": "0.1.0",
-  "description": "Accessible React component library inspired by the supplied enterprise UI reference",
+  "version": "0.2.0",
+  "description": "Accessible, token-driven React component library (WCAG 2.2 AA target) with Storybook, Figma variables and Playwright visual regression.",
+  "keywords": [
+    "react",
+    "design-system",
+    "components",
+    "design-tokens",
+    "accessibility",
+    "typescript",
+    "storybook"
+  ],
   "type": "module",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=22"
   },
   "main": "./dist/index.js",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
     "./styles.css": "./dist/styles.css",
     "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./figma/*": "./dist/figma/*",
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -32,13 +49,21 @@
     "tokens": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/build-tokens.mjs --check",
     "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
-    "build": "npm run tokens && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "lint": "eslint .",
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && npm run tokens && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "build:showcase": "vite build",
     "test": "playwright test --grep-invert @visual",
+    "test:a11y": "playwright test --grep @a11y",
     "test:visual": "playwright test --grep @visual",
     "test:visual:update": "playwright test --grep @visual --update-snapshots",
+    "test:stories": "playwright test -c playwright.stories.config.ts",
+    "verify:package": "node scripts/verify-package.mjs",
+    "release:check": "node scripts/release-check.mjs",
     "prepack": "npm run build"
   },
   "peerDependencies": {
@@ -46,20 +71,30 @@
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "@types/react": "^18.3.0",
-    "@types/react-dom": "^18.3.0",
-    "typescript": "~5.7.3",
-    "vite": "^5.4.0",
-    "@vitejs/plugin-react": "^4.3.0",
-    "storybook": "8.6.14",
+    "@axe-core/playwright": "^4.10.2",
+    "@eslint/js": "^9.17.0",
+    "@playwright/test": "1.51.1",
+    "@storybook/addon-a11y": "8.6.14",
+    "@storybook/addon-essentials": "8.6.14",
     "@storybook/react": "8.6.14",
     "@storybook/react-vite": "8.6.14",
-    "@storybook/addon-essentials": "8.6.14",
-    "@storybook/addon-a11y": "8.6.14",
-    "@playwright/test": "1.51.1",
-    "@axe-core/playwright": "^4.10.2",
-    "@types/node": "^22.0.0"
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "globals": "^15.14.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "storybook": "8.6.14",
+    "storybook-addon-pseudo-states": "^4.0.3",
+    "typescript": "~5.7.3",
+    "typescript-eslint": "^8.19.0",
+    "vite": "^5.4.0"
+  },
+  "overrides": {
+    "playwright-core": "1.51.1"
   }
 }

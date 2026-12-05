@@ -1,0 +1,345 @@
+{
+  "$description": "Snapshot of the original 85 tokens (light values, resolved). `npm run tokens:check` fails if any token is removed, retyped or changes value. Update deliberately in a reviewed change.",
+  "tokens": {
+    "color.neutral.0": {
+      "type": "color",
+      "value": "#ffffff"
+    },
+    "color.neutral.100": {
+      "type": "color",
+      "value": "#f7f8fa"
+    },
+    "color.neutral.200": {
+      "type": "color",
+      "value": "#f1f2f4"
+    },
+    "color.neutral.300": {
+      "type": "color",
+      "value": "#e3e5e8"
+    },
+    "color.neutral.400": {
+      "type": "color",
+      "value": "#cdd1d8"
+    },
+    "color.neutral.500": {
+      "type": "color",
+      "value": "#9da4af"
+    },
+    "color.neutral.600": {
+      "type": "color",
+      "value": "#6d7785"
+    },
+    "color.neutral.700": {
+      "type": "color",
+      "value": "#4b5563"
+    },
+    "color.neutral.800": {
+      "type": "color",
+      "value": "#303b49"
+    },
+    "color.neutral.900": {
+      "type": "color",
+      "value": "#1d2836"
+    },
+    "color.neutral.1000": {
+      "type": "color",
+      "value": "#111827"
+    },
+    "color.blue.0": {
+      "type": "color",
+      "value": "#ffffff"
+    },
+    "color.blue.100": {
+      "type": "color",
+      "value": "#e5f5fc"
+    },
+    "color.blue.200": {
+      "type": "color",
+      "value": "#b7e3fa"
+    },
+    "color.blue.300": {
+      "type": "color",
+      "value": "#8bd0f8"
+    },
+    "color.blue.400": {
+      "type": "color",
+      "value": "#5bb9f3"
+    },
+    "color.blue.500": {
+      "type": "color",
+      "value": "#2d9fec"
+    },
+    "color.blue.600": {
+      "type": "color",
+      "value": "#008fe8"
+    },
+    "color.blue.700": {
+      "type": "color",
+      "value": "#0076c7"
+    },
+    "color.blue.800": {
+      "type": "color",
+      "value": "#005fa3"
+    },
+    "color.blue.900": {
+      "type": "color",
+      "value": "#004b83"
+    },
+    "color.blue.1000": {
+      "type": "color",
+      "value": "#003968"
+    },
+    "color.green.0": {
+      "type": "color",
+      "value": "#ffffff"
+    },
+    "color.green.100": {
+      "type": "color",
+      "value": "#ebfaef"
+    },
+    "color.green.200": {
+      "type": "color",
+      "value": "#c5efd0"
+    },
+    "color.green.300": {
+      "type": "color",
+      "value": "#a2e9b4"
+    },
+    "color.green.400": {
+      "type": "color",
+      "value": "#7fda93"
+    },
+    "color.green.500": {
+      "type": "color",
+      "value": "#54cb72"
+    },
+    "color.green.600": {
+      "type": "color",
+      "value": "#31b956"
+    },
+    "color.green.700": {
+      "type": "color",
+      "value": "#159641"
+    },
+    "color.green.800": {
+      "type": "color",
+      "value": "#117638"
+    },
+    "color.green.900": {
+      "type": "color",
+      "value": "#125a32"
+    },
+    "color.green.1000": {
+      "type": "color",
+      "value": "#10472b"
+    },
+    "color.semantic.text": {
+      "type": "color",
+      "value": "#111827"
+    },
+    "color.semantic.muted": {
+      "type": "color",
+      "value": "#525d6a"
+    },
+    "color.semantic.surface": {
+      "type": "color",
+      "value": "#ffffff"
+    },
+    "color.semantic.subtle": {
+      "type": "color",
+      "value": "#f7f8fa"
+    },
+    "color.semantic.border": {
+      "type": "color",
+      "value": "#858d98"
+    },
+    "color.semantic.action": {
+      "type": "color",
+      "value": "#006fba"
+    },
+    "color.semantic.action-hover": {
+      "type": "color",
+      "value": "#005b99"
+    },
+    "color.semantic.action-pressed": {
+      "type": "color",
+      "value": "#004b83"
+    },
+    "color.semantic.on-action": {
+      "type": "color",
+      "value": "#ffffff"
+    },
+    "color.semantic.focus": {
+      "type": "color",
+      "value": "#0076c7"
+    },
+    "color.semantic.info-bg": {
+      "type": "color",
+      "value": "#e5f5fc"
+    },
+    "color.semantic.info-border": {
+      "type": "color",
+      "value": "#83bedf"
+    },
+    "color.semantic.info-text": {
+      "type": "color",
+      "value": "#064c77"
+    },
+    "color.semantic.positive-bg": {
+      "type": "color",
+      "value": "#ebfaef"
+    },
+    "color.semantic.positive-border": {
+      "type": "color",
+      "value": "#89c89b"
+    },
+    "color.semantic.positive-text": {
+      "type": "color",
+      "value": "#125a32"
+    },
+    "color.semantic.negative-bg": {
+      "type": "color",
+      "value": "#fcebec"
+    },
+    "color.semantic.negative-border": {
+      "type": "color",
+      "value": "#d9989c"
+    },
+    "color.semantic.negative-text": {
+      "type": "color",
+      "value": "#90262c"
+    },
+    "color.semantic.warning-bg": {
+      "type": "color",
+      "value": "#fff9e6"
+    },
+    "color.semantic.warning-border": {
+      "type": "color",
+      "value": "#e2c66c"
+    },
+    "color.semantic.warning-text": {
+      "type": "color",
+      "value": "#79520a"
+    },
+    "color.semantic.purple-bg": {
+      "type": "color",
+      "value": "#eed2f5"
+    },
+    "color.semantic.purple-text": {
+      "type": "color",
+      "value": "#632374"
+    },
+    "color.semantic.purple-solid": {
+      "type": "color",
+      "value": "#9030a5"
+    },
+    "color.semantic.green-solid": {
+      "type": "color",
+      "value": "#167b3c"
+    },
+    "space.0": {
+      "type": "dimension",
+      "value": "0px"
+    },
+    "space.1": {
+      "type": "dimension",
+      "value": "4px"
+    },
+    "space.2": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "space.3": {
+      "type": "dimension",
+      "value": "12px"
+    },
+    "space.4": {
+      "type": "dimension",
+      "value": "16px"
+    },
+    "space.5": {
+      "type": "dimension",
+      "value": "20px"
+    },
+    "space.6": {
+      "type": "dimension",
+      "value": "24px"
+    },
+    "space.7": {
+      "type": "dimension",
+      "value": "32px"
+    },
+    "space.8": {
+      "type": "dimension",
+      "value": "40px"
+    },
+    "space.9": {
+      "type": "dimension",
+      "value": "48px"
+    },
+    "space.10": {
+      "type": "dimension",
+      "value": "64px"
+    },
+    "radius.sm": {
+      "type": "dimension",
+      "value": "2px"
+    },
+    "radius.md": {
+      "type": "dimension",
+      "value": "4px"
+    },
+    "radius.lg": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "font.size.sm": {
+      "type": "dimension",
+      "value": "12px"
+    },
+    "font.size.md": {
+      "type": "dimension",
+      "value": "14px"
+    },
+    "font.size.lg": {
+      "type": "dimension",
+      "value": "16px"
+    },
+    "font.size.xl": {
+      "type": "dimension",
+      "value": "18px"
+    },
+    "font.size.2xl": {
+      "type": "dimension",
+      "value": "22px"
+    },
+    "font.size.3xl": {
+      "type": "dimension",
+      "value": "28px"
+    },
+    "font.size.4xl": {
+      "type": "dimension",
+      "value": "34px"
+    },
+    "font.size.display": {
+      "type": "dimension",
+      "value": "64px"
+    },
+    "font.weight.regular": {
+      "type": "number",
+      "value": 400
+    },
+    "font.weight.medium": {
+      "type": "number",
+      "value": 500
+    },
+    "font.weight.semibold": {
+      "type": "number",
+      "value": 600
+    },
+    "font.weight.bold": {
+      "type": "number",
+      "value": 700
+    }
+  }
+}

@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Guidelines/Using the design system" />
+
+# Using the design system
+
+Install the package and import the stylesheet once:
+
+```tsx
+import '@your-org/enterprise-react-design-system/styles.css';
+import { Button, TextField } from '@your-org/enterprise-react-design-system';
+```
+
+Set `data-theme="light"` or `data-theme="dark"` on `<html>` (or any container). With no attribute the theme follows the operating system.
+
+## Principles
+
+1. **Semantic first.** Use semantic tokens (`--eds-color-semantic-*`) in your own CSS, never primitives or raw hex.
+2. **Native first.** Components wrap native elements (`button`, `input`, `select`, `dialog`) so keyboard and assistive technology support comes for free.
+3. **Names are required.** Every control needs a visible label or an explicit accessible name.
+
+<div className="sb-do"><strong>Do</strong> – Use one primary Button per view and describe the outcome: “Save changes”.</div>
+<div className="sb-dont"><strong>Don't</strong> – Use several primary buttons side by side, or labels such as “Click here”.</div>
+
+<div className="sb-do"><strong>Do</strong> – Show errors as text next to the field, linked with <code>aria-describedby</code> (TextField does this for you).</div>
+<div className="sb-dont"><strong>Don't</strong> – Signal an error with colour alone, or with placeholder text.</div>
+
+<div className="sb-do"><strong>Do</strong> – Use Dialog for destructive confirmations, with a specific verb: “Delete project”.</div>
+<div className="sb-dont"><strong>Don't</strong> – Stack modals, or put essential information in a Tooltip.</div>

@@ -1,0 +1,19 @@
+.eds-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--eds-color-semantic-divider); }
+.eds-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: -1px; padding: 8px 16px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--eds-color-semantic-muted); font: inherit; font-size: var(--eds-font-size-md); white-space: nowrap; cursor: pointer; transition: color var(--eds-motion-duration-fast) var(--eds-motion-easing-standard); }
+.eds-tab:hover:not(:disabled) { color: var(--eds-color-semantic-text); background: var(--eds-color-semantic-hover); }
+.eds-tab[aria-selected='true'] { color: var(--eds-color-semantic-action); border-bottom-color: var(--eds-color-semantic-action); font-weight: var(--eds-font-weight-semibold); }
+.eds-tab:disabled { opacity: var(--eds-opacity-disabled); cursor: not-allowed; }
+.eds-tab:focus-visible { outline-offset: -2px; }
+.eds-tabpanel { padding: 16px 0; color: var(--eds-color-semantic-text); }
+.eds-tabpanel:focus-visible { outline-offset: 2px; }
+
+.eds-pagination ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.eds-page { display: inline-grid; place-items: center; min-width: var(--eds-component-button-height-md); height: var(--eds-component-button-height-md); padding: 0 8px; border: 1px solid var(--eds-color-semantic-border); border-radius: var(--eds-radius-sm); background: var(--eds-color-semantic-surface); color: var(--eds-color-semantic-text); font: inherit; font-size: var(--eds-font-size-md); cursor: pointer; }
+.eds-page:hover:not(:disabled):not([aria-current='page']) { background: var(--eds-color-semantic-hover); }
+.eds-page[aria-current='page'] { background: var(--eds-color-semantic-action); border-color: var(--eds-color-semantic-action); color: var(--eds-color-semantic-on-action); font-weight: var(--eds-font-weight-semibold); cursor: default; }
+.eds-page:disabled { opacity: var(--eds-opacity-disabled); cursor: not-allowed; }
+.eds-page-gap { display: inline-grid; place-items: center; min-width: 24px; color: var(--eds-color-semantic-muted); }
+@media (forced-colors: active) {
+  .eds-tab[aria-selected='true'] { border-bottom-color: Highlight; }
+  .eds-page[aria-current='page'] { border: 2px solid Highlight; }
+}

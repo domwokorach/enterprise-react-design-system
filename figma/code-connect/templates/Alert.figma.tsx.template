@@ -1,0 +1,12 @@
+// Copy to figma/code-connect/Alert.figma.tsx and replace FIGMA_COMPONENT_URL.
+import figma from '@figma/code-connect';
+import { Alert } from '../../src';
+
+figma.connect(Alert, 'FIGMA_COMPONENT_URL', {
+  props: {
+    title: figma.string('Title'),
+    children: figma.string('Body'),
+    tone: figma.enum('Tone', { Neutral: 'neutral', Info: 'info', Positive: 'positive', Negative: 'negative', Warning: 'warning' }),
+  },
+  example: ({ title, children, tone }) => <Alert tone={tone} title={title}>{children}</Alert>,
+});

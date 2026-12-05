@@ -1,0 +1,41 @@
+/* Base: box model, font, focus ring and reduced motion for every .eds-* element. Zero specificity so apps can override. */
+:where([class^='eds-'], [class*=' eds-']) {
+  box-sizing: border-box;
+  font-family: var(--eds-font-family-sans);
+}
+:where([class^='eds-'], [class*=' eds-'])::before,
+:where([class^='eds-'], [class*=' eds-'])::after {
+  box-sizing: border-box;
+}
+
+.eds-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible keyboard focus (WCAG 2.4.7). Colours are checked for >= 3:1 on every surface by `npm run tokens:check`. */
+:where([class^='eds-'], [class*=' eds-']):focus-visible {
+  outline: 2px solid var(--eds-color-semantic-focus);
+  outline-offset: 2px;
+}
+
+.eds-icon {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([class^='eds-'], [class*=' eds-']),
+  :where([class^='eds-'], [class*=' eds-'])::before,
+  :where([class^='eds-'], [class*=' eds-'])::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
