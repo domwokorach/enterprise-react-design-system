@@ -1,0 +1,39 @@
+{
+  "total": 650,
+  "production": 9,
+  "counts": {
+    "MIT": 518,
+    "Apache-2.0": 59,
+    "ISC": 33,
+    "BlueOak-1.0.0": 11,
+    "BSD-3-Clause": 11,
+    "BSD-2-Clause": 10,
+    "MPL-2.0": 2,
+    "MIT-0": 1,
+    "Python-2.0": 1,
+    "UNKNOWN": 1,
+    "CC-BY-4.0": 1,
+    "CC0-1.0": 1,
+    "0BSD": 1
+  },
+  "needsReview": [
+    {
+      "name": "@axe-core/playwright",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "dev": true
+    },
+    {
+      "name": "axe-core",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "dev": true
+    },
+    {
+      "name": "browser-assert",
+      "version": "1.2.1",
+      "license": "UNKNOWN",
+      "dev": true
+    }
+  ]
+}

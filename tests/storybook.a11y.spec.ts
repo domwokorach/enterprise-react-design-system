@@ -25,7 +25,17 @@ test.describe('storybook stories', () => {
         await page.goto(`/iframe.html?id=${s.id}&viewMode=story&globals=theme:${theme}`);
         await page.locator('#storybook-root > *, #storybook-root').first().waitFor({ state: 'attached' });
         await page.waitForTimeout(150);
-        const { violations } = await new AxeBuilder({ page }).include('#storybook-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+        // Storybook's a11y addon runs its own axe pass inside the iframe; wait for it instead of racing it.
+        let violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations'] = [];
+        for (let attempt = 0; ; attempt++) {
+          try {
+            ({ violations } = await new AxeBuilder({ page }).include('#storybook-root').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze());
+            break;
+          } catch (e) {
+            if (attempt >= 8 || !String(e).includes('already running')) throw e;
+            await page.waitForTimeout(400);
+          }
+        }
         if (violations.length) failures.push(`${s.id}: ${violations.map((v) => `${v.id} (${v.nodes.length})`).join(', ')}`);
       }
       expect(failures).toEqual([]);

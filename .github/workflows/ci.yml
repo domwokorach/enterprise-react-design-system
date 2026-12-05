@@ -11,7 +11,7 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 env:
-  PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.51.1-noble
+  PLAYWRIGHT_IMAGE: mcr.microsoft.com/playwright:v1.65.2-noble
 jobs:
   quality:
     name: Tokens, types, lint, build, package
@@ -25,8 +25,18 @@ jobs:
       - run: npm ci
       - name: Validate tokens (schema, baseline retention, contrast, generated files up to date)
         run: npm run tokens:check
+      - name: Style Dictionary parity (second token pipeline must agree with the repo generator)
+        run: npm run tokens:sd
       - run: npm run typecheck
       - run: npm run lint
+      - name: Unit and component tests (Vitest, jsdom, axe-core) with coverage
+        run: npm run test:unit:coverage
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 14
       - run: npm run build
       - name: Release validation (version, changelog)
         run: npm run release:check
@@ -36,7 +46,7 @@ jobs:
   test:
     name: Interaction, keyboard, responsive and accessibility tests
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -54,7 +64,7 @@ jobs:
   visual:
     name: Visual regression
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -82,7 +92,7 @@ jobs:
   storybook:
     name: Storybook build and story accessibility
     runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.51.1-noble
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -96,3 +106,17 @@ jobs:
         with:
           name: storybook-static
           path: storybook-static/
+  audit:
+    name: Dependency security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Production dependencies (blocking)
+        run: npm audit --omit=dev --audit-level=high
+      - name: All dependencies (report only; dev-tool advisories are tracked in docs/known-limitations.md)
+        run: npm audit --audit-level=high || true

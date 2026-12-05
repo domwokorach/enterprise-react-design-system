@@ -10,3 +10,6 @@ test-results/
 debug-storybook.log
 .DS_Store
 release/
+coverage/
+tokens/generated/
+sandbox/**/dist/

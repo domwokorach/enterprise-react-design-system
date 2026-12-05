@@ -26,6 +26,7 @@
     "stories",
     ".storybook",
     "tests",
-    "*.ts"
+    "*.ts",
+    "unit"
   ]
 }

@@ -32,6 +32,16 @@ import { MotionProvider, ToastProvider, motionTokens, useMotion } from '@your-or
 
 Reduced motion follows `prefers-reduced-motion`, `MotionProvider` (`system | reduced | full`) or `<html data-motion="reduced">`. Brands and density: `<html data-brand="ocean" data-density="compact">`. See [motion architecture](docs/motion-architecture.md), [governance](docs/motion-governance.md), [verification report](docs/motion-verification-report.md).
 
+## Optional entry points
+
+```tsx
+import { ComboBox, DatePicker, Calendar } from '@your-org/enterprise-react-design-system/aria'; // needs react-aria-components + @internationalized/date
+import { ShimmerButton, Marquee, NumberTicker } from '@your-org/enterprise-react-design-system/effects';
+import '@your-org/enterprise-react-design-system/effects.css';
+```
+
+Both are outside the core bundle and styles. See [dependency inventory](docs/dependency-inventory.md).
+
 ## Develop
 
 Requires Node 22 (`.nvmrc`).
@@ -42,6 +52,9 @@ Requires Node 22 (`.nvmrc`).
 | `npm run tokens` / `tokens:check` | Generate / validate tokens and derived files |
 | `npm run dev` | Showcase app at http://127.0.0.1:5173 |
 | `npm run storybook` | Storybook at http://localhost:6006 |
+| `npm run test:unit` / `test:unit:coverage` | Vitest + Testing Library + axe-core (jsdom) |
+| `npm run tokens:sd` | Style Dictionary build and parity check against the repo generator |
+| `npm run licences` | Licence summary to `docs/licence-report.json` |
 | `npm run typecheck`, `npm run lint` | Strict TypeScript, ESLint (incl. jsx-a11y) |
 | `npm run build` | Library to `dist/` (tokens → tsc → CSS/Figma assets) |
 | `npm run build-storybook` | Static Storybook to `storybook-static/` |

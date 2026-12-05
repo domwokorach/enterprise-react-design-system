@@ -1,6 +1,42 @@
 {
-  "$comment": "Hand-maintained mapping from React components to Figma component properties. No Figma file or component IDs are recorded because no Figma library has been published from this repository.",
-  "figmaLibrary": null,
+  "$comment": "Hand-maintained mapping. figmaLibrary records the draft Figma file created from this repo; only Button, Switch and Badge exist in Figma so far.",
+  "figmaLibrary": {
+    "fileKey": "p10mbhdLv4HQcwVhKM7yfF",
+    "url": "https://www.figma.com/design/p10mbhdLv4HQcwVhKM7yfF",
+    "status": "published as a team library (2026-12-05); Code Connect not available on the Pro plan; TextField, Select, Checkbox, RadioButton, Tab and Tooltip were added after the first publish and need a re-publish to reach consumers",
+    "created": "2026-12-05",
+    "pages": [
+      "Cover",
+      "Foundations",
+      "Components",
+      "Motion & Accessibility"
+    ],
+    "componentSets": {
+      "Button": "1:208",
+      "Switch": "1:238",
+      "Badge": "1:253",
+      "TextField": "7:27",
+      "Select": "7:58",
+      "Checkbox": "7:81",
+      "RadioButton": "7:96",
+      "Tab": "7:105",
+      "Tooltip": "7:106 (single component)"
+    },
+    "variableCollections": {
+      "Primitives": 63,
+      "Color (Light/Dark)": 48,
+      "Spacing": 11,
+      "Radius": 5,
+      "Motion (Standard/Reduced) incl. opacity": 9,
+      "Brand accent (8 modes: Enterprise/Ocean/Violet/Ember x Light/Dark)": 6,
+      "Density (Default/Compact)": 5
+    },
+    "textStyles": 9,
+    "effectStyles": 3,
+    "usage": "Brand and theme: set the Color mode (Light/Dark) and the matching Brand accent mode (e.g. Violet Dark) on a frame; Color/semantic action, action-hover, action-pressed, on-action, focus and selected-bg alias the Brand accent collection. Density: set the Density collection mode; Button height is bound to it (other components are not yet).",
+    "libraryKey": "lk-247029aa72267ef5685e4408330849742d1530826a2583e3c93b04476303fcb7c06ed98d262c6c65e48233f944764692ffee76990144c0d64c81565e6241aeca",
+    "codeConnect": "Blocked: Figma returns 'Code connections can only be made in libraries that are in Organization or Enterprise plans'. The repo's figma/code-connect templates are ready to publish with the Figma CLI after an Organization/Enterprise upgrade."
+  },
   "components": [
     {
       "name": "Button",

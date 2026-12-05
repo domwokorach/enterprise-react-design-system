@@ -133,3 +133,10 @@ h1, h2 { line-height: var(--eds-font-line-height-tight); }
 .template-settings { display: grid; gap: var(--eds-space-5); max-width: 640px; }
 .app-search .eds-kbd { margin-inline-start: 4px; }
 @media (max-width: 600px) { .app-search .eds-kbd { display: none; } .app-search-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+
+/* Narrow screens: keep the brand on one line and let the header fit (menu + brand + search + theme). */
+.app-brand { white-space: nowrap; }
+@media (max-width: 600px) {
+  .app-header { gap: var(--eds-space-2); padding: 0 var(--eds-space-3); }
+  .app-theme { width: 96px; flex: none; }
+}

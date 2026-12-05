@@ -30,7 +30,7 @@ mkdirSync(join(app, 'src'), { recursive: true });
 const NAME = pkg.name;
 writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'consumer', private: true, type: 'module', version: '0.0.0' }, null, 2));
 console.log('Installing into a clean consumer app…');
-run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error', tarball, 'react@18.3.1', 'react-dom@18.3.1', '@types/react@18', '@types/react-dom@18', 'typescript@5.7', 'vite@5', '@vitejs/plugin-react@4'], app);
+run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error', tarball, 'react@18.3.1', 'react-dom@18.3.1', '@types/react@18', '@types/react-dom@18', 'typescript@5.7', 'vite@5', '@vitejs/plugin-react@4', 'react-aria-components@^1.23.0', '@internationalized/date@^3.12.0'], app);
 
 writeFileSync(join(app, 'tsconfig.json'), JSON.stringify({ compilerOptions: { target: 'ES2022', lib: ['ES2022', 'DOM'], module: 'ESNext', moduleResolution: 'Bundler', jsx: 'react-jsx', strict: true, noEmit: true, skipLibCheck: false, types: [] }, include: ['src'] }, null, 2));
 writeFileSync(join(app, 'src/env.d.ts'), `declare module '*.css';\n`);
@@ -62,9 +62,24 @@ import { createRoot } from 'react-dom/client';
 import { Button } from '${NAME}';
 createRoot(document.getElementById('root')!).render(<Button>Only a button</Button>);
 `);
-for (const [file, entry] of [['index.html', 'main'], ['button.html', 'button-only']]) writeFileSync(join(app, file), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>t</title></head><body><div id="root"></div><script type="module" src="/src/${entry}.tsx"></script></body></html>`);
+writeFileSync(join(app, 'src/optional.tsx'), `
+import { createRoot } from 'react-dom/client';
+import { ComboBox, DatePicker } from '${NAME}/aria';
+import { ShimmerButton, NumberTicker } from '${NAME}/effects';
+import '${NAME}/styles.css';
+import '${NAME}/effects.css';
+createRoot(document.getElementById('root')!).render(
+  <div>
+    <ComboBox label="Country" options={[{ id: 'uk', label: 'United Kingdom' }]} />
+    <DatePicker label="Start" defaultValue="2026-03-14" />
+    <ShimmerButton>Go</ShimmerButton>
+    <NumberTicker value={42} />
+  </div>,
+);
+`);
+for (const [file, entry] of [['index.html', 'main'], ['button.html', 'button-only'], ['optional.html', 'optional']]) writeFileSync(join(app, file), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>t</title></head><body><div id="root"></div><script type="module" src="/src/${entry}.tsx"></script></body></html>`);
 writeFileSync(join(app, 'vite.config.mjs'), `import react from '@vitejs/plugin-react';
-export default ({ mode }) => ({ plugins: [react()], build: { outDir: mode === 'button' ? 'dist-button' : 'dist-full', rollupOptions: { input: mode === 'button' ? 'button.html' : 'index.html' } } });`);
+export default ({ mode }) => ({ plugins: [react()], build: { outDir: mode === 'button' ? 'dist-button' : mode === 'optional' ? 'dist-optional' : 'dist-full', rollupOptions: { input: mode === 'button' ? 'button.html' : mode === 'optional' ? 'optional.html' : 'index.html' } } });`);
 
 console.log('Type-checking the consumer…');
 try { run('npx', ['tsc', '-p', '.'], app); check('consumer app type-checks against shipped declarations (strict, skipLibCheck off)', true); } catch { check('consumer app type-checks against shipped declarations (strict, skipLibCheck off)', false); }
@@ -72,6 +87,7 @@ try { run('npx', ['tsc', '-p', '.'], app); check('consumer app type-checks again
 console.log('Building the consumer…');
 run('npx', ['vite', 'build', '--logLevel', 'error'], app);
 run('npx', ['vite', 'build', '--mode', 'button', '--logLevel', 'error'], app);
+run('npx', ['vite', 'build', '--mode', 'optional', '--logLevel', 'error'], app);
 const read = (dir, ext) => readdirSync(join(app, dir, 'assets')).filter((f) => f.endsWith(ext)).map((f) => readFileSync(join(app, dir, 'assets', f), 'utf8')).join('\n');
 const fullJs = read('dist-full', '.js');
 const buttonJs = read('dist-button', '.js');
@@ -79,6 +95,10 @@ check('consumer production build succeeds', existsSync(join(app, 'dist-full/inde
 check('bundled CSS carries tokens and component styles', /--eds-color-semantic-action/.test(read('dist-full', '.css')) && /\.eds-pagination/.test(read('dist-full', '.css')));
 check('full bundle includes the components it imports', fullJs.includes('eds-pagination') && fullJs.includes('eds-table'));
 check('tree-shaking: a Button-only app excludes Table, Pagination, Modal and the token list', !buttonJs.includes('eds-pagination') && !buttonJs.includes('eds-table') && !buttonJs.includes('eds-modal') && !buttonJs.includes('color.semantic.action'), `${(buttonJs.length / 1024).toFixed(0)} kB vs ${(fullJs.length / 1024).toFixed(0)} kB`);
+const optJs = read('dist-optional', '.js');
+const optCss = read('dist-optional', '.css');
+check('optional entry points (./aria, ./effects, effects.css) build from the tarball', existsSync(join(app, 'dist-optional/optional.html')) && optJs.includes('eds-combobox') && optJs.includes('eds-fx-shimmer-button') && /\.eds-fx-marquee/.test(optCss) && /\.eds-calendar/.test(optCss));
+check('core bundle stays free of optional effects and React Aria', !fullJs.includes('eds-fx-') && !read('dist-full', '.css').includes('eds-fx-') && !buttonJs.includes('eds-combobox'));
 
 console.log('Rendering on the server (Node ESM)…');
 writeFileSync(join(app, 'ssr.mjs'), `

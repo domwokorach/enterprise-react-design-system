@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
-  { ignores: ['dist', 'showcase-dist', 'storybook-static', 'playwright-report', 'test-results', 'src/tokens.ts', 'node_modules'] },
+  { ignores: ['dist', 'showcase-dist', 'storybook-static', 'playwright-report', 'coverage', 'sandbox', 'test-results', 'src/tokens.ts', 'node_modules'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

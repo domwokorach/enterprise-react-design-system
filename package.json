@@ -24,6 +24,10 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./aria": {
+      "types": "./dist/aria/index.d.ts",
+      "import": "./dist/aria/index.js"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "import": "./dist/tokens.js"
@@ -33,7 +37,12 @@
     "./tokens.json": "./dist/tokens.json",
     "./figma/*": "./dist/figma/*",
     "./package.json": "./package.json",
-    "./motion.json": "./dist/motion.json"
+    "./motion.json": "./dist/motion.json",
+    "./effects": {
+      "types": "./dist/effects/index.d.ts",
+      "import": "./dist/effects/index.js"
+    },
+    "./effects.css": "./dist/effects.css"
   },
   "files": [
     "dist",
@@ -68,40 +77,69 @@
     "prepack": "npm run build",
     "verify:motion": "node scripts/verify-motion.mjs",
     "docs:api": "node scripts/build-api-docs.mjs",
-    "docs:api:check": "node scripts/build-api-docs.mjs --check"
+    "docs:api:check": "node scripts/build-api-docs.mjs --check",
+    "test:unit": "vitest run",
+    "test:unit:coverage": "vitest run --coverage",
+    "tokens:sd": "node scripts/verify-style-dictionary.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "licences": "node scripts/license-report.mjs"
   },
   "peerDependencies": {
+    "@internationalized/date": "^3.12.0",
     "react": "^18.2.0 || ^19.0.0",
+    "react-aria-components": "^1.23.0",
     "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
+    "@changesets/cli": "^3.1.0",
     "@eslint/js": "^9.17.0",
-    "@playwright/test": "1.51.1",
-    "@storybook/addon-a11y": "8.6.14",
-    "@storybook/addon-essentials": "8.6.14",
-    "@storybook/react": "8.6.14",
-    "@storybook/react-vite": "8.6.14",
+    "@figma/code-connect": "^2.1.1",
+    "@internationalized/date": "^3.12.4",
+    "@playwright/test": "^1.65.2",
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/react": "^11.0.2",
+    "@storybook/react-vite": "^11.0.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^22.0.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
     "eslint": "^9.17.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^5.1.0",
     "globals": "^15.14.0",
+    "jsdom": "^26.1.0",
     "react": "18.3.1",
+    "react-aria-components": "^1.23.0",
     "react-dom": "18.3.1",
-    "storybook": "8.6.14",
-    "storybook-addon-pseudo-states": "^4.0.3",
-    "typescript": "~5.7.3",
+    "storybook": "^11.0.2",
+    "storybook-addon-pseudo-states": "^11.0.2",
+    "style-dictionary": "^5.8.0",
+    "typescript": "~5.9.0",
     "typescript-eslint": "^8.19.0",
-    "vite": "^5.4.0"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "overrides": {
-    "playwright-core": "1.51.1"
+    "playwright-core": "^1.65.2"
   },
   "dependencies": {
     "motion": "^15.0.1"
+  },
+  "peerDependenciesMeta": {
+    "react-aria-components": {
+      "optional": true
+    },
+    "@internationalized/date": {
+      "optional": true
+    }
   }
 }

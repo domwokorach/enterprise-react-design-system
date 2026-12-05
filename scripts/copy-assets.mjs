@@ -19,6 +19,7 @@ async function inline(file) {
 }
 
 await writeFile(new URL('styles.css', dist), (await inline('src/styles.css')).replace(/\n{3,}/g, '\n\n'));
+await copyFile(new URL('src/styles/effects.css', root), new URL('effects.css', dist)); // optional effects are not part of styles.css
 await copyFile(new URL('src/tokens.css', root), new URL('tokens.css', dist));
 await copyFile(new URL('tokens/design.tokens.json', root), new URL('tokens.json', dist));
 await copyFile(new URL('src/motion/motion.tokens.json', root), new URL('motion.json', dist));

@@ -1,0 +1,47 @@
+/* Controlled Tailwind v4 integration: theme + utilities only. No preflight, so there is no global reset
+   and nothing here changes the design system's own base styles. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '../../../src/tokens.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* shadcn semantic names resolve to the enterprise tokens: one token source, no second theme. */
+:root {
+  --background: var(--eds-color-semantic-surface);
+  --foreground: var(--eds-color-semantic-text);
+  --primary: var(--eds-color-semantic-action);
+  --primary-foreground: var(--eds-color-semantic-on-action);
+  --secondary: var(--eds-color-semantic-surface-muted);
+  --secondary-foreground: var(--eds-color-semantic-text);
+  --muted: var(--eds-color-semantic-surface-muted);
+  --muted-foreground: var(--eds-color-semantic-muted);
+  --accent: var(--eds-color-semantic-hover);
+  --accent-foreground: var(--eds-color-semantic-text);
+  --destructive: var(--eds-color-semantic-negative-solid);
+  --border: var(--eds-color-semantic-border);
+  --input: var(--eds-color-semantic-border);
+  --ring: var(--eds-color-semantic-focus);
+  --radius: var(--eds-radius-lg);
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--eds-radius-sm);
+  --radius-md: var(--eds-radius-md);
+  --radius-lg: var(--eds-radius-lg);
+}
+body { background: var(--background); color: var(--foreground); font-family: var(--eds-font-family-sans); }

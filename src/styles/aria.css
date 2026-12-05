@@ -1,0 +1,44 @@
+/* React Aria powered components (src/aria). Tokens only; state comes from React Aria data attributes. */
+.eds-combobox-button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--eds-radius-sm); background: transparent; color: var(--eds-color-semantic-muted); cursor: pointer; }
+.eds-combobox-button[data-hovered] { background: var(--eds-color-semantic-hover); }
+.eds-combobox-button[data-focus-visible], .eds-datepicker-button[data-focus-visible], .eds-calendar-nav[data-focus-visible] { outline: 2px solid var(--eds-color-semantic-focus); outline-offset: 1px; }
+.eds-combobox .eds-control[data-focused] { outline: 2px solid var(--eds-color-semantic-focus); outline-offset: 1px; border-color: var(--eds-color-semantic-focus); }
+.eds-combobox[data-invalid] .eds-control, .eds-datepicker[data-invalid] .eds-datepicker-group { border-color: var(--eds-color-semantic-negative-text); background: var(--eds-color-semantic-negative-bg); }
+.eds-combobox[data-invalid] .eds-field-label, .eds-datepicker[data-invalid] .eds-field-label { color: var(--eds-color-semantic-negative-text); }
+.eds-combobox[data-disabled] .eds-control { opacity: var(--eds-opacity-disabled); cursor: not-allowed; }
+
+.eds-aria-popover { z-index: var(--eds-z-dropdown); min-width: var(--trigger-width); }
+.eds-aria-popover[data-entering] { animation: eds-aria-in var(--eds-motion-duration-fast) var(--eds-motion-easing-decelerate); }
+.eds-aria-popover[data-exiting] { animation: eds-aria-in var(--eds-motion-duration-fast) var(--eds-motion-easing-accelerate) reverse; }
+@keyframes eds-aria-in { from { opacity: 0; transform: translateY(-4px); } }
+.eds-listbox { max-height: 280px; max-width: none; overflow: auto; outline: none; }
+.eds-listbox-item[data-focused] { background: var(--eds-color-semantic-hover); outline: none; }
+.eds-listbox-item[data-selected] { background: var(--eds-color-semantic-action); color: var(--eds-color-semantic-on-action); }
+.eds-listbox-item[data-disabled] { opacity: var(--eds-opacity-disabled); cursor: not-allowed; }
+.eds-listbox-empty { padding: 8px 12px; color: var(--eds-color-semantic-muted); }
+
+.eds-datepicker-group { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.eds-datepicker-group[data-focus-within] { outline: 2px solid var(--eds-color-semantic-focus); outline-offset: 1px; border-color: var(--eds-color-semantic-focus); }
+.eds-date-input { display: flex; align-items: center; }
+.eds-date-segment { padding: 0 2px; border-radius: 2px; font-variant-numeric: tabular-nums; caret-color: transparent; }
+.eds-date-segment[data-placeholder] { color: var(--eds-color-semantic-muted); }
+.eds-date-segment[data-focused] { background: var(--eds-color-semantic-action); color: var(--eds-color-semantic-on-action); outline: none; }
+.eds-datepicker-button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: var(--eds-radius-sm); background: transparent; color: var(--eds-color-semantic-muted); cursor: pointer; }
+.eds-datepicker-button[data-hovered] { background: var(--eds-color-semantic-hover); }
+
+.eds-calendar-dialog { outline: none; padding: 12px; border: 1px solid var(--eds-color-semantic-outline); border-radius: var(--eds-radius-md); background: var(--eds-color-semantic-surface-raised); box-shadow: var(--eds-shadow-lg); }
+.eds-calendar { width: max-content; color: var(--eds-color-semantic-text); }
+.eds-calendar-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.eds-calendar-heading { margin: 0; font-size: var(--eds-font-size-md); font-weight: var(--eds-font-weight-bold); }
+.eds-calendar-nav { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--eds-radius-sm); background: transparent; color: inherit; cursor: pointer; }
+.eds-calendar-nav[data-hovered] { background: var(--eds-color-semantic-hover); }
+.eds-calendar-grid { border-collapse: collapse; }
+.eds-calendar-grid th { padding-bottom: 4px; color: var(--eds-color-semantic-muted); font-size: var(--eds-font-size-xs); font-weight: var(--eds-font-weight-regular); }
+.eds-calendar-cell { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--eds-radius-sm); font-variant-numeric: tabular-nums; cursor: pointer; outline: none; }
+.eds-calendar-cell[data-hovered] { background: var(--eds-color-semantic-hover); }
+.eds-calendar-cell[data-focus-visible] { outline: 2px solid var(--eds-color-semantic-focus); outline-offset: -2px; }
+.eds-calendar-cell[data-outside-month] { display: none; }
+.eds-calendar-cell[data-selected] { background: var(--eds-color-semantic-action); color: var(--eds-color-semantic-on-action); }
+.eds-calendar-cell[data-disabled], .eds-calendar-cell[data-unavailable] { opacity: var(--eds-opacity-disabled); cursor: not-allowed; text-decoration: line-through; }
+@media (forced-colors: active) { .eds-calendar-cell[data-selected], .eds-listbox-item[data-selected] { background: Highlight; color: HighlightText; } }
+@media (prefers-reduced-motion: reduce) { .eds-aria-popover[data-entering], .eds-aria-popover[data-exiting] { animation: none; } }

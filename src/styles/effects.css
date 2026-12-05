@@ -1,0 +1,49 @@
+/* Optional expressive effects (src/effects). Shipped separately as dist/effects.css; not part of styles.css. */
+.eds-fx-shimmer-button { position: relative; overflow: hidden; isolation: isolate; min-height: var(--eds-component-button-height-md); padding: 0 20px; border: 0; border-radius: var(--eds-radius-md); background: var(--eds-color-semantic-action); color: var(--eds-color-semantic-on-action); font: inherit; font-weight: var(--eds-font-weight-bold); cursor: pointer; }
+.eds-fx-shimmer-button:focus-visible { outline: 2px solid var(--eds-color-semantic-focus); outline-offset: 2px; }
+.eds-fx-shimmer-sweep { position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-100%); animation: eds-fx-sweep 2.8s var(--eds-motion-easing-standard) infinite; }
+@keyframes eds-fx-sweep { to { transform: translateX(100%); } }
+
+.eds-fx-marquee { display: flex; overflow: hidden; gap: var(--eds-space-4, 16px); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.eds-fx-marquee-track { display: flex; flex: none; align-items: center; justify-content: space-around; gap: var(--eds-space-4, 16px); min-width: 100%; animation: eds-fx-marquee var(--eds-fx-marquee-duration, 30s) linear infinite; }
+.eds-fx-marquee--reverse .eds-fx-marquee-track { animation-direction: reverse; }
+.eds-fx-marquee--pause:hover .eds-fx-marquee-track, .eds-fx-marquee--pause:focus-within .eds-fx-marquee-track { animation-play-state: paused; }
+@keyframes eds-fx-marquee { to { transform: translateX(calc(-100% - var(--eds-space-4, 16px))); } }
+
+.eds-fx-ticker { font-variant-numeric: tabular-nums; }
+
+.eds-fx-spotlight { position: relative; overflow: hidden; border: 1px solid var(--eds-color-semantic-outline); border-radius: var(--eds-radius-md); background: var(--eds-color-semantic-surface-raised); }
+.eds-fx-spotlight::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(260px circle at var(--eds-fx-x, 50%) var(--eds-fx-y, 50%), color-mix(in srgb, var(--eds-color-semantic-action) 18%, transparent), transparent 70%); transition: opacity var(--eds-motion-duration-base) var(--eds-motion-easing-standard); }
+.eds-fx-spotlight:hover::before { opacity: 1; }
+
+.eds-fx-border { --eds-fx-angle: 0deg; padding: 2px; border-radius: var(--eds-radius-lg); background: conic-gradient(from var(--eds-fx-angle), var(--eds-color-semantic-action), var(--eds-color-semantic-focus), transparent 60%, var(--eds-color-semantic-action)); animation: eds-fx-spin 6s linear infinite; }
+.eds-fx-border-inner { border-radius: calc(var(--eds-radius-lg) - 2px); background: var(--eds-color-semantic-surface); padding: 16px; }
+@property --eds-fx-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes eds-fx-spin { to { --eds-fx-angle: 360deg; } }
+
+.eds-fx-gradient-text { background: linear-gradient(90deg, var(--eds-color-semantic-action), var(--eds-color-semantic-focus), var(--eds-color-semantic-action)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: eds-fx-drift 6s linear infinite; }
+@keyframes eds-fx-drift { to { background-position: -200% 0; } }
+
+.eds-fx-pattern { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--eds-color-semantic-divider); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.eds-fx-grid { background-image: linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px); background-size: var(--eds-fx-size) var(--eds-fx-size); }
+.eds-fx-dots { background-image: radial-gradient(currentColor 1px, transparent 1px); background-size: var(--eds-fx-size) var(--eds-fx-size); }
+
+.eds-fx-bento { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.eds-fx-bento-card { padding: 20px; }
+.eds-fx-bento-title { margin: 0 0 4px; font-size: var(--eds-font-size-lg); }
+.eds-fx-bento-desc { margin: 0; color: var(--eds-color-semantic-muted); }
+@media (min-width: 768px) { .eds-fx-bento { grid-template-columns: repeat(3, 1fr); } .eds-fx-span-2 { grid-column: span 2; } .eds-fx-span-3 { grid-column: span 3; } }
+
+/* Reduced motion and user-paused motion: every effect has a static alternative. */
+@media (prefers-reduced-motion: reduce) {
+  .eds-fx-shimmer-sweep, .eds-fx-border, .eds-fx-gradient-text { animation: none; }
+  .eds-fx-marquee { mask-image: none; flex-wrap: wrap; }
+  .eds-fx-marquee-track { animation: none; flex-wrap: wrap; }
+  .eds-fx-marquee-track[aria-hidden='true'] { display: none; }
+  .eds-fx-spotlight::before { transition: none; }
+}
+[data-motion='reduced'] .eds-fx-shimmer-sweep, [data-motion='reduced'] .eds-fx-border, [data-motion='reduced'] .eds-fx-gradient-text { animation: none; }
+[data-motion='reduced'] .eds-fx-marquee { mask-image: none; flex-wrap: wrap; }
+[data-motion='reduced'] .eds-fx-marquee-track { animation: none; flex-wrap: wrap; }
+[data-motion='reduced'] .eds-fx-marquee-track[aria-hidden='true'] { display: none; }
+@media (forced-colors: active) { .eds-fx-shimmer-button { border: 1px solid ButtonText; } .eds-fx-gradient-text { color: CanvasText; background: none; } .eds-fx-pattern { display: none; } }
