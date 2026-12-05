@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Button, CommandPalette, Icon, IconButton, Select, useCommandShortcut, useToast, type Command } from '@/index';
+import { BrandLogo } from '@/components/navigation/BrandLogo';
 import { routes, useHashRoute } from './router';
 import { useTheme, type ThemePreference } from './theme';
 import { Dashboard } from './pages/Dashboard';
@@ -72,6 +73,22 @@ export function App() {
     [setPreference, toast],
   );
   const [navOpen, setNavOpen] = useState(false);
+  const [navCollapsed, setNavCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem('eds-nav-collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const toggleNav = () =>
+    setNavCollapsed((c) => {
+      try {
+        localStorage.setItem('eds-nav-collapsed', c ? '0' : '1');
+      } catch {
+        /* storage unavailable */
+      }
+      return !c;
+    });
   const prev = useRef<string | null>(null);
   const route = routes.find((r) => r.path === path);
   const Page = pages[path];
@@ -86,7 +103,7 @@ export function App() {
   }, [path, route?.label]);
 
   return (
-    <div className="app">
+    <div className="app" data-nav-collapsed={navCollapsed || undefined}>
       <a
         className="skip-link"
         href="#main"
@@ -99,12 +116,7 @@ export function App() {
       </a>
       <header className="app-header">
         <IconButton className="app-menu-button" icon="menu" label="Navigation" aria-expanded={navOpen} aria-controls="app-nav" onClick={() => setNavOpen((o) => !o)} />
-        <a className="app-brand" href="#/">
-          <span className="app-brand-mark" aria-hidden="true">
-            <Icon name="sun" size={14} />
-          </span>
-          Enterprise DS
-        </a>
+        <BrandLogo className="app-header-brand" size="sm" />
         <div className="app-header-spacer" />
         <Button size="sm" variant="secondary" icon="search" onClick={() => setPalette(true)} aria-keyshortcuts="Control+K Meta+K" className="app-search">
           <span className="app-search-text">
@@ -116,17 +128,30 @@ export function App() {
         </Button>
         <Select label="Theme" hideLabel size="sm" options={themeOptions} value={preference} onChange={(e) => setPreference(e.target.value as ThemePreference)} className="app-theme" />
       </header>
-      <nav id="app-nav" aria-label="Primary" className="app-nav" data-open={navOpen || undefined}>
-        <ul>
+      <nav id="app-nav" aria-label="Primary" className="app-nav" data-open={navOpen || undefined} data-collapsed={navCollapsed || undefined}>
+        <div className="app-nav-brand">
+          <BrandLogo className="app-nav-logo" collapsed={navCollapsed} />
+        </div>
+        <ul id="app-nav-list">
           {routes.map((r) => (
             <li key={r.path}>
-              <a href={`#${r.path}`} aria-current={r.path === path ? 'page' : undefined}>
+              <a href={`#${r.path}`} aria-current={r.path === path ? 'page' : undefined} title={navCollapsed ? r.label : undefined}>
                 <Icon name={r.icon} />
-                {r.label}
+                <span className="app-nav-label">{r.label}</span>
               </a>
             </li>
           ))}
         </ul>
+        <button
+          type="button"
+          className="app-nav-toggle"
+          aria-expanded={!navCollapsed}
+          aria-controls="app-nav-list"
+          aria-label={navCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          onClick={toggleNav}
+        >
+          <Icon name={navCollapsed ? 'chevron-right' : 'chevron-left'} size={18} />
+        </button>
       </nav>
       <main id="main" className="app-main" tabIndex={-1}>
         {Page ? (

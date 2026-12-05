@@ -63,9 +63,24 @@ Requires Node 22 (`.nvmrc`).
 | `npm test` | Interaction, keyboard, responsive, theme, token and axe tests |
 | `npm run test:visual` | Visual regression against reviewed baselines |
 | `npm run test:stories` | axe over every Storybook story (build Storybook first) |
+| `npm run verify:brand` | Build under several base paths and verify favicon, manifest and logo URLs |
 | `npm run verify:motion` | Bundle budgets and animation frame measurements (writes `docs/motion-performance-report.json`) |
 | `npm run docs:api` | Regenerate the portal's component API docs from TypeScript |
 | `npm pack` / `npm run verify:package` | Tarball / install it in a clean consumer app |
+
+## Brand
+
+The official logo is the `BrandLogo` component (`src/components/navigation/BrandLogo`). It is the only place the artwork is rendered.
+
+```tsx
+import { BrandLogo } from '@/components/navigation/BrandLogo';
+
+<BrandLogo />                      {/* full logo, follows the active theme, links to #/ */}
+<BrandLogo collapsed />            {/* symbol only, for a collapsed sidebar */}
+<BrandLogo size="sm" theme="dark" />
+```
+
+Files live in `apps/showcase/public/brand/` (the Vite root's public folder, also served by Storybook through `staticDirs`). Reference them with `%BASE_URL%` in HTML and `import.meta.env.BASE_URL` in code, never with a root-absolute `/brand/...`, so they work under `./`, a GitHub Pages sub-path and Vercel. `npm run verify:brand` builds under three base paths and checks every reference. See [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md#brand-assets) for the rules.
 
 ## Repository map
 
@@ -80,6 +95,7 @@ tests/                      Playwright     .github/workflows/  CI, release, base
 ## Documentation
 
 - Motion: [architecture and decisions](docs/motion-architecture.md) · [governance](docs/motion-governance.md) · [tokens](docs/motion-tokens.md) · [performance](docs/motion-performance-report.json) · [Figma motion](figma/motion.md)
+- [Design system rules and brand assets](DESIGN-SYSTEM.md) · [Guidance for AI agents](AGENTS.md)
 - [Tokens](docs/tokens.md) · [Accessibility](docs/accessibility.md) · [Accessibility audit](docs/accessibility-audit.md) · [Visual regression report](docs/visual-regression-report.md)
 - [Figma workflow](figma/README.md) · [Component mapping](figma/component-map.md)
 - [Installation and deployment](docs/installation-deployment.md) · [Release process](docs/release.md) · [Known limitations](docs/known-limitations.md) · [Changelog](CHANGELOG.md)

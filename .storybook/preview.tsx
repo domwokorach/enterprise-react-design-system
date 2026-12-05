@@ -60,7 +60,7 @@ const preview: Preview = {
         desktop: { name: 'Desktop (1280)', styles: { width: '1280px', height: '800px' } },
       },
     },
-    options: { storySort: { order: ['Guidelines', 'Foundations', 'Components', 'Motion Design', 'Gallery'] } },
+    options: { storySort: { order: ['Welcome', 'Guidelines', 'Foundations', 'Components', 'Motion Design', 'Gallery'] } },
   },
 };
 export default preview;

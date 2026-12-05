@@ -15,6 +15,7 @@ const checks = [
   ['release', 'npm run release:check'],
   ['package', 'npm run verify:package'],
   ['showcase', 'npm run build:showcase'],
+  ['brand', 'npm run verify:brand'],
   ['storybook-build', 'npm run build-storybook'],
   ['storybook-a11y', 'npm run test:stories'],
   ['e2e', 'npm test'],

@@ -1,0 +1,43 @@
+/* Dimensions and spacing come from the spacing tokens. The image keeps its intrinsic ratio: height is set, width follows. */
+.root {
+  --brand-logo-height: var(--eds-space-8);
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: var(--eds-space-1);
+  border-radius: var(--eds-radius-sm);
+  line-height: 0;
+  text-decoration: none;
+}
+.sm { --brand-logo-height: var(--eds-space-6); }
+.md { --brand-logo-height: var(--eds-space-8); }
+.lg { --brand-logo-height: var(--eds-space-9); }
+
+.root:focus-visible {
+  outline: 2px solid var(--eds-color-semantic-focus);
+  outline-offset: 2px;
+}
+
+.image {
+  display: block;
+  height: var(--brand-logo-height);
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 800 / 256;
+  object-fit: contain;
+  user-select: none;
+}
+.icon { aspect-ratio: 1 / 1; }
+
+/* theme="auto": show the variant for the active theme. Mirrors tokens.css: an explicit data-theme wins, otherwise the OS setting. */
+.autoDark { display: none; }
+:global([data-theme='dark']) .autoLight { display: none; }
+:global([data-theme='dark']) .autoDark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme])) .autoLight { display: none; }
+  :global(:root:not([data-theme])) .autoDark { display: block; }
+}
+
+@media (forced-colors: active) {
+  .root:focus-visible { outline-color: Highlight; }
+}

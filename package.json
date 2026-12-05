@@ -78,6 +78,7 @@
     "verify:package": "node scripts/verify-package.mjs",
     "release:check": "node scripts/release-check.mjs",
     "prepack": "npm run build",
+    "verify:brand": "node scripts/verify-brand.mjs",
     "verify:motion": "node scripts/verify-motion.mjs",
     "docs:api": "node scripts/build-api-docs.mjs",
     "docs:api:check": "node scripts/build-api-docs.mjs --check",

@@ -3,7 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 // Runs axe against every story in the static Storybook build (run `npm run build-storybook` first).
 export default defineConfig({
   testDir: './tests',
-  testMatch: ['**/storybook.a11y.spec.ts'],
+  testMatch: ['**/storybook.a11y.spec.ts', '**/storybook.brand.spec.ts'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
