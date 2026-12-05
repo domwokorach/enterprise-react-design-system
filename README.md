@@ -1,4 +1,6 @@
-# Enterprise React Design System
+# Enterprise Design System v0.3.0
+
+<img width="1740" height="941" alt="Screenshot 2026-12-05 at 20 49 50" src="https://github.com/user-attachments/assets/5f05f5a6-054f-4065-943d-38b046affd7e" />
 
 Accessible, token-driven React components (WCAG 2.2 AA target) with Storybook, Figma-ready variables, Playwright visual regression and a guarded npm release pipeline. The visual direction follows `reference/source.webp`.
 
