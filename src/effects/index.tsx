@@ -1,5 +1,5 @@
 // Optional marketing / showcase effects. Not imported by the core entry point; consumers opt in with
-// `@your-org/enterprise-react-design-system/effects` (ideally via React.lazy). Original implementations of common
+// `@domwokorach/enterprise-react-design-system/effects` (ideally via React.lazy). Original implementations of common
 // patterns (shimmer button, marquee, number ticker, spotlight card, border beam, grid and dot patterns, bento grid);
 // no third-party source or assets are bundled. Every effect has a static reduced-motion alternative.
 import { animate } from 'motion/react';
