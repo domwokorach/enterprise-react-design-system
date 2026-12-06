@@ -68,6 +68,19 @@ Requires Node 22 (`.nvmrc`).
 | `npm run docs:api` | Regenerate the portal's component API docs from TypeScript |
 | `npm pack` / `npm run verify:package` | Tarball / install it in a clean consumer app |
 
+## Coverage
+
+Unit test coverage is measured with Vitest and V8 (`npm run test:unit:coverage`). The HTML report is written to `coverage/index.html`.
+
+| Metric | Covered | Total | Threshold |
+|---|---|---|---|
+| Statements | 97.01% | 1299 / 1339 | 90% |
+| Branches | 88.45% | 789 / 892 | 85% |
+| Functions | 95.04% | 288 / 303 | 90% |
+| Lines | 98.7% | 1147 / 1162 | 90% |
+
+Thresholds are enforced in `vitest.config.ts` and fail the run if missed. Generated tokens, type declarations, tests and stories are excluded. Branches are the weakest metric. The lowest files are `SortableList` (66.66%), `Table` (74.13%) and `Chart` (78.26%).
+
 ## Brand
 
 The official logo is the `BrandLogo` component (`src/components/navigation/BrandLogo`). It is the only place the artwork is rendered.
