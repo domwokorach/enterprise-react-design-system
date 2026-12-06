@@ -2,11 +2,14 @@
 
 Observed on 2026-12-05. Nothing here is assumed; items I could not check are marked **not verified**.
 
-## Production (https://enterprise-react-design-system.vercel.app/)
+## Production (https://enterprise-design-system-iota.vercel.app/)
 
-- **Defect found.** `GET /` returns HTTP 200 but the body is the text of `src/index.ts` (`export * from './icons/index.js'; …`), not the portal. The Vercel project is publishing the wrong directory. The repository had no `vercel.json`, so nothing told Vercel how to build the portal.
-- **Fix in this PR.** `vercel.json` sets `installCommand: npm ci`, `buildCommand: npm run build:showcase`, `outputDirectory: showcase-dist`. The portal uses hash routing and relative asset paths, so no rewrites are needed.
-- **Production has not been redeployed.** Production deploys come from merging to `master` through the Vercel Git integration. I did not deploy manually. After the merge, the live site must be re-checked (see checklist).
+Superseded 2026-12-06 by [docs/deployment.md](../docs/deployment.md). Findings of the CI/CD audit:
+
+- Two Vercel projects were Git-linked to this repo: `enterprise-design-system` (owns the `iota` domain; its Root Directory was `sandbox/registry-lab`, so the domain served the "Registry lab" sandbox app) and `enterprise-react-design-system` (served the real portal at its own URL). Every push built twice.
+- Fixed by pointing `enterprise-design-system` at the repository root and disconnecting Git from `enterprise-react-design-system`.
+- The portal uses hash routing and relative asset paths, so no SPA rewrites are needed.
+- Production is now deployed by GitHub Actions only after CI passes (`.github/workflows/deploy.yml`); Vercel's Git integration builds previews only.
 
 ## Preview for this branch
 
@@ -15,7 +18,7 @@ Observed on 2026-12-05. Nothing here is assumed; items I could not check are mar
 
 ## Post-merge checklist (not yet done)
 
-1. `curl -s https://enterprise-react-design-system.vercel.app/` returns HTML with `<div id="root">`.
+1. `curl -s https://enterprise-design-system-iota.vercel.app/` returns HTML with `<div id="root">`.
 2. Brand assets resolve (`/brand/logo.png`, `/brand/favicon-32x32.png`, `/site.webmanifest`).
 3. Each section in the sidebar opens (#/icons, #/components, #/motion, …).
 4. Icons gallery search, copy and size controls work; a component's documentation panel opens.

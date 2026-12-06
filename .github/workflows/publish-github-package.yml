@@ -17,9 +17,25 @@ jobs:
     permissions:
       contents: read
 
+  visual:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/visual-regression.yml
+    permissions:
+      contents: read
+  accessibility:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/accessibility.yml
+    permissions:
+      contents: read
+  security:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+
   publish:
     name: Publish Enterprise Design System
-    needs: ci
+    needs: [ci, visual, accessibility, security]
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
 

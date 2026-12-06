@@ -13,3 +13,4 @@ release/
 coverage/
 tokens/generated/
 sandbox/**/dist/
+playwright-report-deploy/
