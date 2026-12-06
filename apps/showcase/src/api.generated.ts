@@ -162,13 +162,13 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "name",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": true,
         "description": ""
       },
       {
         "name": "activeName",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": false,
         "description": "Icon shown when active (for example `menu` → `close`). Omit to rotate `name` by 180° instead."
       },
@@ -180,10 +180,16 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "size",
-        "type": "number | undefined",
+        "type": "number | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined",
         "required": false,
-        "description": "Pixel size (width and height).",
+        "description": "Pixel size (width and height) or a named size. Default 16.",
         "default": "16"
+      },
+      {
+        "name": "tone",
+        "type": "IconTone | undefined",
+        "required": false,
+        "description": "Semantic colour from the design tokens. Default `inherit`."
       }
     ]
   },
@@ -200,7 +206,7 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "icon",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": false,
         "description": ""
       },
@@ -319,13 +325,13 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "icon",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": false,
         "description": "Icon shown before the label."
       },
       {
         "name": "iconEnd",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": false,
         "description": "Icon shown after the label."
       },
@@ -715,7 +721,7 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "triggerIcon",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": false,
         "description": ""
       },
@@ -736,12 +742,12 @@ export const apiDocs: ApiDoc[] = [
   },
   {
     "name": "Icon",
-    "description": "24px line icon that inherits `currentColor`. Decorative unless `label` is set.",
+    "description": "24px line icon that inherits `currentColor`. Decorative unless `label` is set. For tree-shaking, import a named icon such as `SearchIcon`.",
     "inheritsNativeAttributes": true,
     "props": [
       {
         "name": "name",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": true,
         "description": ""
       },
@@ -753,10 +759,15 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "size",
-        "type": "number | undefined",
+        "type": "number | \"sm\" | \"md\" | \"lg\" | \"xl\" | undefined",
         "required": false,
-        "description": "Pixel size (width and height).",
-        "default": "16"
+        "description": "Pixel size (width and height) or a named size. Default 16."
+      },
+      {
+        "name": "tone",
+        "type": "IconTone | undefined",
+        "required": false,
+        "description": "Semantic colour from the design tokens. Default `inherit`."
       }
     ]
   },
@@ -767,7 +778,7 @@ export const apiDocs: ApiDoc[] = [
     "props": [
       {
         "name": "icon",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": true,
         "description": ""
       },
@@ -786,7 +797,7 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "variant",
-        "type": "\"primary\" | \"secondary\" | \"subtle\" | \"ghost\" | undefined",
+        "type": "\"subtle\" | \"primary\" | \"secondary\" | \"ghost\" | undefined",
         "required": false,
         "description": "",
         "default": "'ghost'"
@@ -1193,7 +1204,7 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "triggerIcon",
-        "type": "\"info\" | \"alert-circle\" | \"warning\" | \"check\" | \"message\" | \"close\" | \"user\" | \"file\" |…",
+        "type": "\"type\" | \"accessibility\" | \"activity\" | \"alert-circle\" | \"archive\" | \"arrow-down\" | \"ar…",
         "required": false,
         "description": ""
       },
@@ -1240,7 +1251,7 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "tone",
-        "type": "\"positive\" | \"negative\" | \"action\" | undefined",
+        "type": "\"action\" | \"positive\" | \"negative\" | undefined",
         "required": false,
         "description": "",
         "default": "'action'"
@@ -1924,7 +1935,7 @@ export const apiDocs: ApiDoc[] = [
       },
       {
         "name": "tone",
-        "type": "\"info\" | \"warning\" | \"positive\" | \"negative\" | \"default\" | \"muted\" | undefined",
+        "type": "\"info\" | \"warning\" | \"muted\" | \"positive\" | \"negative\" | \"default\" | undefined",
         "required": false,
         "description": "",
         "default": "'default'"

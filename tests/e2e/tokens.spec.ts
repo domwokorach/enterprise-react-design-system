@@ -28,6 +28,10 @@ test('tokens: sorted columns and empty state', async ({ page }) => {
 
 test('the library ships the token groups the brief requires', async () => {
   const groups = ['color.neutral', 'color.semantic', 'component.button', 'space', 'radius', 'font.size', 'font.family', 'shadow', 'breakpoint', 'opacity', 'motion.duration', 'motion.easing'];
-  for (const g of groups) expect(tokenList.some((t) => t.path.startsWith(`${g}.`)), g).toBe(true);
+  for (const g of groups)
+    expect(
+      tokenList.some((t) => t.path.startsWith(`${g}.`)),
+      g,
+    ).toBe(true);
   expect(new Set(tokenList.map((t) => t.tier))).toEqual(new Set(['primitive', 'semantic', 'component']));
 });

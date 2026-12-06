@@ -4,7 +4,13 @@ import { open, routes, themes } from '../fixtures/helpers';
 // Motion-driven content (charts) is rendered in its settled state: baselines must not depend on animation timing.
 // Motion states themselves are captured deterministically in motion.spec.ts.
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => { try { localStorage.setItem('eds-motion', 'reduced'); } catch { /* ignore */ } });
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem('eds-motion', 'reduced');
+    } catch {
+      /* ignore */
+    }
+  });
 });
 
 const name = (route: string) => (route === '/' ? 'overview' : route.slice(1));

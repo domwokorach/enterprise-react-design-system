@@ -21,7 +21,13 @@ function DragItem({ item, index, count, onMove }: { item: SortableItem; index: n
       whileDrag={{ scale: motionTokens.scale.hover, boxShadow: 'var(--eds-shadow-md)', zIndex: 1 }}
       transition={{ type: 'spring', ...motionTokens.spring.default }}
     >
-      <SortableRow item={item} index={index} count={count} onMove={onMove} handleProps={{ onPointerDown: (e: React.PointerEvent) => controls.start(e), style: { touchAction: 'none', cursor: 'grab' } }} />
+      <SortableRow
+        item={item}
+        index={index}
+        count={count}
+        onMove={onMove}
+        handleProps={{ onPointerDown: (e: React.PointerEvent) => controls.start(e), style: { touchAction: 'none', cursor: 'grab' } }}
+      />
     </Reorder.Item>
   );
 }
@@ -30,7 +36,9 @@ function DragItem({ item, index, count, onMove }: { item: SortableItem; index: n
 export default function SortableDrag({ items, label, onDrag, onMove }: SortableDragProps) {
   return (
     <Reorder.Group as="ol" axis="y" values={items} onReorder={onDrag} aria-label={label} className="eds-sortable">
-      {items.map((item, i) => <DragItem key={item.id} item={item} index={i} count={items.length} onMove={onMove} />)}
+      {items.map((item, i) => (
+        <DragItem key={item.id} item={item} index={i} count={items.length} onMove={onMove} />
+      ))}
     </Reorder.Group>
   );
 }

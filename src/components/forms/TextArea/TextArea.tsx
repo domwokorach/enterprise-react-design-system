@@ -14,7 +14,16 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   const ids = useFieldIds(id, { helperText, error, 'aria-describedby': describedBy });
   return (
     <Field {...ids} label={label} helperText={helperText} error={error} hideLabel={hideLabel} required={required} className={className}>
-      <textarea {...rest} id={ids.fieldId} ref={ref} rows={rows} required={required} className={cx('eds-control', 'eds-control--textarea', `eds-control--resize-${resize}`)} aria-invalid={error ? true : rest['aria-invalid']} aria-describedby={ids.describedby} />
+      <textarea
+        {...rest}
+        id={ids.fieldId}
+        ref={ref}
+        rows={rows}
+        required={required}
+        className={cx('eds-control', 'eds-control--textarea', `eds-control--resize-${resize}`)}
+        aria-invalid={error ? true : rest['aria-invalid']}
+        aria-describedby={ids.describedby}
+      />
     </Field>
   );
 });

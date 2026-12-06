@@ -13,8 +13,21 @@ const meta = {
   component: ComboBox,
   tags: ['autodocs'],
   args: { label: 'Country', options, placeholder: 'Search countries', helperText: 'Type to filter, Arrow keys to move, Enter to choose.' },
-  decorators: [(S) => <div style={{ minHeight: 280, maxWidth: 360 }}><S /></div>],
-  parameters: { docs: { description: { component: 'Accessible combobox built on React Aria Components (optional `./aria` entry point). Filtering, listbox semantics, virtual focus and popup positioning are provided by React Aria; visuals come from enterprise tokens.' } } },
+  decorators: [
+    (S) => (
+      <div style={{ minHeight: 280, maxWidth: 360 }}>
+        <S />
+      </div>
+    ),
+  ],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Accessible combobox built on React Aria Components (optional `./aria` entry point). Filtering, listbox semantics, virtual focus and popup positioning are provided by React Aria; visuals come from enterprise tokens.',
+      },
+    },
+  },
 } satisfies Meta<typeof ComboBox>;
 export default meta;
 type Story = StoryObj<typeof meta>;

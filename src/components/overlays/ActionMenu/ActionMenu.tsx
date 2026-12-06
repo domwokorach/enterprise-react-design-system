@@ -25,7 +25,9 @@ export function ActionMenu({ heading, items, className, ...rest }: ActionMenuPro
   const id = useId();
   return (
     <div {...rest} className={cx('eds-menu', className)} role="group" aria-labelledby={id}>
-      <div id={id} className="eds-menu-heading">{heading}</div>
+      <div id={id} className="eds-menu-heading">
+        {heading}
+      </div>
       {items.map((item) => (
         <div key={item.label} className={item.separatorBefore ? 'eds-menu-separator' : undefined}>
           <button type="button" disabled={item.disabled} aria-pressed={item.selected} className="eds-menu-item" onClick={item.onSelect}>

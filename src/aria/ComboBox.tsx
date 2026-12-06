@@ -33,7 +33,22 @@ export interface ComboBoxProps {
  * Filterable select (WAI-ARIA combobox with a listbox popup), built on React Aria Components:
  * type to filter, Arrow keys to move, Enter to choose, Escape to close; the popup flips and stays in the viewport.
  */
-export function ComboBox({ label, options, helperText, error, placeholder, value, defaultValue, onChange, allowsCustomValue, disabled, required, emptyLabel = 'No results', name, className }: ComboBoxProps) {
+export function ComboBox({
+  label,
+  options,
+  helperText,
+  error,
+  placeholder,
+  value,
+  defaultValue,
+  onChange,
+  allowsCustomValue,
+  disabled,
+  required,
+  emptyLabel = 'No results',
+  name,
+  className,
+}: ComboBoxProps) {
   const selection = (v: string | null | undefined) => (v === undefined ? {} : { selectedKey: v });
   return (
     <RacComboBox
@@ -56,7 +71,11 @@ export function ComboBox({ label, options, helperText, error, placeholder, value
           <Icon name="chevron-down" />
         </RacButton>
       </div>
-      {helperText && <Text slot="description" className="eds-field-help">{helperText}</Text>}
+      {helperText && (
+        <Text slot="description" className="eds-field-help">
+          {helperText}
+        </Text>
+      )}
       <FieldError className="eds-field-error">{error}</FieldError>
       <Popover className="eds-aria-popover" offset={4}>
         <ListBox className="eds-menu eds-listbox" items={options} renderEmptyState={() => <div className="eds-listbox-empty">{emptyLabel}</div>}>

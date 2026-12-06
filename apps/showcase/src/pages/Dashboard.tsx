@@ -5,13 +5,27 @@ import { PageHeader } from '../components';
 import { registry, type ComponentEntry } from '../registry';
 
 const columns: TableColumn<ComponentEntry>[] = [
-  { key: 'name', header: 'Component', rowHeader: true, sortable: true, cell: (c) => <a href={`#/components`} onClick={() => sessionStorageSet(c.id)}>{c.name}</a> },
+  {
+    key: 'name',
+    header: 'Component',
+    rowHeader: true,
+    sortable: true,
+    cell: (c) => (
+      <a href={`#/components`} onClick={() => sessionStorageSet(c.id)}>
+        {c.name}
+      </a>
+    ),
+  },
   { key: 'category', header: 'Category', sortable: true },
   { key: 'exports', header: 'Exports', cell: (c) => c.exports.join(', ') },
   { key: 'status', header: 'Status', cell: () => <Badge tone="positive">Stable</Badge> },
 ];
 function sessionStorageSet(id: string) {
-  try { sessionStorage.setItem('eds-focus-component', id); } catch { /* ignore */ }
+  try {
+    sessionStorage.setItem('eds-focus-component', id);
+  } catch {
+    /* ignore */
+  }
 }
 
 const PAGE_SIZE = 6;
@@ -39,9 +53,15 @@ export function Dashboard() {
           <li key={s.label}>
             <Card elevation="raised">
               <CardBody>
-                <Typography variant="body-sm" tone="muted" as="div">{s.label}</Typography>
-                <Typography variant="heading-4xl" as="div">{s.value}</Typography>
-                <Typography variant="body-sm" tone="muted" as="div">{s.note}</Typography>
+                <Typography variant="body-sm" tone="muted" as="div">
+                  {s.label}
+                </Typography>
+                <Typography variant="heading-4xl" as="div">
+                  {s.value}
+                </Typography>
+                <Typography variant="body-sm" tone="muted" as="div">
+                  {s.note}
+                </Typography>
               </CardBody>
             </Card>
           </li>
@@ -52,7 +72,9 @@ export function Dashboard() {
           <CardHeader title="Component inventory" subtitle="Sort the columns or page through the list." headingLevel={2} />
           <CardBody>
             <Table caption="Components in the library" captionHidden columns={columns} rows={rows} getRowKey={(c) => c.id} dense />
-            <div className="dash-pager"><Pagination page={page} pageCount={Math.ceil(registry.length / PAGE_SIZE)} onPageChange={setPage} label="Component inventory pages" /></div>
+            <div className="dash-pager">
+              <Pagination page={page} pageCount={Math.ceil(registry.length / PAGE_SIZE)} onPageChange={setPage} label="Component inventory pages" />
+            </div>
           </CardBody>
         </Card>
         <Card>
@@ -68,7 +90,9 @@ export function Dashboard() {
               <TabPanel value="tokens">Semantic colour pairs are contrast-checked in both themes whenever tokens are generated.</TabPanel>
               <TabPanel value="visual">Playwright screenshots compare each route, theme and viewport against reviewed baselines.</TabPanel>
             </Tabs>
-            <Message tone="warning" heading="Not a certification">Automated tests catch a subset of WCAG issues. See the manual checklist.</Message>
+            <Message tone="warning" heading="Not a certification">
+              Automated tests catch a subset of WCAG issues. See the manual checklist.
+            </Message>
           </CardBody>
         </Card>
       </div>

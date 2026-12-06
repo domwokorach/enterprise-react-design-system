@@ -2,7 +2,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // Axe over every story in the static Storybook build, in both themes.
-interface Entry { id: string; type: string; title: string; name: string }
+interface Entry {
+  id: string;
+  type: string;
+  title: string;
+  name: string;
+}
 
 test.describe('storybook stories', () => {
   let entries: Entry[] = [];

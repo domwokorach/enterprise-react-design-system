@@ -11,7 +11,10 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   indeterminate?: boolean;
 }
 
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox({ label, description, error, indeterminate = false, id, className, 'aria-describedby': describedBy, ...rest }, ref) {
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
+  { label, description, error, indeterminate = false, id, className, 'aria-describedby': describedBy, ...rest },
+  ref,
+) {
   const ids = useFieldIds(id, { helperText: description, error, 'aria-describedby': describedBy });
   const inner = useRef<HTMLInputElement | null>(null);
   useEffect(() => {
@@ -32,12 +35,21 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         aria-invalid={error ? true : undefined}
         aria-describedby={ids.describedby}
       />
-      <label htmlFor={ids.fieldId} className="eds-choice-label">{label}</label>
-      {description && <span id={ids.helpId} className="eds-choice-description">{description}</span>}
+      <label htmlFor={ids.fieldId} className="eds-choice-label">
+        {label}
+      </label>
+      {description && (
+        <span id={ids.helpId} className="eds-choice-description">
+          {description}
+        </span>
+      )}
       {error && (
         <span id={ids.errorId} className="eds-field-error eds-choice-description" aria-live="polite">
           <Icon name="alert-circle" size={14} />
-          <span><span className="eds-sr-only">Error: </span>{error}</span>
+          <span>
+            <span className="eds-sr-only">Error: </span>
+            {error}
+          </span>
         </span>
       )}
     </div>

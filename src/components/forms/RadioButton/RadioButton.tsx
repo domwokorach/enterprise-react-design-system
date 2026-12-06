@@ -28,7 +28,21 @@ export interface RadioGroupProps extends Omit<FieldsetHTMLAttributes<HTMLFieldSe
 }
 
 /** Native radio group in a `<fieldset>`. Arrow keys move and select; Tab enters and leaves the group. */
-export function RadioGroup({ legend, name, value, defaultValue, onValueChange, helperText, error, required, orientation = 'vertical', disabled = false, className, children, ...rest }: RadioGroupProps) {
+export function RadioGroup({
+  legend,
+  name,
+  value,
+  defaultValue,
+  onValueChange,
+  helperText,
+  error,
+  required,
+  orientation = 'vertical',
+  disabled = false,
+  className,
+  children,
+  ...rest
+}: RadioGroupProps) {
   const generated = useId();
   const groupName = name ?? generated;
   const [current, setCurrent] = useControllableState<string | undefined>(value, defaultValue, onValueChange as ((v: string | undefined) => void) | undefined);
@@ -41,12 +55,19 @@ export function RadioGroup({ legend, name, value, defaultValue, onValueChange, h
           {required && <span aria-hidden="true"> *</span>}
         </legend>
         <div className={cx('eds-radio-group', `eds-radio-group--${orientation}`)}>{children}</div>
-        {helperText && <span id={ids.helpId} className="eds-field-help">{helperText}</span>}
+        {helperText && (
+          <span id={ids.helpId} className="eds-field-help">
+            {helperText}
+          </span>
+        )}
         <div aria-live="polite" className="eds-field-error-region">
           {error && (
             <span id={ids.errorId} className="eds-field-error">
               <Icon name="alert-circle" size={14} />
-              <span><span className="eds-sr-only">Error: </span>{error}</span>
+              <span>
+                <span className="eds-sr-only">Error: </span>
+                {error}
+              </span>
             </span>
           )}
         </div>
@@ -68,9 +89,25 @@ export const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(functi
   const grouped = group ? { name: group.name, checked: group.value === value, onChange: () => group.onChange(value) } : { name, checked, onChange };
   return (
     <div className={cx('eds-choice', className)}>
-      <input {...rest} {...grouped} id={ids.fieldId} ref={ref} type="radio" value={value} disabled={disabled || group?.disabled} aria-describedby={ids.describedby} className="eds-choice-input eds-radio" />
-      <label htmlFor={ids.fieldId} className="eds-choice-label">{label}</label>
-      {description && <span id={ids.helpId} className="eds-choice-description">{description}</span>}
+      <input
+        {...rest}
+        {...grouped}
+        id={ids.fieldId}
+        ref={ref}
+        type="radio"
+        value={value}
+        disabled={disabled || group?.disabled}
+        aria-describedby={ids.describedby}
+        className="eds-choice-input eds-radio"
+      />
+      <label htmlFor={ids.fieldId} className="eds-choice-label">
+        {label}
+      </label>
+      {description && (
+        <span id={ids.helpId} className="eds-choice-description">
+          {description}
+        </span>
+      )}
     </div>
   );
 });

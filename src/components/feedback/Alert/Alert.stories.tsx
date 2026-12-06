@@ -1,7 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Alert } from './index.js';
 import { Button } from '@/index';
-const meta = { title: 'Components/Alert', component: Alert, tags: ['autodocs'], args: { title: 'Heads up', children: 'Something needs your attention.' }, argTypes: { tone: { control: 'select', options: ['neutral', 'info', 'positive', 'negative', 'warning'] } } } satisfies Meta<typeof Alert>;
+const meta = {
+  title: 'Components/Alert',
+  component: Alert,
+  tags: ['autodocs'],
+  args: { title: 'Heads up', children: 'Something needs your attention.' },
+  argTypes: { tone: { control: 'select', options: ['neutral', 'info', 'positive', 'negative', 'warning'] } },
+} satisfies Meta<typeof Alert>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Info: Story = { args: { tone: 'info' } };

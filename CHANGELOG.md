@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+- **Icons.** 183 icons in 13 categories with a catalogue (`iconCatalog`, `iconCategories`), a tree-shakable named component per icon (for example `SearchIcon`), named sizes (`sm`, `md`, `lg`, `xl`) and a semantic `tone` prop. 144 icons come from Lucide (ISC; Feather-derived shapes MIT); the notices ship as `NOTICE-icons.md`.
+- Portal pages: Foundations, Icons (search, category filter, size and colour controls, copyable imports), Accessibility, Installation, Testing and QA, Changelog. Components now have a documentation panel (import, TypeScript usage, variants, tokens, motion, accessibility, Storybook path) generated from the real source. The Animated components page lists how each requested animated component maps to real exports.
+- `npm run audit:exports` (export audit, portal inventory and `docs/component-exports.md`), `npm run audit:cycles`, `npm run icons`. `verify:package` now also checks that the compiled root module's exports match the audit, that every `exports` target exists, and that a named icon import tree-shakes.
+- Unit tests for Accordion, Badge/Label, Chart, Card/Surface, Dialog, Progress, Sidebar, TextArea and AnimatedIcon; stories for Chart, SortableList and Toast.
+- Docs: `docs/public-api.md`, `icons.md`, `component-exports.md`, `animated-components.md`, `motion-api.md`.
+
+### Changed
+- Portal navigation is grouped and ordered by section; "Token inspector" is now "Design tokens", "Colors" is "Colours", "Theming" is "Themes".
+
 ## [0.3.0] — 2026-12-05
 
 ### Added

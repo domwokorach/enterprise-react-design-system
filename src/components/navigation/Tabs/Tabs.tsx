@@ -64,7 +64,10 @@ export function TabList({ className, onKeyDown, children, ...rest }: TabListProp
     list.querySelectorAll('[role="tab"]').forEach((t) => ro.observe(t));
     // Enable the slide only after the first measurement so the indicator does not travel in from the origin.
     const frame = requestAnimationFrame(() => list.setAttribute('data-ready', ''));
-    return () => { ro.disconnect(); cancelAnimationFrame(frame); };
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, []);
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(e);

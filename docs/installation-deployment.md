@@ -3,7 +3,7 @@
 ## Consume the package
 
 ```bash
-npm install @your-org/enterprise-react-design-system react react-dom
+npm install @domwokorach/enterprise-react-design-system react react-dom
 ```
 Import `styles.css` once at the app root. For SSR frameworks import it in the root layout. Components are plain React (no browser access at render time) and were verified with `renderToString` in Node; hydration in a framework was not tested. Add `'use client'` boundaries yourself when using React Server Components: the library does not add the directive.
 

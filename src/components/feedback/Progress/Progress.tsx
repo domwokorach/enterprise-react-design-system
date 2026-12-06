@@ -25,9 +25,15 @@ export function Progress({ label, value, max = 100, showValue = false, tone = 'a
   const v = determinate ? clamp(value, max) : 0;
   const pct = Math.round((v / max) * 100);
   return (
-    <div {...rest} className={cx('eds-progress', `eds-progress--${tone}`, !determinate && 'eds-progress--indeterminate', className)} style={{ ...style, '--eds-progress-fill': v / max } as CSSProperties}>
+    <div
+      {...rest}
+      className={cx('eds-progress', `eds-progress--${tone}`, !determinate && 'eds-progress--indeterminate', className)}
+      style={{ ...style, '--eds-progress-fill': v / max } as CSSProperties}
+    >
       <div className="eds-progress-head">
-        <span id={id} className={cx('eds-progress-label', hideLabel && 'eds-sr-only')}>{label}</span>
+        <span id={id} className={cx('eds-progress-label', hideLabel && 'eds-sr-only')}>
+          {label}
+        </span>
         {showValue && determinate && <span className="eds-progress-value">{pct}%</span>}
       </div>
       <div
@@ -60,12 +66,37 @@ export function CircularProgress({ label, value, max = 100, size = 64, showValue
   const r = 22;
   const c = 2 * Math.PI * r;
   return (
-    <div {...rest} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={v} aria-valuetext={`${pct}%`} className={cx('eds-circular', className)} style={{ width: size, height: size }}>
+    <div
+      {...rest}
+      role="progressbar"
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={max}
+      aria-valuenow={v}
+      aria-valuetext={`${pct}%`}
+      className={cx('eds-circular', className)}
+      style={{ width: size, height: size }}
+    >
       <svg viewBox="0 0 52 52" width={size} height={size} aria-hidden="true" focusable="false">
         <circle className="eds-circular-track" cx="26" cy="26" r={r} fill="none" strokeWidth="5" />
-        <circle className="eds-circular-fill" cx="26" cy="26" r={r} fill="none" strokeWidth="5" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - v / max)} transform="rotate(-90 26 26)" />
+        <circle
+          className="eds-circular-fill"
+          cx="26"
+          cy="26"
+          r={r}
+          fill="none"
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - v / max)}
+          transform="rotate(-90 26 26)"
+        />
       </svg>
-      {showValue && <span className="eds-circular-value" aria-hidden="true">{pct}%</span>}
+      {showValue && (
+        <span className="eds-circular-value" aria-hidden="true">
+          {pct}%
+        </span>
+      )}
     </div>
   );
 }

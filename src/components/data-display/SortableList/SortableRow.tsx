@@ -22,7 +22,9 @@ export interface SortableRowProps {
 export function SortableRow({ item, index, count, onMove, handleProps }: SortableRowProps) {
   return (
     <>
-      <span className="eds-sortable-handle" aria-hidden="true" {...handleProps}><Icon name="move" size={16} /></span>
+      <span className="eds-sortable-handle" aria-hidden="true" {...handleProps}>
+        <Icon name="move" size={16} />
+      </span>
       <span className="eds-sortable-label">{item.label}</span>
       <span className="eds-sortable-actions">
         <IconButton icon="arrow-up" size="sm" label={`Move ${item.text} up`} disabled={index === 0} onClick={() => onMove(index, index - 1)} />

@@ -6,8 +6,21 @@ const meta = {
   component: DatePicker,
   tags: ['autodocs'],
   args: { label: 'Start date', helperText: 'Type a date or open the calendar.' },
-  decorators: [(S) => <div style={{ minHeight: 380, maxWidth: 320 }}><S /></div>],
-  parameters: { docs: { description: { component: 'Segmented date field plus calendar popover (React Aria Components, optional `./aria` entry point). Values are ISO `YYYY-MM-DD` strings. Arrow keys, Page Up/Down and Home/End move through the calendar.' } } },
+  decorators: [
+    (S) => (
+      <div style={{ minHeight: 380, maxWidth: 320 }}>
+        <S />
+      </div>
+    ),
+  ],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Segmented date field plus calendar popover (React Aria Components, optional `./aria` entry point). Values are ISO `YYYY-MM-DD` strings. Arrow keys, Page Up/Down and Home/End move through the calendar.',
+      },
+    },
+  },
 } satisfies Meta<typeof DatePicker>;
 export default meta;
 type Story = StoryObj<typeof meta>;

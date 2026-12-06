@@ -2,7 +2,15 @@ import { useRef, useState, type FormEvent } from 'react';
 import { Alert, Button, Checkbox, Message, RadioButton, RadioGroup, Select, Switch, TextArea, TextField } from '@/index';
 import { PageHeader } from '../components';
 
-interface Values { name: string; email: string; role: string; plan: string; message: string; terms: boolean; newsletter: boolean }
+interface Values {
+  name: string;
+  email: string;
+  role: string;
+  plan: string;
+  message: string;
+  terms: boolean;
+  newsletter: boolean;
+}
 type Errors = Partial<Record<keyof Values, string>>;
 
 const initial: Values = { name: '', email: '', role: '', plan: '', message: '', terms: false, newsletter: true };
@@ -51,27 +59,114 @@ export function FormsPage() {
           {errorEntries.length > 0 && (
             <Message tone="negative" heading={<span id="error-summary-title">There {errorEntries.length === 1 ? 'is 1 problem' : `are ${errorEntries.length} problems`} with your submission</span>}>
               <ul className="error-list">
-                {errorEntries.map(([k, m]) => <li key={k}><a href={`#field-${k}`} onClick={focusField(k)}>{labels[k]}: {m}</a></li>)}
+                {errorEntries.map(([k, m]) => (
+                  <li key={k}>
+                    <a href={`#field-${k}`} onClick={focusField(k)}>
+                      {labels[k]}: {m}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </Message>
           )}
         </div>
-        {submitted && <Alert tone="positive" title="Request sent">Thanks {values.name}, we will reply to {values.email}.</Alert>}
-        <TextField label="Full name" name="name" id="field-name" autoComplete="name" required value={values.name} error={errors.name} onChange={(e) => set('name', e.target.value)} onBlur={() => onBlurValidate('name')} />
-        <TextField label="Email address" name="email" id="field-email" type="email" autoComplete="email" required helperText="We will only use this to reply." value={values.email} error={errors.email} onChange={(e) => set('email', e.target.value)} onBlur={() => onBlurValidate('email')} />
-        <Select label="Role" name="role" id="field-role" required placeholder="Choose a role" options={[{ value: 'designer', label: 'Designer' }, { value: 'engineer', label: 'Engineer' }, { value: 'pm', label: 'Product manager' }]} value={values.role} error={errors.role} onChange={(e) => set('role', e.target.value)} onBlur={() => onBlurValidate('role')} />
+        {submitted && (
+          <Alert tone="positive" title="Request sent">
+            Thanks {values.name}, we will reply to {values.email}.
+          </Alert>
+        )}
+        <TextField
+          label="Full name"
+          name="name"
+          id="field-name"
+          autoComplete="name"
+          required
+          value={values.name}
+          error={errors.name}
+          onChange={(e) => set('name', e.target.value)}
+          onBlur={() => onBlurValidate('name')}
+        />
+        <TextField
+          label="Email address"
+          name="email"
+          id="field-email"
+          type="email"
+          autoComplete="email"
+          required
+          helperText="We will only use this to reply."
+          value={values.email}
+          error={errors.email}
+          onChange={(e) => set('email', e.target.value)}
+          onBlur={() => onBlurValidate('email')}
+        />
+        <Select
+          label="Role"
+          name="role"
+          id="field-role"
+          required
+          placeholder="Choose a role"
+          options={[
+            { value: 'designer', label: 'Designer' },
+            { value: 'engineer', label: 'Engineer' },
+            { value: 'pm', label: 'Product manager' },
+          ]}
+          value={values.role}
+          error={errors.role}
+          onChange={(e) => set('role', e.target.value)}
+          onBlur={() => onBlurValidate('role')}
+        />
         <div data-field="plan" id="field-plan">
-          <RadioGroup legend="Plan" name="plan" required value={values.plan} error={errors.plan} onValueChange={(v) => { set('plan', v); setErrors((c) => ({ ...c, plan: undefined })); }}>
+          <RadioGroup
+            legend="Plan"
+            name="plan"
+            required
+            value={values.plan}
+            error={errors.plan}
+            onValueChange={(v) => {
+              set('plan', v);
+              setErrors((c) => ({ ...c, plan: undefined }));
+            }}
+          >
             <RadioButton value="free" label="Free" description="Up to 3 projects" />
             <RadioButton value="team" label="Team" description="Unlimited projects" />
           </RadioGroup>
         </div>
-        <TextArea label="Message" name="message" id="field-message" helperText={`${values.message.length}/200 characters`} value={values.message} error={errors.message} onChange={(e) => set('message', e.target.value)} onBlur={() => onBlurValidate('message')} />
+        <TextArea
+          label="Message"
+          name="message"
+          id="field-message"
+          helperText={`${values.message.length}/200 characters`}
+          value={values.message}
+          error={errors.message}
+          onChange={(e) => set('message', e.target.value)}
+          onBlur={() => onBlurValidate('message')}
+        />
         <Switch label="Send me product updates" checked={values.newsletter} onChange={(v) => set('newsletter', v)} />
-        <Checkbox label="I accept the terms" name="terms" id="field-terms" checked={values.terms} error={errors.terms} onChange={(e) => { set('terms', e.target.checked); if (e.target.checked) setErrors((c) => ({ ...c, terms: undefined })); }} />
+        <Checkbox
+          label="I accept the terms"
+          name="terms"
+          id="field-terms"
+          checked={values.terms}
+          error={errors.terms}
+          onChange={(e) => {
+            set('terms', e.target.checked);
+            if (e.target.checked) setErrors((c) => ({ ...c, terms: undefined }));
+          }}
+        />
         <div className="form-actions">
-          <Button type="submit" variant="primary">Send request</Button>
-          <Button type="reset" onClick={() => { setValues(initial); setErrors({}); setSubmitted(false); }}>Reset</Button>
+          <Button type="submit" variant="primary">
+            Send request
+          </Button>
+          <Button
+            type="reset"
+            onClick={() => {
+              setValues(initial);
+              setErrors({});
+              setSubmitted(false);
+            }}
+          >
+            Reset
+          </Button>
         </div>
       </form>
     </>

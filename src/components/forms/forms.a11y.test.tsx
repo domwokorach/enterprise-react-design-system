@@ -10,7 +10,9 @@ describe('forms accessibility (axe-core, jsdom)', () => {
         <TextField label="Name" helperText="As on your ID" />
         <TextField label="Email" error="Enter a valid email" />
         <Switch label="Email me updates" />
-        <Button variant="primary" type="submit">Save</Button>
+        <Button variant="primary" type="submit">
+          Save
+        </Button>
         <IconButton icon="search" label="Search" />
       </form>,
     );

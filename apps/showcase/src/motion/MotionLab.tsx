@@ -50,9 +50,7 @@ const bezier = (name: EasingName) => [...t.easing[name]] as [number, number, num
 /** Motion for React transition for the lab state, with the item's index applied to the delay. */
 export function labTransition(s: LabState, index = 0) {
   const delay = (s.delay + index * s.stagger) / 1000;
-  return s.mode === 'spring'
-    ? { type: 'spring' as const, stiffness: s.stiffness, damping: s.damping, mass: s.mass, delay }
-    : { duration: s.duration / 1000, ease: bezier(s.easing), delay };
+  return s.mode === 'spring' ? { type: 'spring' as const, stiffness: s.stiffness, damping: s.damping, mass: s.mass, delay } : { duration: s.duration / 1000, ease: bezier(s.easing), delay };
 }
 
 /** The animation under test. `runKey` replays it; `reduced` applies Motion's reduced-motion behaviour (transforms are skipped, opacity remains); otherwise it follows the user's settings. */
@@ -91,7 +89,10 @@ export function springCurve({ stiffness, damping, mass }: Pick<LabState, 'stiffn
     x += v * dt;
     time = i * dt;
     points.push([time, x]);
-    if (Math.abs(x - 1) < 0.005 && Math.abs(v) < 0.01) { settled++; if (settled > 12) break; } else settled = 0;
+    if (Math.abs(x - 1) < 0.005 && Math.abs(v) < 0.01) {
+      settled++;
+      if (settled > 12) break;
+    } else settled = 0;
   }
   return { points, settle: time };
 }
@@ -137,9 +138,10 @@ export function MotionCurve({ state }: { state: LabState }) {
 const n = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/0+$/, ''));
 /** Copyable Motion for React code for the current lab state. */
 export function labCode(s: LabState): string {
-  const tr = s.mode === 'spring'
-    ? `{ type: 'spring', stiffness: ${s.stiffness}, damping: ${s.damping}, mass: ${n(s.mass)}${s.delay ? `, delay: ${n(s.delay / 1000)}` : ''} }`
-    : `{ duration: ${n(s.duration / 1000)}, ease: [${bezier(s.easing).join(', ')}]${s.delay ? `, delay: ${n(s.delay / 1000)}` : ''} }`;
+  const tr =
+    s.mode === 'spring'
+      ? `{ type: 'spring', stiffness: ${s.stiffness}, damping: ${s.damping}, mass: ${n(s.mass)}${s.delay ? `, delay: ${n(s.delay / 1000)}` : ''} }`
+      : `{ duration: ${n(s.duration / 1000)}, ease: [${bezier(s.easing).join(', ')}]${s.delay ? `, delay: ${n(s.delay / 1000)}` : ''} }`;
   return `// Prefer tokens: motionTokens.duration, motionTokens.easing, motionTokens.spring (src/motion/tokens.ts)
 <m.div
   initial={{ opacity: ${n(s.opacity)}, scale: ${n(s.scale)}, x: ${s.x}, y: ${s.y}, rotate: ${s.rotate} }}
@@ -148,15 +150,38 @@ export function labCode(s: LabState): string {
 />${s.stagger && s.count > 1 ? `\n// stagger: delay each item by index * ${n(s.stagger / 1000)}s` : ''}`;
 }
 
-export function RangeField({ label, value, min, max, step = 1, unit = '', onChange, disabled }: { label: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (v: number) => void; disabled?: boolean }) {
+export function RangeField({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  unit = '',
+  onChange,
+  disabled,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  unit?: string;
+  onChange: (v: number) => void;
+  disabled?: boolean;
+}) {
   const id = useId();
   return (
     <div className="range-field">
       <label htmlFor={id}>{label}</label>
       <input id={id} type="range" min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(Number(e.target.value))} aria-valuetext={`${n(value)}${unit}`} />
-      <output htmlFor={id}>{n(value)}{unit}</output>
+      <output htmlFor={id}>
+        {n(value)}
+        {unit}
+      </output>
     </div>
   );
 }
 
-export function LabFrame({ children }: { children: ReactNode }) { return <div className="lab-frame">{children}</div>; }
+export function LabFrame({ children }: { children: ReactNode }) {
+  return <div className="lab-frame">{children}</div>;
+}

@@ -1,7 +1,12 @@
 {
-  "name": "@your-org/enterprise-react-design-system",
+  "name": "@domwokorach/enterprise-react-design-system",
   "version": "0.3.0",
   "description": "Accessible, token-driven React component library (WCAG 2.2 AA target) with motion, Storybook, Figma variables and Playwright visual regression.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/domwokorach/enterprise-react-design-system.git"
+  },
+  "homepage": "https://enterprise-react-design-system.vercel.app",
   "keywords": [
     "react",
     "design-system",
@@ -47,12 +52,14 @@
   "files": [
     "dist",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "NOTICE-icons.md"
   ],
   "sideEffects": [
     "**/*.css"
   ],
   "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
     "access": "restricted"
   },
   "scripts": {
@@ -64,9 +71,13 @@
     "build-storybook": "storybook build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "format": "prettier --write \"{src,apps,scripts,tests,stories,.storybook}/**/*.{ts,tsx,mjs,js}\" \"*.{ts,js}\"",
+    "format:check": "prettier --check \"{src,apps,scripts,tests,stories,.storybook}/**/*.{ts,tsx,mjs,js}\" \"*.{ts,js}\"",
+    "verify": "node scripts/verify-all.mjs",
     "clean": "node scripts/clean.mjs",
     "build": "npm run clean && npm run tokens && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/copy-assets.mjs",
     "build:showcase": "vite build",
+    "test:all": "npm run lint && npm run format:check && npm run typecheck && npm run test:unit && npm run test:coverage && npm run build && npm run test:e2e && npm run test:a11y && npm run test:visual && npm run test:performance && npm audit --audit-level=high && npm pack --dry-run",
     "test": "playwright test --grep-invert @visual",
     "test:a11y": "playwright test --grep @a11y",
     "test:visual": "playwright test --grep @visual",
@@ -75,6 +86,7 @@
     "verify:package": "node scripts/verify-package.mjs",
     "release:check": "node scripts/release-check.mjs",
     "prepack": "npm run build",
+    "verify:brand": "node scripts/verify-brand.mjs",
     "verify:motion": "node scripts/verify-motion.mjs",
     "docs:api": "node scripts/build-api-docs.mjs",
     "docs:api:check": "node scripts/build-api-docs.mjs --check",
@@ -83,7 +95,12 @@
     "tokens:sd": "node scripts/verify-style-dictionary.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "licences": "node scripts/license-report.mjs"
+    "licences": "node scripts/license-report.mjs",
+    "audit:exports": "node scripts/audit-exports.mjs",
+    "audit:exports:check": "node scripts/audit-exports.mjs --check",
+    "audit:cycles": "depcruise src --include-only \"^src\" --no-config --output-type err",
+    "icons": "node scripts/build-icons.mjs",
+    "icons:check": "node scripts/build-icons.mjs --check"
   },
   "peerDependencies": {
     "@internationalized/date": "^3.12.0",

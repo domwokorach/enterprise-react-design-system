@@ -27,9 +27,26 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
   return (
     <Field {...ids} label={label} helperText={helperText} error={error} hideLabel={hideLabel} required={required} className={className}>
       <span className="eds-select-wrap">
-        <select {...rest} id={ids.fieldId} ref={ref} required={required} {...(value !== undefined ? { value } : { defaultValue: initial })} className={cx('eds-control', 'eds-select', `eds-control--${size}`)} aria-invalid={error ? true : rest['aria-invalid']} aria-describedby={ids.describedby}>
-          {placeholder && <option value="" disabled>{placeholder}</option>}
-          {options.map((o) => <option key={o.value} value={o.value} disabled={o.disabled}>{o.label}</option>)}
+        <select
+          {...rest}
+          id={ids.fieldId}
+          ref={ref}
+          required={required}
+          {...(value !== undefined ? { value } : { defaultValue: initial })}
+          className={cx('eds-control', 'eds-select', `eds-control--${size}`)}
+          aria-invalid={error ? true : rest['aria-invalid']}
+          aria-describedby={ids.describedby}
+        >
+          {placeholder && (
+            <option value="" disabled>
+              {placeholder}
+            </option>
+          )}
+          {options.map((o) => (
+            <option key={o.value} value={o.value} disabled={o.disabled}>
+              {o.label}
+            </option>
+          ))}
         </select>
         <Icon name="chevron-down" className="eds-select-icon" />
       </span>

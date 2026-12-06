@@ -14,7 +14,8 @@
   ],
   "exclude": [
     "**/*.stories.*",
-    "**/*.test.*"
+    "**/*.test.*",
+    "src/components/navigation/BrandLogo/**"
   ],
   "tsc-alias": {
     "resolveFullPaths": true,

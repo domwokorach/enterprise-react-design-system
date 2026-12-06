@@ -9,10 +9,18 @@ const BRAND_KEY = 'eds-brand';
 const DENSITY_KEY = 'eds-density';
 
 const read = (key: string) => {
-  try { return localStorage.getItem(key); } catch { return null; }
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
 };
 const write = (key: string, value: string) => {
-  try { localStorage.setItem(key, value); } catch { /* storage unavailable */ }
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable */
+  }
 };
 
 export function readPreference(): ThemePreference {
@@ -75,12 +83,23 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       // The theme change runs inside a View Transition (cross-fade) unless motion is reduced.
       setPreference: (p) => {
         write(THEME_KEY, p);
-        void transitionTheme(() => flushSync(() => { applyPreference(p); setPreferenceState(p); }));
+        void transitionTheme(() =>
+          flushSync(() => {
+            applyPreference(p);
+            setPreferenceState(p);
+          }),
+        );
       },
       brand,
-      setBrand: (id) => { write(BRAND_KEY, id); setBrandState(id); },
+      setBrand: (id) => {
+        write(BRAND_KEY, id);
+        setBrandState(id);
+      },
       density,
-      setDensity: (d) => { write(DENSITY_KEY, d); setDensityState(d); },
+      setDensity: (d) => {
+        write(DENSITY_KEY, d);
+        setDensityState(d);
+      },
     }),
     [preference, systemDark, brand, density],
   );

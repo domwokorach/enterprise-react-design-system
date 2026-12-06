@@ -29,7 +29,10 @@ test('modal: opens focused, contains Tab focus, closes on Escape and restores fo
 
 test('modal: page behind is inert and scroll is locked', async ({ page }) => {
   await page.getByRole('button', { name: 'Open basic modal' }).click();
-  const behind = await page.getByRole('button', { name: 'Open long modal' }).evaluate((el: HTMLElement) => { el.focus(); return document.activeElement === el; });
+  const behind = await page.getByRole('button', { name: 'Open long modal' }).evaluate((el: HTMLElement) => {
+    el.focus();
+    return document.activeElement === el;
+  });
   expect(behind).toBe(false); // the page behind the modal is inert
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
 });

@@ -14,15 +14,16 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/tokens.ts', 'src/**/*.d.ts', 'src/**/*.test.{ts,tsx}', 'src/**/*.stories.tsx'],
-      reporter: ['text-summary', 'html', 'json-summary'],
+      reporter: ['text-summary', 'html', 'json-summary', 'json'],
       reportsDirectory: 'coverage',
+      thresholds: { statements: 90, lines: 90, functions: 90, branches: 85 },
     },
     projects: [
       {
         extends: true,
         test: {
           environment: 'jsdom',
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}', 'apps/**/*.test.{ts,tsx}'],
           setupFiles: ['tests/fixtures/vitest.setup.ts'],
           css: false,
           restoreMocks: true,
