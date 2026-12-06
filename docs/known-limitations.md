@@ -11,8 +11,8 @@
 | Style Dictionary | Runs as a verified parity pipeline; it does not replace the repo generator (which handles modes, contrast checks and Figma payloads). Typography composites are expanded differently and are not compared. |
 | **Mobile performance** | Only headless desktop Chromium frame timings were measured (`docs/motion-performance-report.json`). No phone or tablet hardware, no Safari or Firefox. |
 | **Native dialog transitions** | Need Chromium 117+, Safari 17.5+, Firefox 129+; older browsers show and hide without animation (functionality unchanged). Not tested in Safari or Firefox. |
-| Linux visual baselines | Missing (Docker not running). CI `visual` job fails until they are generated and reviewed. |
-| Human review of all 28 macOS baselines | Partial (see visual report). |
+| Linux visual baselines | Missing (60 needed, see `tests/visual/baseline-manifest.json`). CI `visual` job fails until they are generated in the CI container and reviewed. |
+| Human review of all 60 macOS baselines | Partial (see visual report). |
 | Screen reader / real-device testing | Not performed. |
 | Non-Chromium browsers | Not tested (Playwright config has only Chromium). |
 | GitHub Actions execution | Workflows not run on GitHub. |

@@ -80,14 +80,8 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - name: Require reviewed Linux baselines
-        run: |
-          count=$(ls tests/screenshots/chromium/visual/visual.spec.ts/*-linux.png 2>/dev/null | wc -l)
-          echo "Linux baselines: $count"
-          if [ "$count" -lt 28 ]; then
-            echo "::error::Missing Linux visual baselines. Run the 'Visual baselines' workflow, review the artifact, commit the images, and re-run."
-            exit 1
-          fi
+      - name: Require a complete set of reviewed Linux baselines (tests/visual/baseline-manifest.json)
+        run: npm run verify:visual-baselines -- --platform linux
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - run: npm run test:visual

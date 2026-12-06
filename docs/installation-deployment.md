@@ -34,7 +34,7 @@ Upload either directory to any static host (GitHub Pages, Netlify, Cloudflare Pa
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | push to main, PRs, manual, reusable | tokens:check → typecheck → lint → build → release:check → verify:package → pack dry-run; Playwright tests (interaction + axe); visual regression (needs Linux baselines); Storybook build + story axe |
-| `visual-baselines.yml` | manual | Generates **candidate** Linux baselines as an artifact. Never commits. |
+| `visual-baselines.yml` | manual | Generates **candidate** Linux baselines as an artifact and checks them against the baseline manifest. Never commits. |
 | `release.yml` | tag `vX.Y.Z` | Runs all of CI, then `publish` job in the `npm-production` environment (required reviewers) with `id-token: write` for provenance, `npm publish --provenance` using `secrets.NPM_TOKEN`. Fails on placeholder scope, tag/version mismatch or missing changelog. |
 
 Workflow permissions default to `contents: read`; only the publish job adds `id-token: write`. Actions are pinned to major versions; consider pinning to commit SHAs. **The workflows have not been executed on GitHub** (no remote exists); they were reviewed but only the commands they call were run locally.

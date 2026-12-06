@@ -7,6 +7,8 @@ export default defineConfig({
   testIgnore: ['**/storybook.*'],
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  // CI never writes reference images: a missing baseline fails the test instead of being created and passing.
+  updateSnapshots: process.env.CI ? 'none' : 'missing',
   retries: process.env.CI ? 1 : 0,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {

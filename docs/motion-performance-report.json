@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T17:25:04.359Z",
+  "generated": "2026-12-06T18:55:47.444Z",
   "environment": {
     "node": "v24.22.3",
     "platform": "darwin 25.5.0",
@@ -15,31 +15,35 @@
     "cssGzipKB": 16
   },
   "bundle": {
-    "initialJsGzipKB": 125.01,
-    "motionFeaturesChunkGzipKB": 37.42,
-    "lazyDragChunkGzipKB": 4.34,
-    "cssGzipKB": 13.37
+    "initialJsGzipKB": 149.96,
+    "motionFeaturesChunkGzipKB": 34.4,
+    "lazyDragChunkGzipKB": 4.15,
+    "cssGzipKB": 14.92
   },
   "assets": {
-    "SortableDrag-7Ey5i5Vb.js": {
-      "bytes": 9675,
-      "gzipKB": 4.34
+    "SortableDrag-CRB2f89s.js": {
+      "bytes": 9526,
+      "gzipKB": 4.15
     },
-    "features-D2AcvYWU.js": {
-      "bytes": 109104,
-      "gzipKB": 37.42
+    "features-B5w9NIIT.js": {
+      "bytes": 102410,
+      "gzipKB": 34.4
     },
-    "index-BQvCMxzw.css": {
-      "bytes": 94062,
-      "gzipKB": 13.37
+    "index-DjJm0fgw.css": {
+      "bytes": 104132,
+      "gzipKB": 14.92
     },
-    "index-DQomvWHC.js": {
-      "bytes": 451225,
-      "gzipKB": 125.01
+    "index-DsBBw5nK.js": {
+      "bytes": 565189,
+      "gzipKB": 149.96
     },
-    "interpolate-BvfFPlpU.js": {
-      "bytes": 3344,
-      "gzipKB": 1.6
+    "interpolate-DleUlbPu.js": {
+      "bytes": 3262,
+      "gzipKB": 1.54
+    },
+    "rolldown-runtime-Dl_DZoUm.js": {
+      "bytes": 590,
+      "gzipKB": 0.35
     }
   },
   "runtimeBudgets": {
@@ -50,17 +54,17 @@
   "scenarios": [
     {
       "scenario": "modal open and close",
-      "frames": 69,
+      "frames": 71,
       "p50FrameMs": 16.7,
       "p95FrameMs": 16.7,
-      "maxFrameMs": 16.8,
-      "framesOver20ms": 0,
+      "maxFrameMs": 33.3,
+      "framesOver20ms": 1,
       "longTasks": 0,
       "peakConcurrentAnimations": 15
     },
     {
       "scenario": "drawer open and close",
-      "frames": 137,
+      "frames": 141,
       "p50FrameMs": 16.7,
       "p95FrameMs": 16.7,
       "maxFrameMs": 16.8,
@@ -70,17 +74,7 @@
     },
     {
       "scenario": "dropdown menu",
-      "frames": 62,
-      "p50FrameMs": 16.7,
-      "p95FrameMs": 16.8,
-      "maxFrameMs": 16.8,
-      "framesOver20ms": 0,
-      "longTasks": 0,
-      "peakConcurrentAnimations": 11
-    },
-    {
-      "scenario": "accordion toggles (3)",
-      "frames": 163,
+      "frames": 191,
       "p50FrameMs": 16.7,
       "p95FrameMs": 16.7,
       "maxFrameMs": 16.8,
@@ -89,8 +83,18 @@
       "peakConcurrentAnimations": 11
     },
     {
+      "scenario": "accordion toggles (3)",
+      "frames": 307,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.7,
+      "maxFrameMs": 16.8,
+      "framesOver20ms": 0,
+      "longTasks": 0,
+      "peakConcurrentAnimations": 12
+    },
+    {
       "scenario": "toast burst (4)",
-      "frames": 71,
+      "frames": 72,
       "p50FrameMs": 16.7,
       "p95FrameMs": 16.8,
       "maxFrameMs": 16.8,
@@ -100,9 +104,9 @@
     },
     {
       "scenario": "chart data update",
-      "frames": 91,
+      "frames": 43,
       "p50FrameMs": 16.7,
-      "p95FrameMs": 16.8,
+      "p95FrameMs": 16.7,
       "maxFrameMs": 16.8,
       "framesOver20ms": 0,
       "longTasks": 0,
@@ -110,24 +114,26 @@
     },
     {
       "scenario": "sidebar collapse",
-      "frames": 194,
+      "frames": 135,
       "p50FrameMs": 16.7,
       "p95FrameMs": 16.7,
       "maxFrameMs": 16.8,
       "framesOver20ms": 0,
       "longTasks": 0,
-      "peakConcurrentAnimations": 13
+      "peakConcurrentAnimations": 8
     },
     {
       "scenario": "command palette",
-      "frames": 215,
+      "frames": 52,
       "p50FrameMs": 16.7,
       "p95FrameMs": 16.7,
-      "maxFrameMs": 16.7,
+      "maxFrameMs": 16.8,
       "framesOver20ms": 0,
       "longTasks": 0,
-      "peakConcurrentAnimations": 31
+      "peakConcurrentAnimations": 37
     }
   ],
-  "failures": []
+  "failures": [
+    "bundle initialJsGzipKB: 149.96 KB > budget 140 KB"
+  ]
 }
