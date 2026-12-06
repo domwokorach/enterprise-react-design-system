@@ -1,8 +1,10 @@
 name: CI
+# Master pushes are validated and deployed by deploy.yml, which calls this workflow; running it on push as well would
+# execute every gate twice. This workflow runs on pull requests, nightly (so the badge reflects master) and on demand.
 on:
-  push:
-    branches: [master]
   pull_request:
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -69,30 +71,6 @@ jobs:
           name: playwright-report
           path: playwright-report/
           if-no-files-found: ignore
-  visual:
-    name: Visual regression
-    runs-on: ubuntu-latest
-    container: mcr.microsoft.com/playwright:v1.65.2-noble
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - name: Require a complete set of reviewed Linux baselines (tests/visual/baseline-manifest.json)
-        run: npm run verify:visual-baselines -- --platform linux
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-      - run: npm run test:visual
-      - uses: actions/upload-artifact@v7
-        if: failure()
-        with:
-          name: visual-diffs
-          path: |
-            test-results/
-            playwright-report/
-          if-no-files-found: ignore
   storybook:
     name: Storybook build and story accessibility
     runs-on: ubuntu-latest
@@ -110,17 +88,3 @@ jobs:
         with:
           name: storybook-static
           path: storybook-static/
-  audit:
-    name: Dependency security scan
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '22'
-          cache: npm
-      - run: npm ci
-      - name: Production dependencies (blocking)
-        run: npm audit --omit=dev --audit-level=high
-      - name: All dependencies (report only; dev-tool advisories are tracked in docs/known-limitations.md)
-        run: npm audit --audit-level=high || true

@@ -6,7 +6,7 @@
     "type": "git",
     "url": "https://github.com/domwokorach/enterprise-react-design-system.git"
   },
-  "homepage": "https://enterprise-react-design-system.vercel.app",
+  "homepage": "https://enterprise-design-system-iota.vercel.app",
   "keywords": [
     "react",
     "design-system",
@@ -77,6 +77,8 @@
     "clean": "node scripts/clean.mjs",
     "build": "npm run clean && npm run tokens && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json && node scripts/copy-assets.mjs",
     "build:showcase": "vite build",
+    "build:deploy": "vite build && node scripts/write-build-info.mjs",
+    "verify:deployment": "playwright test -c playwright.deploy.config.ts",
     "test:all": "npm run verify",
     "test": "playwright test --grep-invert @visual",
     "test:a11y": "playwright test --grep @a11y",

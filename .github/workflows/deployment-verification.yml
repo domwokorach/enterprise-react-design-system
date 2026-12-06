@@ -1,0 +1,33 @@
+name: Deployment verification
+# Scheduled and on-demand health check of the live production site (the deploy workflow runs the same suite
+# right after each release, pinned to the released commit).
+on:
+  schedule:
+    - cron: '7 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deployment-verification
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    env:
+      DEPLOY_URL: https://enterprise-design-system-iota.vercel.app
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify:deployment
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: deployment-verification
+          path: playwright-report-deploy/
+          if-no-files-found: ignore

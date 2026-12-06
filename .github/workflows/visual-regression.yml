@@ -1,0 +1,39 @@
+name: Visual regression
+# Compares the portal against reviewed Linux baselines (tests/screenshots, tests/visual/baseline-manifest.json) in the
+# same container used to generate them. Baselines are never written here; see the "Visual baselines" workflow.
+on:
+  pull_request:
+  schedule:
+    - cron: '37 3 * * *'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: visual-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  visual:
+    name: Visual regression
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Require a complete set of reviewed Linux baselines (tests/visual/baseline-manifest.json)
+        run: npm run verify:visual-baselines -- --platform linux
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-diffs
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore

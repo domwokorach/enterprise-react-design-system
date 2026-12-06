@@ -1,0 +1,125 @@
+name: Deploy
+# The only path to production. Vercel's Git integration is configured (vercel.json `git.deploymentEnabled.master=false`)
+# to build previews for branches and pull requests only, so production is never built twice or deployed unchecked.
+#
+#   master push -> every mandatory gate -> approval on the `production` environment -> build + deploy -> verify live site
+#
+# Required repository configuration (see docs/deployment.md):
+#   secret    VERCEL_TOKEN        Vercel access token scoped to the team
+#   variables VERCEL_ORG_ID, VERCEL_PROJECT_ID
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+# One production deploy at a time. Queued runs are never cancelled mid-deploy; a newer commit supersedes older queued ones.
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+env:
+  PRODUCTION_URL: https://enterprise-design-system-iota.vercel.app
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+  visual:
+    uses: ./.github/workflows/visual-regression.yml
+    permissions:
+      contents: read
+  accessibility:
+    uses: ./.github/workflows/accessibility.yml
+    permissions:
+      contents: read
+  security:
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+
+  deploy:
+    name: Deploy to production
+    needs: [ci, visual, accessibility, security]
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ env.PRODUCTION_URL }}
+    permissions:
+      contents: read
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Require Vercel credentials
+        run: |
+          missing=0
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            if [ -z "${!v}" ]; then echo "::error::$v is not configured (see docs/deployment.md)"; missing=1; fi
+          done
+          exit $missing
+      - uses: actions/checkout@v7
+      - name: Skip if a newer commit has landed on master
+        id: fresh
+        run: |
+          latest=$(git ls-remote origin refs/heads/master | cut -f1)
+          if [ "$latest" != "$GITHUB_SHA" ] && [ "${{ github.event_name }}" = "push" ]; then
+            echo "::warning::master moved to $latest; $GITHUB_SHA is outdated and will not be deployed."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v7
+        if: steps.fresh.outputs.current == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install Vercel CLI
+        if: steps.fresh.outputs.current == 'true'
+        run: npm install --global vercel@68.6.0
+      - name: Pull project settings
+        if: steps.fresh.outputs.current == 'true'
+        run: vercel pull --yes --environment=production --token "$VERCEL_TOKEN"
+      - name: Build
+        if: steps.fresh.outputs.current == 'true'
+        run: vercel build --prod --token "$VERCEL_TOKEN"
+      - name: Deploy
+        id: deploy
+        if: steps.fresh.outputs.current == 'true'
+        run: |
+          url=$(vercel deploy --prebuilt --prod --token "$VERCEL_TOKEN" \
+            --meta githubCommitSha="$GITHUB_SHA" --meta githubRunId="$GITHUB_RUN_ID")
+          echo "Deployment: $url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+    outputs:
+      deployed: ${{ steps.fresh.outputs.current }}
+      url: ${{ steps.deploy.outputs.url }}
+
+  verify:
+    name: Verify live deployment
+    needs: deploy
+    if: needs.deploy.outputs.deployed == 'true'
+    runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
+    permissions:
+      contents: read
+    env:
+      DEPLOY_URL: https://enterprise-design-system-iota.vercel.app
+      EXPECTED_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify (polls version.json until the new commit is served, then runs the checks)
+        run: npm run verify:deployment
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: deployment-verification
+          path: playwright-report-deploy/
+          if-no-files-found: ignore

@@ -1,0 +1,33 @@
+name: Rollback
+# Points the production domain back at a previous, known-good deployment without rebuilding it.
+# Requires approval on the `production` environment. Find the target with `vercel ls` or the Vercel dashboard.
+on:
+  workflow_dispatch:
+    inputs:
+      deployment:
+        description: Deployment URL or ID to restore (for example enterprise-design-system-abc123-domwokorachs-projects.vercel.app)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://enterprise-design-system-iota.vercel.app
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - run: npm install --global vercel@68.6.0
+      - name: Promote the selected deployment
+        run: vercel rollback "${{ inputs.deployment }}" --yes --token "$VERCEL_TOKEN" --scope "$VERCEL_ORG_ID"
+      - name: Confirm production serves it
+        run: |
+          sleep 15
+          curl -fsS "https://enterprise-design-system-iota.vercel.app/version.json?cb=$(date +%s)" || true

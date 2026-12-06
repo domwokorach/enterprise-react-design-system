@@ -1,0 +1,38 @@
+name: Security
+on:
+  pull_request:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Dependency security scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Production dependencies (blocking)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Registry signatures and provenance
+        run: npm audit signatures
+      - name: All dependencies (report only; dev-tool advisories are tracked in docs/known-limitations.md)
+        run: npm audit --audit-level=high || true
+  dependency-review:
+    name: Dependency review (new vulnerable or disallowed dependencies)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high

@@ -12,9 +12,22 @@ jobs:
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
+  visual:
+    uses: ./.github/workflows/visual-regression.yml
+    permissions:
+      contents: read
+  accessibility:
+    uses: ./.github/workflows/accessibility.yml
+    permissions:
+      contents: read
+  security:
+    uses: ./.github/workflows/security.yml
+    permissions:
+      contents: read
+
   publish:
     name: Publish to npm
-    needs: ci
+    needs: [ci, visual, accessibility, security]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     environment: npm-production # configure required reviewers on this environment
