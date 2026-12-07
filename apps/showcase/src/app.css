@@ -30,7 +30,7 @@ h1, h2 { line-height: var(--eds-font-line-height-tight); }
 .app-nav li a:hover { background: var(--eds-color-semantic-hover); }
 .app-nav li a[aria-current='page'] { background: var(--eds-color-semantic-selected-bg); color: var(--eds-color-semantic-action); font-weight: var(--eds-font-weight-semibold); }
 .app-nav li a:focus-visible { outline: 2px solid var(--eds-color-semantic-focus); outline-offset: -2px; }
-.app-main { grid-area: main; min-width: 0; max-width: 1440px; width: 100%; padding: var(--eds-space-6); }
+.app-main { grid-area: main; min-width: 0; max-width: 1440px; width: 100%; margin-inline: auto; padding: var(--eds-space-6); }
 .app-main:focus { outline: none; }
 
 .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--eds-space-4); margin-bottom: var(--eds-space-5); }
@@ -192,3 +192,42 @@ h1, h2 { line-height: var(--eds-font-line-height-tight); }
 .doc-list dt { margin-bottom: var(--eds-space-1); }
 .doc-list dd { margin: 0; }
 .icon-layout { margin-bottom: var(--eds-space-6); }
+
+/* Responsive refinements */
+/* Narrow desktop and landscape tablet: keep the sidebar but give the content more room. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .app:not([data-nav-collapsed]) { --app-nav-width: 208px; }
+  .app-main { padding: var(--eds-space-5); }
+}
+/* Large and ultrawide: content stays centred at a readable width instead of stretching. */
+@media (min-width: 1800px) {
+  .app-main { max-width: 1600px; }
+}
+/* Notches and rounded corners in landscape. */
+.app-header { padding-inline: max(var(--eds-space-4), env(safe-area-inset-left), env(safe-area-inset-right)); }
+.app-main { padding-bottom: max(var(--eds-space-6), env(safe-area-inset-bottom)); }
+@media (max-width: 900px) {
+  .app-nav[data-open] { padding-bottom: max(var(--eds-space-3), env(safe-area-inset-bottom)); overscroll-behavior: contain; }
+}
+/* Landscape phones: reclaim vertical space. */
+@media (max-width: 900px) and (max-height: 500px) {
+  .app { --app-header-height: 48px; }
+  .page-header { margin-bottom: var(--eds-space-3); }
+  .demo-section { margin-bottom: var(--eds-space-5); }
+}
+/* Touch targets for the app chrome. */
+@media (pointer: coarse) {
+  .app-nav li a { min-height: var(--eds-size-target-comfortable); }
+  .app-header-brand { min-height: var(--eds-size-target-comfortable); }
+  .range-field input { min-height: var(--eds-size-target-comfortable); }
+  .swatch, .icon-tile, .code-sample .eds-button { min-height: var(--eds-size-target-comfortable); }
+  .error-list a { min-height: var(--eds-size-target-comfortable); }
+  .skip-link { padding-block: 12px; }
+}
+@media (max-width: 480px) {
+  .form-demo { padding: var(--eds-space-4); }
+  .form-actions > .eds-button { flex: 1 1 auto; }
+  .range-field { grid-template-columns: 72px minmax(0, 1fr) 48px; }
+  .toolbar-select { flex: 1 1 100%; }
+  .stat-grid { grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); }
+}

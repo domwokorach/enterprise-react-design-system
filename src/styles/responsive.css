@@ -1,0 +1,30 @@
+/* Responsive and touch adaptations. Keyed on input type (pointer) and viewport size, never on a device name. Loaded last so it can tune the component rules above. */
+
+/* Touch: raise interactive targets to the comfortable size (44px, WCAG 2.5.5 / platform guidance) on coarse pointers. Fine pointers keep the compact desktop sizes. */
+@media (pointer: coarse) {
+  .eds-button { min-height: var(--eds-size-target-comfortable); min-width: var(--eds-size-target-comfortable); }
+  .eds-button--icon { flex: none; width: var(--eds-size-target-comfortable); min-width: var(--eds-size-target-comfortable); }
+  .eds-control { min-height: var(--eds-size-target-comfortable); }
+  /* iOS Safari zooms the page when a focused field is under 16px. */
+  .eds-control { font-size: max(var(--eds-font-size-md), 16px); }
+  .eds-tab, .eds-page, .eds-menu-item, .eds-table-sort { min-height: var(--eds-size-target-comfortable); }
+  .eds-page { min-width: var(--eds-size-target-comfortable); }
+  /* The whole label row is the target for checkboxes and radios; the control itself keeps its drawn size. */
+  .eds-choice-label { padding-block: 10px; margin-block: -10px; }
+  .eds-choice { padding-block: 10px; }
+  .eds-radio-group { gap: 0; }
+  /* Switches keep their drawn size and gain an invisible hit area. */
+  .eds-switch { position: relative; }
+  .eds-switch::before { content: ''; position: absolute; inset: -10px -6px; }
+}
+
+/* Small screens: dialogs use the available width and never outgrow the visible viewport (dvh follows the mobile browser toolbars). */
+@media (max-width: 599px) {
+  .eds-modal { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .eds-modal--sm, .eds-modal--lg { width: calc(100% - 16px); }
+  .eds-modal-footer { flex-wrap: wrap; }
+  .eds-modal-footer > .eds-button { flex: 1 1 auto; }
+}
+@media (max-height: 500px) {
+  .eds-modal { max-height: calc(100dvh - 16px); }
+}
